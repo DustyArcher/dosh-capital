@@ -1,0 +1,50 @@
+# Dosh Capital: website and AI agents
+
+Private repository for **doshcapital.com.au**, the **DoshPool dashboard**, and the plan for the **Dosh** and **Dash** AI trading agents.
+
+Owner: Dusty Archer (Dosh Capital). Keep this repository **private**.
+
+## What's in here
+
+```
+site/       The website, ready to host. Each page is one self-contained HTML file
+            (images embedded), so it opens straight from disk in any browser.
+docs/       Developer Starter Brief, Test Checklist and Skills Guide, and developer notes.
+previews/   business-model.html: the About page slider on its own, for design work.
+archive/    Older versions kept for reference (old legal page, earlier AI Advisor).
+```
+
+### Pages in `site/`
+
+| File | Page |
+|---|---|
+| `index.html` | Home |
+| `services.html` | Services and pre-made portfolios |
+| `about.html` | About: business model slider, How we Deliver, team |
+| `ai-advisor.html` | AI Advisor: chat, Meet the team (Dosh and Dash), Copy Trades |
+| `product.html` | Trading robots |
+| `doshcoin.html` | How DoshCoin works (template for new pages) |
+| `privacy-legal.html` | Privacy & Legal (draft for legal review), blog, Leave a Reply |
+| `doshpool-app.html` | Member dashboard (front-end demo) |
+| `checkout.html`, `signup.html`, `memberships.html`, `pools.html`, `referrals.html`, `contact.html`, `faq.html`, `how-it-works.html` | Supporting pages |
+
+## Start here (developer)
+
+1. Read `docs/developer-notes.md` first: it lists corrections and the safety fix for the Dosh agent.
+2. Then `docs/developer-starter-brief.md` (architecture, tools, guardrails, milestones).
+3. Then `docs/test-checklist-and-skills-guide.md` (accounts, first-week order, the Dosh vs Dash test).
+
+Live, editable copies of the two docs (Dusty can share them with you):
+
+- Developer Starter Brief: https://claude.ai/artifact/TzRRdmfavCUJqsdGucLnHv
+- Test Checklist and Skills Guide: https://claude.ai/artifact/LfbwvryMqW7ogDJLdQusw4
+
+## Preview the site
+
+Open any file in `site/` in a browser. Add `?light` to the address for light mode where a page supports it. Any static host can serve the `site/` folder as it is.
+
+## Rules
+
+- No API keys, passwords or member data in this repository. Keys live on the server only.
+- Agent code and skills go in their own private repositories (`dosh-agents`, `dosh-skills`), as the brief describes.
+- Legal text and any return figures are reviewed by a lawyer or compliance adviser before launch.
