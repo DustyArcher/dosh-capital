@@ -1,0 +1,16 @@
+# Secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+secrets/
+credentials*
+
+# Member data
+*.xlsx
+*.xls
+*.csv
+
+# System files
+.DS_Store
+Thumbs.db
