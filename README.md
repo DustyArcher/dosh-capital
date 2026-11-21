@@ -20,12 +20,14 @@ archive/    Older versions kept for reference (old legal page, earlier AI Adviso
 |---|---|
 | `index.html` | Home |
 | `services.html` | Services and pre-made portfolios |
-| `about.html` | About: business model slider, How we Deliver, team |
+| `about.html` | About: Dosh Cosmos and Dosh Stars (loads the two pages below), stats strip, How we Deliver, team |
 | `ai-advisor.html` | AI Advisor: chat, Meet the team (Dosh and Dash), Copy Trades |
 | `product.html` | Trading robots |
 | `doshcoin.html` | How DoshCoin works (template for new pages) |
 | `privacy-legal.html` | Privacy & Legal (draft for legal review), blog, Leave a Reply |
-| `doshpool-app.html` | Member dashboard (front-end demo) |
+| `doshpool-app.html` | Member dashboard (front-end demo), with the Heart tab (Dosh Stars and Dosh Cosmos) |
+| `dosh-cosmos.html` | Dosh Cosmos: Growth Packs and currency pairs. `?hero` = the public About version, `?embed` = inside the dashboard |
+| `dosh-network.html` | Dosh Stars: the member network around D000. `?hero` and `?embed` as above |
 | `checkout.html`, `signup.html`, `memberships.html`, `pools.html`, `referrals.html`, `contact.html`, `faq.html`, `how-it-works.html` | Supporting pages |
 
 ## Start here (developer)
