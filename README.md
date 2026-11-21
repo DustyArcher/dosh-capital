@@ -20,7 +20,7 @@ archive/    Older versions kept for reference (old legal page, earlier AI Adviso
 |---|---|
 | `index.html` | Home |
 | `services.html` | Services and pre-made portfolios |
-| `about.html` | About: Dosh Cosmos and Dosh Stars (loads the two pages below), stats strip, How we Deliver, team |
+| `about.html` | About: Dosh Cosmos and Dosh Stars (loads the two pages below), Business Model slider, How we Deliver, stats strip, team |
 | `ai-advisor.html` | AI Advisor: chat, Meet the team (Dosh and Dash), Copy Trades |
 | `product.html` | Trading robots |
 | `doshcoin.html` | How DoshCoin works (template for new pages) |
