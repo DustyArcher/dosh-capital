@@ -20,12 +20,13 @@ archive/    Older versions kept for reference (old legal page, earlier AI Adviso
 |---|---|
 | `index.html` | Home |
 | `services.html` | Services and pre-made portfolios |
-| `about.html` | About: Dosh Cosmos and Dosh Stars (loads the two pages below), Business Model slider, How we Deliver, stats strip, team |
+| `about.html` | About: Dosh Cosmos and Dosh Stars (loads the two pages below), Business Model slider (sideways scroll on phones), How we Deliver, stats strip, team |
 | `ai-advisor.html` | AI Advisor: chat, Meet the team (Dosh and Dash), Copy Trades |
 | `product.html` | Trading robots |
 | `doshcoin.html` | How DoshCoin works (template for new pages) |
 | `privacy-legal.html` | Privacy & Legal (draft for legal review), blog, Leave a Reply |
-| `doshpool-app.html` | Member dashboard (front-end demo), with the Heart tab (Dosh Stars and Dosh Cosmos) |
+| `dashboard-app.html` | Member dashboard template for new members: blank ($0.00) blue cards, a "See an example" pill, Lab view only, Heart shows the public versions (codes only). Wire real data in here. |
+| `dashboard-demo.html` | Full dashboard demo with sample data (was `doshpool-app.html`). A guide for the developer, not for members. |
 | `dosh-cosmos.html` | Dosh Cosmos: Growth Packs and currency pairs. `?hero` = the public About version, `?embed` = inside the dashboard |
 | `dosh-network.html` | Dosh Stars: the member network around D000. `?hero` and `?embed` as above |
 | `checkout.html`, `signup.html`, `memberships.html`, `pools.html`, `referrals.html`, `contact.html`, `faq.html`, `how-it-works.html` | Supporting pages |

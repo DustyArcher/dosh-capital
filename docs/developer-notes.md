@@ -33,12 +33,25 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 | Page | What is left |
 |---|---|
 | All pages | Pages are self-contained static HTML (images embedded as base64). Keep the "Sample figures" labels until real data is wired in. |
-| `doshpool-app.html` | Front-end demo only: replace with real login and data. Never put API keys in any page; keys live on the server. |
+| `dashboard-app.html` | The member template. Front-end only: replace the demo login with real login. `IS_MEMBER = false` in the page; the server sends each member only their own data. Every value to fill is marked with `data-f` (field list below). Blank cards show $0.00; `data-ex` holds the example shown by the "See an example" pill (sample figures only, never real member data). Settings never shows example data. Lab is view only. Heart loads `dosh-cosmos.html?hero&embed` and `dosh-network.html?hero&embed` (codes only). Never put API keys in any page; keys live on the server. |
+| `dashboard-demo.html` | Full demo with sample data (was `doshpool-app.html`). Use it as the guide for how the filled dashboard should look. Not for members. |
 | `ai-advisor.html` | Chat needs the server endpoint (`AI_URL`) from the brief. "Add Dosh", "Add Dash" (with Dosh or on her own) and "Set sail with this team" are front-end only: the member's choice must be saved to their account. The white Dosh image has a faint Pngtree watermark: Dusty will supply the licensed file. |
 | `privacy-legal.html` | Draft legal text for lawyer review. Placeholders (dotted yellow) for ABN, AFSL number, AFCA number, payment provider, withdrawal limits and overseas data locations. "Leave a Reply" form needs: a `FEEDBACK_URL` endpoint, Google reCAPTCHA (placeholder box is marked), server-side token check, and real Google/Trustpilot review links. |
 | `index.html` | The Feedback / Leave a review icons use the same `FEEDBACK_URL` and `REVIEW_LINKS`: fill in once. |
 | `about.html` | Done. Team photos are embedded. |
 | Old-template pages | `contact`, `faq`, `how-it-works`, `memberships`, `pools`, `referrals`, `signup` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
+
+### Dashboard data fields (`data-f` in `dashboard-app.html`)
+
+- Member: `member.name`, `member.initials`, `member.email`, `member.code`, `member.tier`, `member.handle`, `member.city`, `member.supportLevel`, `member.referralLink`, `member.passwordChanged`, `member.monthlyInvestment`
+- Home and wallet: `home.totalBalance`, `wallet.totalBalance`, `wallet.accountCount`, `wallet.accountsTotal`, `portfolio.totalCurrent`, `assets.total`, `liabilities.total`
+- Summary: `summary.invested`, `summary.current`, `summary.profit`, `summary.net`, `summary.finalBalance`
+- Packs and DoshCoin: `packs.invested`, `packs.profit`, `doshcoin.acquired`
+- Spare change: `change.pot`, `change.fromWallet`, `change.fromCards`, `change.toGo`
+- Trading: `trader.balance`, `trader.openCount`, `trader.profitAllTime`, `trader.approvals`, `copy.allocated`, `copy.result`, `limits.dailyLoss`, `limits.drawdown`
+- Network: `referrals.rewardsAllTime`, `network.referrals`, `pool.members`, `support.tickets`
+
+Lists (stacked cards, wallet cards, referral cards) are drawn by script: replace the blank renders (`window.BLANK`) with the member's records from the server.
 
 ## 3. Never commit
 

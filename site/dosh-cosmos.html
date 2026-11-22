@@ -13,7 +13,8 @@
 if (window.DOSH_EMBED || /[?&]embed\b/.test(location.search)) { document.documentElement.classList.add('inapp');
   document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'), m = /^(dosh-cosmos|dosh-network)\.html/.exec(h); e.preventDefault();
     if (m) parent.postMessage({ doshHeart: m[1] === 'dosh-cosmos' ? 'cosmos' : 'stars' }, '*');
-    else if (/^doshpool-app\.html/.test(h)) parent.postMessage({ doshGo: 'dash' }, '*');
+    else if (/^(dashboard-app|dashboard-demo)\.html/.test(h)) parent.postMessage({ doshGo: 'dash' }, '*');
+    else if (/^signup\.html/.test(h)) parent.postMessage({ doshGo: 'join' }, '*');   /* members are already signed up: back to Get started */
     else top.location.href = a.href; }, true); }</script>
 <style>
 :root {
@@ -210,6 +211,7 @@ html.pubview .hud-bottom { padding-bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .pill i, .caret { animation: none; } }
 html.inapp #theme { display: none !important; }
+html.pubview.inapp .hud-top, html.pubview.inapp .hud-right { display: flex !important; } html.pubview.inapp .hud-top > div:first-child { visibility: hidden; }   /* in the app: the Fit · Stars pill and clock, no title */
 </style>
 </head>
 <body>
