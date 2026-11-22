@@ -51,6 +51,8 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 - Trading: `trader.balance`, `trader.openCount`, `trader.profitAllTime`, `trader.approvals`, `copy.allocated`, `copy.result`, `limits.dailyLoss`, `limits.drawdown`
 - Network: `referrals.rewardsAllTime`, `network.referrals`, `pool.members`, `support.tickets`
 
+Get started pop-up: opens on a new member's first visit and again from Settings › Get started. Fill `onboarding.stepsDone` (0 to 5), tick each finished step (`li.done`), and stop opening it automatically once all 5 are done. "See an example" uses the sample member John Doe, never a real member.
+
 Lists (stacked cards, wallet cards, referral cards) are drawn by script: replace the blank renders (`window.BLANK`) with the member's records from the server.
 
 ## 3. Never commit
