@@ -16,7 +16,7 @@ Dusty opens and owns every account; the developer gets access to them, never own
 | Item | Who | What it is |
 | --- | --- | --- |
 | Anthropic Console account (business) | Dusty | Dosh's brain. Pay-as-you-go API billing, separate from a Claude.ai subscription. Set a monthly spend limit and invite the developer as a member. |
-| Model account for Dash | Dusty | Dash's brain on Hermes (the brief says GPT). Open an OpenAI API account, set a spend limit, invite the developer. |
+| Model account for Dash | Dusty | Dash's brain on Hermes: GPT-5.6 Sol (model ID `gpt-5.6-sol`). Open an OpenAI API account, set a spend limit, invite the developer. |
 | Server | Dusty pays, developer sets up | One Linux server (VPS) that runs both agents, the risk engine and the logs. |
 | Claude Agent SDK | Developer | Installed on the server with pip; it uses the Anthropic API key. |
 | Hermes Agent | Developer | Open-source, installed on the same server with Hermes's one-line installer; it uses the OpenAI API key. |
