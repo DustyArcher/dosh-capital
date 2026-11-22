@@ -199,15 +199,25 @@ html.light .pl-orb { background: radial-gradient(circle at 34% 28%, rgba(255,255
 }
 /* hero: the public, show-only version used on the About page */
 html.pubview .hud-top, html.pubview .sessions, html.pubview .hud-right { display: none !important; }
-html.pubview .panel { top: 92px; right: 16px; max-height: calc(100% - 190px); }
+html.pubview:not(.inapp) .panel { top: 92px; right: 16px; max-height: calc(100% - 190px); }
+@media (min-width: 761px) { html.pubview.inapp .panel { top: 92px; right: 16px; max-height: calc(100% - 190px); } }
 /* About page: the info panel 20% smaller, below the caption in the top right */
-html.pubview .panel { zoom: .8; }
-html.pubview .hud-bottom { padding-bottom: 16px; }
+html.pubview:not(.inapp) .panel { zoom: .8; }
+html.pubview:not(.inapp) .hud-bottom { padding-bottom: 16px; }
+@media (min-width: 761px) { html.pubview.inapp .panel { zoom: .8; } html.pubview.inapp .hud-bottom { padding-bottom: 16px; } }
 @media (max-width: 760px) {
-  html.pubview, html.pubview body { height: 100%; overflow: hidden; }
-  html.pubview .stage { position: fixed; inset: 0; height: 100% !important; }
-  html.pubview .panel { position: fixed; left: 8px; right: 8px; bottom: 8px; top: auto; margin: 0; max-height: 0; }
-  html.pubview .panel.open { max-height: 64%; overflow-y: auto; margin: 0; }
+  html.pubview:not(.inapp), html.pubview:not(.inapp) body { height: 100%; overflow: hidden; }
+  html.pubview:not(.inapp) .stage { position: fixed; inset: 0; height: 100% !important; }
+  html.pubview:not(.inapp) .panel { position: fixed; left: 8px; right: 8px; bottom: 8px; top: auto; margin: 0; max-height: 0; }
+  html.pubview:not(.inapp) .panel.open { max-height: 64%; overflow-y: auto; margin: 0; }
+  /* in the app, phones match the member page: title, city row, and the card below the globe */
+  html.pubview.inapp .sessions { display: flex !important; }
+  html.pubview.inapp .hud-top > div:first-child { visibility: visible !important; }
+}
+@media (max-width: 760px) {   /* in the app the page scrolls inside its own box, which phones (iPhone too) can glide smoothly */
+  html.inapp, html.inapp body { height: 100%; }
+  html.inapp { overflow: hidden; }
+  html.inapp body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 }
 @media (prefers-reduced-motion: reduce) { .pill i, .caret { animation: none; } }
 html.inapp #theme { display: none !important; }
@@ -579,20 +589,25 @@ html.pubview.inapp .hud-top, html.pubview.inapp .hud-right { display: flex !impo
     c.classList.add('on');
   }
   // phones: stay on the globe to watch the pack's cards fly out; its details wait just below
-  function choosePack(k) { if (k.cards) setLevel(2, k, true); openPack(k, !!k.cards && mob); }
+  function choosePack(k) { if (k.cards) setLevel(2, k, true); openPack(k, !!k.cards && mob && !INAPP); }   // in the app every pack glides its card into view
 
   /* ---------- currency panel ---------- */
   const panel = $('panel'), vol = $('pVol'); for (let k = 0; k < 10; k++) vol.appendChild(document.createElement('s'));
   let typer = null, panelPack = null;
   const type = (el, text) => { clearInterval(typer); el.textContent = ''; let i = 0; typer = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typer); }, reduce ? 0 : 22); };
   // phones: after the card slides down, glide the page so it sits just under the globe
+  const INAPP = document.documentElement.classList.contains('inapp');
+  const scroller = () => INAPP ? document.body : (document.scrollingElement || document.documentElement);   // in the app the body is the scroll box
+  const getY = () => scroller().scrollTop, setY = y => { scroller().scrollTop = y; };
   function glideTo(el) {
-    if (!mob) return; const start = scrollY, end = Math.max(0, el.getBoundingClientRect().top + scrollY - Math.max(70, innerHeight * .12)), t0 = performance.now(), d = 1500;
-    const step = now => { const k = Math.min(1, (now - t0) / d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo(0, start + (end - start) * e); if (k < 1) requestAnimationFrame(step); };
-    setTimeout(() => requestAnimationFrame(step), 1900);  // let the planet glide round to the front first
+    if (!mob) return; const t0 = performance.now(), d = INAPP ? 1400 : 1500;
+    const go = () => { const start = getY(), end = Math.max(0, el.getBoundingClientRect().top + start - Math.max(70, innerHeight * .12)), t1 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t1) / d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; setY(start + (end - start) * e); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); };
+    setTimeout(go, INAPP ? 250 : 1900);  // the app's view holds still, so the card slides up straight away; elsewhere let the planet glide round to the front first
   }
-  function glideTop() { if (!mob || scrollY < 4) return; const start = scrollY, t0 = performance.now(), d = 1300;
-    const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); scrollTo(0, start * (1 - e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  function glideTop() { if (!mob || getY() < 4) return; const start = getY(), t0 = performance.now(), d = 1300;
+    const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); setY(start * (1 - e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
   function select(q) {
     if (level) setLevel(0, null, true);
     closePack(true); sel = q; $('hint').classList.add('gone');

@@ -194,7 +194,7 @@ html.pubview canvas#net { touch-action: pan-y; }
 .left .pub { display: none; }
 html.pubview .left > *:not(.pub) { display: none !important; }
 html.pubview .left .pub { display: block; }
-html.pubview .left { top: 50%; transform: translateY(-50%); bottom: auto; max-height: calc(100% - 110px); width: 262px; padding: 16px 16px 14px; }
+@media (min-width: 761px) { html.pubview .left { top: 50%; transform: translateY(-50%); bottom: auto; max-height: calc(100% - 110px); width: 262px; padding: 16px 16px 14px; } }
 html.pubview .ringwrap { top: auto; bottom: 16px; right: 14px; width: 200px; }
 html.pubview #ring { width: 196px; height: 196px; }
 html.pubview .says { width: 200px; }
@@ -209,6 +209,12 @@ html.pubview .says { width: 200px; }
 .pub .fine { margin: 12px 2px 0; font-size: 10.5px; color: var(--faint); }
 @media (max-width: 760px) { html.pubview .left, html.pubview .ringwrap { display: none !important; } }
 @media (max-width: 760px) { html.pubview .right { display: none; } }
+@media (max-width: 760px) {   /* in the app, phones match the member page: title and the Inspector sheet, which holds the public info */
+  html.pubview.inapp .hero { display: block !important; }
+  html.pubview.inapp .left { display: flex !important; flex-direction: column; overflow-y: auto; }
+  html.pubview.inapp .left .grab { display: block !important; order: -1; flex: none; }
+  html.pubview.inapp .left .pub { padding: 0 2px 10px; }
+}
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 html.inapp .themeBtn { display: none !important; }
 html.inapp .top { right: 16px; }   /* no theme button in the app, so Fit · Cosmos moves into the corner */
@@ -385,14 +391,14 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   addEventListener('resize', placeRing);
   const leftOpen = () => !$('left').classList.contains('shut');
   const viewCx = () => mob ? W / 2 : ((leftOpen() ? 332 : 0) + (W - 260)) / 2;
-  const viewCy = () => mob ? ($('left').classList.contains('up') ? H * .3 : HERO ? H * .47 : H * .49) : H * .47;   // phones: sit below the title
+  const viewCy = () => mob ? ($('left').classList.contains('up') && !APP ? H * .3 : HERO && !APP ? H * .47 : H * .49) : H * .47;   // phones: sit below the title
   let vcx = null;
   function project(n) {
     const cr = Math.cos(cam.roll), sr = Math.sin(cam.roll);
     let x = n.x * cr - n.y * sr - cam.tx, y = n.x * sr + n.y * cr - cam.ty, z = n.z - cam.tz;
     const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw); [x, z] = [x * cy + z * sy, -x * sy + z * cy];
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch); [y, z] = [y * cp - z * sp, y * sp + z * cp];
-    const F = 1150, s = F / (F - z), k = cam.zoom * (mob ? Math.min(.56, W / 740) * (HERO ? .72 : .9) : Math.min(1, H / 900, (W - 640) / 860));
+    const F = 1150, s = F / (F - z), k = cam.zoom * (mob ? Math.min(.56, W / 740) * (HERO && !APP ? .72 : .9) : Math.min(1, H / 900, (W - 640) / 860));
     n.px = vcx + x * s * k; n.py = viewCy() - y * s * k; n.ps = s * k; n.pz = z;
   }
 
@@ -605,6 +611,7 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   /* ---------- the signed-in member (demo) ----------
      In the live site the server decides who is signed in and only ever sends a member their own details. */
   const HERO = document.documentElement.classList.contains('pubview');   // public About-page version: no sign-in, start-state figures
+  const APP = document.documentElement.classList.contains('inapp');   // inside the member dashboard
   const ME = 'D101';
   if (HERO) $('acctNote').textContent = 'Every pool starts here: $5,000 and 20 members, traded by a Dosh Bot. Sample figures.';
   const modal = $('modal');
@@ -812,7 +819,7 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
     else if (n.kind === 'member') say(`${n.id} is in ${n.pool.id}. Its ${money(n.data.dc)} share of profit flows along the gold line, through ${n.pool.id}, into DoshCoin at D000.`);
     else if (n.kind === 'hub') say(`${n.id} has 20 members and is up ${n.pool.ret.toFixed(1)}% this year. 10% of its profit, ${money0(n.pool.dc)}, went into DoshCoin.`);
     else say('D000 is the master pool. All three pools connect here, and together they grew DoshCoin from $20,000 to $22,398.50 in year 1.');
-    if (mob) $('left').classList.add('up');
+    if (mob && !HERO) $('left').classList.add('up');   // the public version's sheet holds no details for a tapped sphere
   }
   function clear() { sel = sel2 = null; topMode = null; buildPath(); inspect(); }
   $('fit').onclick = () => { if (netMode) exitNet(); clear(); cam.txT = cam.tyT = cam.tzT = 0; cam.zoomT = 1.18; cam.pitch = 0; cam.yaw = 0; cam.roll = 0; };
@@ -831,6 +838,7 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
       tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.style.opacity = 1; } else tip.style.opacity = 0;
   });
   cv.addEventListener('pointerup', e => { const was = dragging; dragging = false; down = null; cv.classList.remove('drag'); if (was) return;
+    if (mob && HERO && $('left').classList.contains('up')) return;   // public version: spheres stay inactive while the Inspector is open; tap its bar to close it first
     if (netMode) { const h = netPick(e.clientX, e.clientY); if (h === 'centre') goBack(); else if (h) netSelect(h); else if (netSel) netSelect(null); return; }
     const n = pick(e.clientX, e.clientY); if (n && n.id === ME && !e.shiftKey && !HERO) openAccount(); else if (n === core && !e.shiftKey) openMaster(); else if (n) select(n, e.shiftKey); else if (sel || topMode) clear(); });
   cv.addEventListener('pointerleave', () => { hover = null; tip.style.opacity = 0; });
