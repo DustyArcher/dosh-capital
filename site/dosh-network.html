@@ -13,7 +13,8 @@
 if (window.DOSH_EMBED || /[?&]embed\b/.test(location.search)) { document.documentElement.classList.add('inapp');
   document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'), m = /^(dosh-cosmos|dosh-network)\.html/.exec(h); e.preventDefault();
     if (m) parent.postMessage({ doshHeart: m[1] === 'dosh-cosmos' ? 'cosmos' : 'stars' }, '*');
-    else if (/^doshpool-app\.html/.test(h)) parent.postMessage({ doshGo: 'dash' }, '*');
+    else if (/^(dashboard-app|dashboard-demo)\.html/.test(h)) parent.postMessage({ doshGo: 'dash' }, '*');
+    else if (/^signup\.html/.test(h)) parent.postMessage({ doshGo: 'join' }, '*');   /* members are already signed up: back to Get started */
     else top.location.href = a.href; }, true); }</script>
 <style>
 :root {
@@ -212,6 +213,7 @@ html.pubview .says { width: 200px; }
 html.inapp .themeBtn { display: none !important; }
 html.inapp .top { right: 16px; }   /* no theme button in the app, so Fit · Cosmos moves into the corner */
 @media (max-width: 760px) { html.inapp .top { right: 10px; } }
+html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit · Cosmos pill switches pages */
 </style>
 </head>
 <body>
@@ -303,7 +305,7 @@ html.inapp .top { right: 16px; }   /* no theme button in the app, so Fit · Cosm
       <div><div class="eyebrow" id="acctEye">Your account</div><h2 id="acctName">Duston Archer</h2><div class="who" id="acctWho"></div><span class="tier" id="acctTier">Gold member</span></div>
     </div>
     <div class="acct-grid" id="acctGrid"></div>
-    <div class="acct-btns"><a id="acctA" href="doshpool-app.html">Open Dashboard</a><button id="acctNet">See Network</button></div>
+    <div class="acct-btns"><a id="acctA" href="dashboard-app.html">Open Dashboard</a><button id="acctNet">See Network</button></div>
     <p class="acct-note" id="acctNote">Only you can see this. Other members only ever see your code. Sample figures for this preview.</p>
   </div>
 </div>
@@ -613,7 +615,7 @@ html.inapp .top { right: 16px; }   /* no theme button in the app, so Fit · Cosm
   function setPic(src) { const p = $('pic'); let i = p.querySelector('img'); if (!mePic && i) mePic = i.src; if (!i) { p.innerHTML = '<img alt="" style="width:100%;height:100%;object-fit:cover">'; i = p.querySelector('img'); } i.src = src; }
   function openMaster() {
     const p = POOLS[0]; cardNode = core;
-    cardMode = 'master'; cardAt = null; cardButtons('Open Dashboard', 'doshpool-app.html', 'See Pools');
+    cardMode = 'master'; cardAt = null; cardButtons('Open Dashboard', 'dashboard-app.html', 'See Pools');
     setPic(DUSTY_PIC); $('acctName').textContent = 'Dusty Archer'; $('acctEye').textContent = HERO ? 'The master pool' : 'Your master pool'; $('acctTier').textContent = 'Founder';
     $('acctWho').textContent = 'D000 · Master pool';
     $('acctGrid').innerHTML = HERO ? startGrid('Pools connected', '3', 60)
@@ -642,7 +644,7 @@ html.inapp .top { right: 16px; }   /* no theme button in the app, so Fit · Cosm
   }
   function openAccount() {
     const m = byId[ME], d = m.data, pool = members.filter(x => x.pool === m.pool).sort((a, b) => b.data.ret - a.data.ret), rank = pool.indexOf(m) + 1;
-    cardNode = m; cardMode = 'me'; cardAt = null; cardButtons('Open Dashboard', 'doshpool-app.html', 'See Network'); if (mePic) setPic(mePic); $('acctEye').textContent = 'Your account'; $('acctTier').textContent = 'Gold member';
+    cardNode = m; cardMode = 'me'; cardAt = null; cardButtons('Open Dashboard', 'dashboard-app.html', 'See Network'); if (mePic) setPic(mePic); $('acctEye').textContent = 'Your account'; $('acctTier').textContent = 'Gold member';
     $('acctName').textContent = 'Duston Archer';
     $('acctWho').textContent = `${m.id} · ${m.pool.id} · joined ${d.joined}`;
     $('acctGrid').innerHTML = `<div><span>Balance</span><b>${money(d.value)}</b></div><div><span>Return</span><b class="up">&#8593; ${d.ret.toFixed(1)}%</b></div><div><span>Profit</span><b>${money(d.profit)}</b></div>
