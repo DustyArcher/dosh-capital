@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if (window.DOSH_BARE || /[?&]bare\b/.test(location.search)) document.documentElement.classList.add('bare');   /* DoshTube: just the infographic, no panels */</script>
 <script>if (window.DOSH_HERO || /[?&]hero\b/.test(location.search)) { document.documentElement.classList.add('pubview');
   const b = document.createElement('base'); b.target = '_top'; document.head.appendChild(b); }   /* on the About page, links (Join Dosh, Join Pool) open in the full window */</script>
 <script>/* inside the DoshPool app (Heart tab): the app's own switch and theme take over */
@@ -199,6 +200,7 @@ html.light .pl-orb { background: radial-gradient(circle at 34% 28%, rgba(255,255
 }
 /* hero: the public, show-only version used on the About page */
 html.pubview .hud-top, html.pubview .sessions, html.pubview .hud-right { display: none !important; }
+html.bare .crumb, html.bare .hint, html.bare .hud-bottom, html.bare .panel { display: none !important; }
 html.pubview:not(.inapp) .panel { top: 92px; right: 16px; max-height: calc(100% - 190px); }
 @media (min-width: 761px) { html.pubview.inapp .panel { top: 92px; right: 16px; max-height: calc(100% - 190px); } }
 /* About page: the info panel 20% smaller, below the caption in the top right */
@@ -211,8 +213,7 @@ html.pubview:not(.inapp) .hud-bottom { padding-bottom: 16px; }
   html.pubview:not(.inapp) .panel { position: fixed; left: 8px; right: 8px; bottom: 8px; top: auto; margin: 0; max-height: 0; }
   html.pubview:not(.inapp) .panel.open { max-height: 64%; overflow-y: auto; margin: 0; }
   /* in the app, phones match the member page: title, city row, and the card below the globe */
-  html.pubview.inapp .sessions { display: flex !important; }
-  html.pubview.inapp .hud-top > div:first-child { visibility: visible !important; }
+  /* (title and city row: shown in the app at every width, below) */
 }
 @media (max-width: 760px) {   /* in the app the page scrolls inside its own box, which phones (iPhone too) can glide smoothly */
   html.inapp, html.inapp body { height: 100%; }
@@ -222,6 +223,8 @@ html.pubview:not(.inapp) .hud-bottom { padding-bottom: 16px; }
 @media (prefers-reduced-motion: reduce) { .pill i, .caret { animation: none; } }
 html.inapp #theme { display: none !important; }
 html.pubview.inapp .hud-top, html.pubview.inapp .hud-right { display: flex !important; } html.pubview.inapp .hud-top > div:first-child { visibility: hidden; }   /* in the app: the Fit · Stars pill and clock, no title */
+html.pubview.inapp .sessions { display: flex !important; }   /* in the dashboard: the page header and the city row, as on the member page */
+html.pubview.inapp .hud-top > div:first-child { visibility: visible !important; }
 </style>
 </head>
 <body>
@@ -367,13 +370,14 @@ html.pubview.inapp .hud-top, html.pubview.inapp .hud-right { display: flex !impo
     O = mob ? Math.min(W * 0.235, H * 0.15) : Math.min(W, H) * 0.185; R = O * GS;
     const flat = /pubview|inapp/.test(document.documentElement.className), app = /inapp/.test(document.documentElement.className);   // About page and the app: flatter orbits, like the desktop
     cy = mob ? H * (app ? 0.6 : 0.54) : H * 0.53; OK = mob ? .84 : 1; CAM = mob ? 5.6 : 4.2; SX = .97; SY = flat ? 1.2 : 1.75;
+    if (document.documentElement.classList.contains('bare')) { O *= 1.18; SX = 1.3; SY = 1.32; }   // DoshTube: zoomed in, planets spread wider
     if (cx == null || mob) cx = W / 2;
     $('crumb').style.top = (mob ? H - 128 : H - 124) + 'px';
   }
   addEventListener('resize', size); size();
 
   const theme = () => document.documentElement.classList.contains('light');
-  const PUB = /pubview|inapp/.test(document.documentElement.className);   // About page and the app: still, front-on view
+  const PUB = /pubview|inapp/.test(document.documentElement.className), BARE = document.documentElement.classList.contains('bare');   // About page and the app: still, front-on view
   let yaw = PUB ? -0.25 : 0.6, pitch = PUB ? -0.32 : -0.32, spin = 1, sel = null, hover = null, lastT = performance.now(), coreHot = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // level 0 = currency planets, 1 = Growth Packs orbiting, 2 = inside a pack (its cards orbiting)
@@ -455,7 +459,7 @@ html.pubview.inapp .hud-top, html.pubview.inapp .hud-right { display: flex !impo
     const L = theme(), spd = reduce ? .25 : 1;
     spin += ((sel || level ? .2 : 1) - spin) * Math.min(1, dt * 1.2);
     fxP += ((level ? 0 : 1) - fxP) * Math.min(1, dt * 1.4);
-    if (!dragging && !PUB) yaw += .07 * dt * spin * spd;   // the About page holds the view still; only the planets move
+    if (!dragging && (!PUB || BARE)) yaw += .07 * dt * spin * spd;   // the About page holds the view still; only the planets move
     calm += ((sel || panelPack ? .4 : 1) - calm) * Math.min(1, dt * 1.2);
     PAIRS.forEach(q => { if (q === sel && q.sz != null && q.sz < q.r * OK * .45) q.t += .75 * dt * spd; else q.t += q.sp * dt * calm * spd; });  // chosen pair glides to the front, then all move on slowly together
     const pnl = sel || panelPack;

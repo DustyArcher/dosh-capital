@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if (window.DOSH_BARE || /[?&]bare\b/.test(location.search)) document.documentElement.classList.add('bare');   /* DoshTube: just the infographic, no panels */</script>
 <script>if (window.DOSH_HERO || /[?&]hero\b/.test(location.search)) { document.documentElement.classList.add('pubview');
   const b = document.createElement('base'); b.target = '_top'; document.head.appendChild(b); }   /* on the About page, links (Join Dosh, Join Pool) open in the full window */</script>
 <script>/* inside the DoshPool app (Heart tab): the app's own switch and theme take over */
@@ -190,6 +191,7 @@ html.light .acct { background: rgba(255,255,255,.48); }
 html.pubview .hero, html.pubview .collapse, html.pubview .top, html.pubview .themeBtn, html.pubview .ask, html.pubview .acct .pic-edit { display: none !important; }
 html.pubview .right { top: 92px; right: 14px; width: 200px; padding: 12px 14px 8px; }
 html.pubview canvas#net { touch-action: pan-y; }
+html.bare .left, html.bare .right, html.bare .ringwrap, html.bare .says, html.bare .tip, html.bare .modal { display: none !important; }
 /* About page: a static info panel on the left, the Dosh dial and Dosh says on the right */
 .left .pub { display: none; }
 html.pubview .left > *:not(.pub) { display: none !important; }
@@ -209,6 +211,11 @@ html.pubview .says { width: 200px; }
 .pub .fine { margin: 12px 2px 0; font-size: 10.5px; color: var(--faint); }
 @media (max-width: 760px) { html.pubview .left, html.pubview .ringwrap { display: none !important; } }
 @media (max-width: 760px) { html.pubview .right { display: none; } }
+@media (min-width: 761px) {   /* in the dashboard on desktop: the page header, and the left panel back in its place with the Forces sliders and Display switches */
+  html.pubview.inapp .hero { display: block !important; }
+  html.pubview.inapp .left { top: 172px; bottom: 16px; transform: none; max-height: none; width: 300px; padding: 20px 18px 14px; }
+  html.pubview.inapp .left > .appctl { display: block !important; }
+}
 @media (max-width: 760px) {   /* in the app, phones match the member page: title and the Inspector sheet, which holds the public info */
   html.pubview.inapp .hero { display: block !important; }
   html.pubview.inapp .left { display: flex !important; flex-direction: column; overflow-y: auto; }
@@ -261,14 +268,14 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   <div class="h">Top contributors to DoshCoin</div>
   <div class="box list" id="tops"></div>
 
-  <div class="h">Forces</div>
-  <div class="box">
+  <div class="h appctl">Forces</div>
+  <div class="box appctl">
     <label class="slider">Spread <input type="range" id="spread" min="60" max="140" value="100"></label>
     <label class="slider">Cluster size <input type="range" id="cluster" min="60" max="150" value="100"></label>
   </div>
 
-  <div class="h">Display</div>
-  <div class="box">
+  <div class="h appctl">Display</div>
+  <div class="box appctl">
     <label class="tog">Hub labels <input type="checkbox" id="oLabels" checked></label>
     <label class="tog">Member codes <input type="checkbox" id="oCodes"></label>
     <label class="tog">Particle flow <input type="checkbox" id="oFlow" checked></label>
@@ -369,6 +376,7 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
 
   /* ---------- layout (re-run when the Forces sliders move) ---------- */
   let spread = 1, cluster = 1, orbitV = 0;
+  if (document.documentElement.classList.contains('bare')) spread = 1.35;   // DoshTube: pools spread a little wider
   function layout() {
     core.x = core.y = core.z = 0;
     hubs.forEach(h => { const A = 212 * spread; h.x = h.dir[0] * A; h.y = h.dir[1] * A; h.z = h.dir[2] * A * .4; });
@@ -383,6 +391,7 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   const cv = $('net'), ctx = cv.getContext('2d');
   let W, H, DPR, mob = false;
   const cam = { roll: 0, yaw: 0, pitch: 0, zoom: 1.18, tx: 0, ty: 0, tz: 0, zoomT: 1.18, txT: 0, tyT: 0, tzT: 0 };
+  if (document.documentElement.classList.contains('bare')) cam.zoom = cam.zoomT = 1.5;   // DoshTube: the pools fill the player
   const stars = Array.from({ length: 260 }, () => ({ x: rnd(), y: rnd(), r: rnd() * 1.2 + .2, t: rnd() * TAU }));
   function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; mob = W < 760; core.size = mob ? 40 : 34.5;   // D000 a little bigger on phones
     cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
