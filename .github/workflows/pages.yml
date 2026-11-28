@@ -1,0 +1,45 @@
+# Publishes the website (the site/ folder) to GitHub Pages.
+# Runs every time something is merged into main, or by hand from the Actions tab.
+# One-time setup on GitHub: Settings → Pages → Source → "GitHub Actions".
+#
+# Only the site/ folder is published: docs/, archive/ and previews/ stay private.
+# Never put API keys, passwords or member data in site/: everything in it is public.
+
+name: Publish site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publish at a time; a newer one waits for the current one to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v5
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the site folder
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
