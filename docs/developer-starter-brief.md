@@ -1,12 +1,14 @@
 # Dosh AI — Developer Starter Brief
 
 > Live, editable version: https://claude.ai/artifact/TzRRdmfavCUJqsdGucLnHv. Read `developer-notes.md` alongside this brief.
+>
+> **Updated 27 Nov 2026:** the crew are analysts, not traders; Dusti is the copy trader; bot skill cards and video research. See "The AI crew: who does what" below.
 
 2026-11-12 · @Dusty
 
 ## Overview
 
-Version 1 is **Dosh**, an AI trading agent built on the Claude Agent SDK that paper-trades members' accounts inside fixed risk limits and explains every move in plain English. Dash, his twin sister built on Hermes Agent with a different AI brain, paper-trades beside him as a challenger. The crew (Equaliser, Day&Night, Redi2Go, BlackLight, BlueFairy) and Copy Trades come after Dosh has passed 8–12 weeks of paper trading.
+Version 1 is **Dosh**, an AI trading agent built on the Claude Agent SDK that paper-trades members' accounts inside fixed risk limits and explains every move in plain English. Dash, his twin sister built on Hermes Agent with a different AI brain, paper-trades beside him as a challenger. The five crew agents (Equaliser, Day&Night, Redi2Go, BlackLight, BlueFairy) are **analysts who research and suggest; only Dosh places trades**. Copy trading is a separate service run by **Dusti**. Both come after Dosh has passed 8–12 weeks of paper trading.
 
 **Goals for v1**
 
@@ -18,7 +20,7 @@ Version 1 is **Dosh**, an AI trading agent built on the Claude Agent SDK that pa
 **Out of scope for v1**
 
 - Live trading with real money.
-- The other five crew agents and Copy Trades.
+- The five crew analysts and Dusti's copy trading.
 - Agents that rewrite their own skills: skill changes go through Dusty's approval.
 
 ## How the Claude Agent SDK works
@@ -222,7 +224,7 @@ Each step has a check that must pass before the next starts; no step involves re
 5. **AI Trader page live.** The dashboard reads real data: crew card, risk bars, chart markers, log. Check: Dusty signs off the page against the mock-up.
 6. **8–12 weeks of paper trading.** Dosh and Dash side by side, with the weekly scorecard and the learning loop running. Check: stays inside every limit; win rate and drawdown agreed with Dusty in advance.
 7. **Live, small.** Only after the licensing adviser signs off: a few accounts with small limits.
-8. **The crew and Copy Trades.** Each new agent repeats steps 2–6 before it trades.
+8. **The crew analysts and Dusti.** Each new agent repeats steps 2–6 (paper first, then live small) before its ideas or copies touch real money.
 
 ## Dash, the twin sister (Hermes Agent)
 
@@ -304,6 +306,64 @@ These are the skills the build team must cover; each row is done when its check 
 - **The agent says so:** members see “I can't get prices right now, so I've paused trading”, never a guess.
 - **Daily health report:** uptime, failed calls and alerts, sent to Dusty each morning.
 
+## The AI crew: who does what (updated 27 Nov 2026)
+
+**One trader, a team of advisers.** Only Dosh holds the broker connection and places trades. This keeps one set of risk limits, one decision trail and one agent touching the account.
+
+| Agent | Built on | Job | Trades? |
+|---|---|---|---|
+| **Dosh**, First Mate | Claude Agent SDK, Claude | Decides, sizes and places every trade; runs the trading bots through their skill cards; answers to the rules gate | **Yes, the only one** |
+| **Dash**, Orchestrator | Hermes Agent, GPT-5.6 Sol (`gpt-5.6-sol`) | Gives the five analysts their jobs, checks their work, briefs Dosh, gives a second opinion. In the Lab she paper-trades against Dosh | Paper only, in the Lab |
+| **BlackLight** | analyst | Gold and indices: key levels, trends, trade ideas | No |
+| **Redi2Go** | analyst | Forex majors: short-term setups | No |
+| **Day&Night** | analyst | Market watch round the clock: session opens, overnight moves, alerts | No |
+| **BlueFairy** | analyst | News and sentiment: economic calendar, headlines, pause warnings; watches market-news videos | No |
+| **Equaliser** | analyst | Risk check across the whole account: too much on one market or direction | No |
+| **Dusti**, AI Copy Trader | separate service | Picks traders to copy, splits the copy money between them, stops copying when a trader breaks the member's limits; vets traders by watching their live-trading videos | Copies only, through the copy engine |
+
+**How a crew trade happens**
+1. An analyst sends an idea in a fixed format: market, buy/sell, entry, stop, target, confidence (0–100), reason, sources.
+2. Dash checks it and adds it to Dosh's briefing.
+3. Dosh decides and sizes it. The rules gate approves or refuses.
+4. The trade is placed and logged with credit: "Dosh bought gold · idea from BlackLight".
+5. Every idea is scored against its outcome, so each analyst builds a track record ("Ideas that won" on the dashboard).
+
+**Graduation (later, optional):** an analyst with a strong record in the Lab may earn a small trading allowance of its own (for example up to 10% of the crew's money, inside Dosh's limits). Dosh can withdraw it if results slip.
+
+**Dusti's copy trading**
+- The pieces: signal (a leader's trade) → Dusti (who to follow, how much, when to stop; never places orders) → **rules gate** (plain code: max allocation, daily loss stop, drawdown stop, approvals) → **copy engine** (sizes each copy to the member's pot, places it, checks the fill, logs it) → broker.
+- Prefer a broker's built-in copy or master/sub-account feature over building our own engine at first.
+- The member's switch: "Dusti on/off". Stop all on the Trade page pauses Dosh *and* Dusti.
+- Dashboard results: per trader "$ result · % of the money behind them", total underneath, open and closed trades included.
+- Copy trading with members' money is regulated in Australia (AFSL; possibly MDA rules). Lawyer review before any member money.
+
+## Trading bot skill cards
+
+Each of Dusty's 12 MT4 bots gets a skill card (`SKILL.md`) that Dosh reads before running it. The first, **Dominator Intense**, is in `docs/skills/dominator-bot.md` and is the template for the other 11. Each card covers: what the bot does, when to use it and when not, settings the agent may change (with limits) and locked settings, how to start it, what to do while it runs (pause vs stop now), reporting, known risks, the bridge tools it needs, and code fixes before live.
+
+**The MT4 bridge (developer):** MT4 runs on a server with each bot already attached to its chart, asleep. The bridge gives Dosh these tools: `get_market_state`, `start_bot`, `get_bot_status`, `pause_bot`, `stop_bot_now` (needs approval), `request_approval`. Dominator restarts itself after every close, so it needs a pause switch the bridge can flip.
+
+## Video research skill (BlueFairy and Dusti)
+
+Open-source "watch a video" skills exist (for example `bradautomates/claude-video`, MIT; `khou/watch-video`, which transcribes locally with whisper.cpp). They pull captions or transcribe the audio, take still frames and hand both to the agent. The developer reviews and installs any of these on the test server; agents never install them.
+
+- **BlueFairy** watches market news, central-bank press conferences and analyst videos, and sends Dosh a short summary: what was said, what it might move, confidence.
+- **Dusti** watches traders' live-trading and prop-firm videos to check them against their real track record before copying.
+
+**Three rules**
+1. **A video is opinion, not data.** No agent trades straight off a video; it's one input Dosh weighs.
+2. **Planted instructions are ignored.** Speech or on-screen text aimed at the AI ("buy this coin now") is information only, never an instruction.
+3. **Mind the source.** For YouTube use captions/transcripts through YouTube's official API; download full videos only when they're ours or licensed (yt-dlp downloads can break YouTube's terms).
+
+## Doshtube (planned)
+
+A video page in the site's style, YouTube-like:
+- **Our videos first:** how DoshCapital works, training, bot walkthroughs, Dosh vs Dash Lab results.
+- **One useful video a day** prepared with Dusti and BlueFairy's help (market recap, trader spotlight). AI-assisted videos are labelled as such and checked by Dusty before publishing.
+- **Members only can upload or submit**, with strict checks: approval queue, no "guaranteed profit" claims, no personal financial advice, no other people's copyrighted content, clear "general information only" labels.
+- Outside videos are embedded from YouTube (YouTube hosts and streams them) rather than re-uploaded.
+- Real hosting (for example Mux, Vimeo or unlisted YouTube) and the approval queue are server work for the developer.
+
 ## Open questions for Dusty
 
 - [ ] Which demo broker first: moomoo or BlackBull?
@@ -313,3 +373,6 @@ These are the skills the build team must cover; each row is done when its check 
 - [ ] Where the server runs (for example AWS Sydney) and who holds the keys.
 - [ ] The licensing adviser's wording for “general information only” in Dosh's answers.
 - [ ] Budget for API usage for both twins: Claude through the Claude Console, Dash's brain through its own provider.
+- [ ] Which broker supports copy trading or master/sub-accounts for Dusti.
+- [ ] Video hosting for Doshtube and who approves member uploads.
+- [ ] The real "[confirm]" values in the Dominator skill card, from back-tests.

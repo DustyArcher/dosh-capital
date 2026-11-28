@@ -48,10 +48,12 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 - Summary: `summary.invested`, `summary.current`, `summary.profit`, `summary.net`, `summary.finalBalance`
 - Packs and DoshCoin: `packs.invested`, `packs.profit`, `doshcoin.acquired`
 - Spare change: `change.pot`, `change.fromWallet`, `change.fromCards`, `change.toGo`
-- Trading: `trader.balance`, `trader.openCount`, `trader.profitAllTime`, `trader.approvals`, `copy.allocated`, `copy.result`, `limits.dailyLoss`, `limits.drawdown`
+- Trading: `trader.balance`, `trader.openCount`, `trader.profitAllTime`, `trader.approvals`, `copy.balance` (Balance managed by Dusti), `copy.allocated`, `copy.result`, `limits.dailyLoss`, `limits.drawdown`
 - Network: `referrals.rewardsAllTime`, `network.referrals`, `pool.members`, `support.tickets`
 
 Get started pop-up: opens on a new member's first visit and again from Settings › Get started. Fill `onboarding.stepsDone` (0 to 5), tick each finished step (`li.done`), and stop opening it automatically once all 5 are done. "See an example" uses the sample member John Doe, never a real member.
+
+Trade page (updated 27 Nov): left column is **Dosh** (AI trader), right column is **Dusti** (AI copy trader). Crew cards: Dosh shows today's trades and profit; analysts (BlackLight, Redi2Go…) show "Researching", ideas today and "Ideas that won", because only Dosh trades. Every trade in Open trades, the log and the approvals is credited "idea from <analyst>". Dusti's switch (`#atDusti`) turns his copying on or off; Stop all pauses both. Copy results show "$ result · %" per trader (result ÷ allocated) and include open and closed trades.
 
 Lists (stacked cards, wallet cards, referral cards) are drawn by script: replace the blank renders (`window.BLANK`) with the member's records from the server.
 

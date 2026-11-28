@@ -51,3 +51,7 @@ Open any file in `site/` in a browser. Add `?light` to the address for light mod
 - No API keys, passwords or member data in this repository. Keys live on the server only.
 - Agent code and skills go in their own private repositories (`dosh-agents`, `dosh-skills`), as the brief describes.
 - Legal text and any return figures are reviewed by a lawyer or compliance adviser before launch.
+
+## Skills
+
+`docs/skills/` holds skill cards the agents read before acting. `dominator-bot.md` (Dominator Intense) is the template for the other trading bots.
