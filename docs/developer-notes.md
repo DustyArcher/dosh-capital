@@ -42,7 +42,8 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 | `contact.html` | Moved to the new template (29 Nov). The form is front-end only: send it to email or the CRM. `?topic=complaint` (DoshTube "Report this video") opens it on "A complaint". Phone and support email are still placeholders. |
 | `checkout.html` | Front-end only. See **Checkout** below. |
 | `doshtube.html` | Sample videos and titles until the real ones arrive. Upload, subscribe, like, save and comment are members only (they open the log-in). |
-| Old-template pages | `faq`, `how-it-works`, `memberships`, `pools`, `referrals`, `signup` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
+| `faq`, `referrals`, `signup` | Moved to the new template in the Contact page format (29 Nov). Sign-up and the referral calculator are front-end only: connect sign-up to account creation and ID verification. The sign-up form has a reCAPTCHA placeholder above "Create my account": put the real Google reCAPTCHA (or Cloudflare Turnstile) widget there and check its token on the server. |
+| Old-template pages | `how-it-works`, `memberships`, `pools` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
 
 ### Dashboard data fields (`data-f` in `dashboard-app.html`)
 
