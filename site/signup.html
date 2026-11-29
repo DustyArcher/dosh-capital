@@ -495,6 +495,16 @@ html.light .sect + .sect { border-top-color: #e7e3da; }
 html.light .feat .meta b { color: #1f6f63; }
 html.light .ring-tot, html.light .legend b { color: #15191f; }
 </style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="nav">

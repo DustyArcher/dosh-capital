@@ -673,7 +673,10 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   }
   // the card sits right beside your own star
   function placeCard() { const me = cardAt ? cardAt() : (n => ({ px: n.px, py: n.py, r: n.size * n.ps }))(cardNode || byId[ME]), c = modal.querySelector('.acct'), w = c.offsetWidth, h = c.offsetHeight, r = me.r, cl = (v, a, b) => Math.max(a, Math.min(b, v));
-    let x, y; if (mob) { x = (W - w) / 2; y = me.py + r + 14; if (y + h > H - 10) y = me.py - r - 14 - h; }
+    let x, y; if (mob) { x = (W - w) / 2; y = me.py + r + 14; if (y + h > H - 10) y = me.py - r - 14 - h;
+      /* About page on a phone: the tabs and caption sit over the top of this frame, so the card never goes under them:
+         a sphere in the top half gets the card at the bottom, one lower down gets it just below the caption */
+      if (HERO && !document.documentElement.classList.contains('inapp')) { const safe = 132; y = me.py < H / 2 ? H - h - 12 : safe; if (y < safe) y = safe; } }
     else { x = me.px + r + 22; if (x + w > W - 270) x = me.px - r - 22 - w; y = me.py - h * .35; }
     c.style.left = cl(x, 10, W - w - 10) + 'px'; c.style.top = cl(y, 10, H - h - 10) + 'px'; }
   addEventListener('resize', () => { if (modal.classList.contains('open')) placeCard(); });
@@ -681,7 +684,8 @@ html.pubview.inapp .top { display: flex !important; }   /* in the app the Fit ·
   $('acctX').onclick = closeAccount;
   $('acctNet').onclick = () => { const m = cardMode, h = cardNode, a = cardAt && cardAt(); closeAccount();
     if (m === 'me') enterNet(); else if (m === 'master') enterPools(); else enterPool(h, a ? { x: a.px, y: a.py, r: a.r } : null); };
-  modal.addEventListener('click', e => { if (e.target === modal) closeAccount(); });
+  addEventListener('pointerdown', () => { modal._was = modal.classList.contains('open'); }, true);
+  modal.addEventListener('click', e => { if (e.target === modal && modal._was) closeAccount(); });   // the tap that opened the card doesn't also close it
   $('meChip').onclick = openAccount;
   // a photo the member picks stays in their own browser for this preview
   $('picEdit').onclick = () => $('picIn').click();

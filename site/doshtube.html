@@ -923,6 +923,16 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
 @media (max-width: 860px) { .dc-two, .dc-two-even { grid-template-columns: 1fr; gap: 22px; } .dc-kpis { grid-template-columns: 1fr 1fr; } .dc-tree { grid-template-columns: 1fr; } .dc-master::after { display: none; } }
 @media (max-width: 600px) { .how.dc-sec .steps { grid-template-columns: 1fr; } .dc-hero { padding-top: 120px; } .dc-hero p br, .dc-head p br { display: none; } .dc-kpi b { font-size: 19px; } }
 </style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -1057,7 +1067,7 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
     </nav>
     <nav class="dt-sg">
       <a class="dt-si" href="#" data-upload><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Upload rules</span></a>
-      <a class="dt-si" href="contact.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg><span>Report a video</span></a>
+      <a class="dt-si" href="contact.html?topic=complaint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg><span>Report a video</span></a>
     </nav>
     <div class="dt-sfoot"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-legal.html">Privacy &amp; Legal</a><p>Anyone can watch. Subscribing, saving, comments and uploads are for members.</p><p>General information only, not financial advice.</p><p>&copy; 2026 Dosh Capital</p></div>
   </aside>
@@ -1102,7 +1112,7 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
               <button type="button" class="dt-act" id="dtShare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v1"/></svg><span>Share</span></button>
               <a class="dt-act" href="dashboard-app.html" data-login><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Save</span></a>
               <span class="dt-mwrap"><button type="button" class="dt-act dt-dots" id="dtDots" aria-label="More" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg></button>
-                <span class="dt-menu" id="dtMenu" hidden><a href="contact.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>Report this video</a><a href="#" data-upload><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Upload rules</a></span></span>
+                <span class="dt-menu" id="dtMenu" hidden><a href="contact.html?topic=complaint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>Report this video</a><a href="#" data-upload><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Upload rules</a></span></span>
             </div>
           </div>
           <div class="dt-desc" id="dtDesc"><div class="dt-dm" id="dtDM"></div><p id="dtDD"></p>
@@ -1919,10 +1929,13 @@ html.light .dt-up:hover { background: #15191f; color: #fff; }
 .dt-slide { height: var(--sh); scroll-snap-align: start; scroll-snap-stop: always; display: flex; justify-content: center; align-items: flex-end; gap: 14px; padding: 6px 0 14px; box-sizing: border-box; }
 .dt-sclip.dt-sv { position: relative; top: auto; bottom: auto; left: auto; transform: none; flex: none; height: 100%; width: calc((var(--sh) - 20px) * .5625); border-radius: 14px; background: #000; border: 1px solid var(--dt-line); box-sizing: border-box; }
 .dt-sclip .dt-hook { font-size: 26px; }
-.dt-sinfo { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0)); color: #fff; }
+.dt-scol { position: relative; flex: none; height: 100%; }
+.dt-sinfo { position: absolute; left: 1px; right: 1px; bottom: 1px; border-radius: 0 0 13px 13px; pointer-events: none; padding: 60px 16px 16px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0)); color: #fff; }
 .dt-sinfo .dt-sch { display: flex; align-items: center; gap: 9px; font: 700 13px 'Manrope', sans-serif; margin-bottom: 8px; }
 .dt-sinfo .dt-av { width: 30px; height: 30px; }
-.dt-sinfo .dt-sub { height: 25px; padding: 0 11px; margin-left: 4px; font-size: 10px; }
+.dt-sinfo a { pointer-events: auto; }
+@media (min-width: 761px) { html.light .dt-sinfo .dt-sub { background: #fff; color: #0f1724; } }   /* over the video: always the white pill */
+.dt-sinfo .dt-sub { height: 30px; padding: 0 13px; margin-left: auto; font-size: 12px; }   /* right-aligned, 20% bigger */
 .dt-sinfo p { margin: 0; font: 600 13.5px/1.4 'Manrope', sans-serif; }
 .dt-sacts { display: flex; flex-direction: column; gap: 14px; padding-bottom: 4px; }
 .dt-sacts a, .dt-sacts button { display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: var(--dt-text); font: 600 11px 'Manrope', sans-serif; cursor: pointer; }
@@ -2038,25 +2051,25 @@ html.light .dt-wplay.embed { background: #f4f2ed; }
 .dt-wch .dt-av { width: 42px; height: 42px; }
 .dt-wch b { display: block; font: 700 15px 'Manrope', sans-serif; }
 .dt-wch small { font: 500 12.5px 'Manrope', sans-serif; color: var(--dt-mute); }
-.dt-sub { display: inline-flex; align-items: center; height: 25px; padding: 0 11px; margin-left: 10px; border-radius: 999px; background: #fff; color: #0f1724; font: 700 10px 'Manrope', sans-serif; transition: background .4s ease; }
+.dt-sub { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; margin-left: 10px; border-radius: 999px; background: #fff; color: #0f1724; font: 700 12px 'Manrope', sans-serif; transition: background .4s ease; }
 .dt-sub:hover { background: #e3e7ee; }
 html.light .dt-sub { background: #15191f; color: #fff; }
 html.light .dt-sub:hover { background: #2b313c; }
 .dt-wacts { display: flex; gap: 6px; align-items: center; }
-.dt-ld { display: inline-flex; height: 25px; border-radius: 999px; background: var(--dt-chip); overflow: hidden; }
-.dt-ld a { display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; color: var(--dt-text); font: 700 10px 'Manrope', sans-serif; transition: background .4s ease; }
-.dt-ld a + a { border-left: 1px solid var(--dt-line); padding: 0 8px; }
+.dt-ld { display: inline-flex; height: 30px; border-radius: 999px; background: var(--dt-chip); overflow: hidden; }
+.dt-ld a { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; color: var(--dt-text); font: 700 12px 'Manrope', sans-serif; transition: background .4s ease; }
+.dt-ld a + a { border-left: 1px solid var(--dt-line); padding: 0 10px; }
 .dt-ld a:hover, .dt-act:hover { background: rgba(255,255,255,.16); }
 html.light .dt-ld a:hover, html.light .dt-act:hover { background: rgba(21,25,31,.12); }
-.dt-act { display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--dt-chip); color: var(--dt-text); font: 700 10px 'Manrope', sans-serif; cursor: pointer; transition: background .4s ease; }
-.dt-wacts svg { width: 13px; height: 13px; }
+.dt-act { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--dt-chip); color: var(--dt-text); font: 700 12px 'Manrope', sans-serif; cursor: pointer; transition: background .4s ease; }
+.dt-wacts svg { width: 16px; height: 16px; }
 .dt-wtrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 12px; }
 .dt-wtrow .dt-wt { margin: 0; }
 .dt-sub-t { flex: none; }
 .dt-sub-m { display: none; }
-.dt-dots { width: 25px; padding: 0; justify-content: center; }
+.dt-dots { width: 30px; padding: 0; justify-content: center; }
 .dt-mwrap { position: relative; }
-.dt-menu { position: absolute; right: 0; top: 31px; z-index: 30; min-width: 200px; padding: 8px 0; border-radius: 12px; background: #1b2535; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7); }
+.dt-menu { position: absolute; right: 0; top: 36px; z-index: 30; min-width: 200px; padding: 8px 0; border-radius: 12px; background: #1b2535; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7); }
 html.light .dt-menu { background: #fff; box-shadow: 0 14px 34px -10px rgba(15,23,36,.35); }
 .dt-menu a { display: flex; align-items: center; gap: 12px; padding: 9px 16px; font: 500 13.5px 'Manrope', sans-serif; color: var(--dt-text); white-space: nowrap; }
 .dt-menu a:hover { background: var(--dt-hov); }
@@ -2144,6 +2157,9 @@ html.light .dt-rules { border-color: #e7e3da; }
 }
 @media (max-width: 760px) {
   .dt { --navh: 72px; --toph: 104px; }
+  /* phone: no topic pills while a video or a Short is open */
+  .dt-shell.watching, .dt-shell.shorting { --toph: 60px; }
+  .dt-shell.watching .dt-cscroll, .dt-shell.shorting .dt-cscroll { display: none; }
   .dt-grid { grid-template-columns: 1fr; gap: 44px; }
   .dt-grid:not(.dt-mgrid) > .dt-card { position: relative; }
   .dt-grid:not(.dt-mgrid) > .dt-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: -22px; height: 1px; background: linear-gradient(90deg, rgba(150,160,175,0) 0%, rgba(150,160,175,.45) 50%, rgba(150,160,175,0) 100%); pointer-events: none; }
@@ -2167,12 +2183,27 @@ html.light .dt-rules { border-color: #e7e3da; }
   .dt-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
   .dt-shortsv { --sh: calc(100vh - var(--navh) - var(--toph) - 8px); }
   .dt-slide { padding: 0 0 8px; }
-  .dt-sclip.dt-sv { width: 100%; max-width: calc((var(--sh) - 8px) * .5625); }
-  .dt-sacts { position: absolute; right: 50%; margin-right: calc(-1 * min(50%, (var(--sh) - 8px) * .28125) + 10px); bottom: 120px; gap: 12px; z-index: 2; }
-  .dt-slide { position: relative; }
-  .dt-sacts a, .dt-sacts button { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
-  .dt-sacts i { width: 42px; height: 42px; background: rgba(0,0,0,.42); }
-  .dt-sinfo { padding-right: 70px; }
+  /* phone: the title and channel sit under the Short, the buttons beside it */
+  .dt-slide { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .dt-scol { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+  .dt-sclip.dt-sv { flex: 1; height: auto; min-height: 0; width: 100%; max-width: none; }
+  .dt-sinfo { position: static; padding: 10px 2px 0; background: none; color: var(--dt-text); border-radius: 0; pointer-events: auto; }
+  .dt-sinfo .dt-sch { margin-bottom: 4px; }
+  .dt-sinfo p { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* phone: the Short fills the width, the buttons float over its right edge with no circles */
+  .dt-sacts { position: absolute; right: 8px; bottom: 112px; z-index: 2; gap: 16px; padding: 0; }
+  .dt-sacts a, .dt-sacts button { color: #fff; font-size: 11px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+  .dt-sacts i { width: 36px; height: 30px; background: none !important; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+  .dt-sacts svg { width: 26px; height: 26px; }
+  .dt-sclip .dt-fig.dt-face { width: 60%; margin-left: -6%; }   /* face clear of the buttons */
+  .dt-slide { height: auto; padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, rgba(150,160,175,0), rgba(150,160,175,.45), rgba(150,160,175,0)) 1; }
+  .dt-slide:last-child { border-bottom: 0; margin-bottom: 0; }
+  /* same 9:16 shape as the Shorts on the home page, sized so the Short and its title fit on one screen */
+  .dt-slide { --cw: min(100%, calc((var(--sh) - 120px) * .5625)); }
+  .dt-scol { height: auto; width: var(--cw); margin: 0 auto; }
+  .dt-sclip.dt-sv { flex: none; width: 100%; aspect-ratio: 9 / 16; height: auto; }
+  .dt-sfeed { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+  .dt-sacts { top: auto; bottom: 150px; right: calc((100% - var(--cw)) / 2 + 8px); transform: none; gap: 14px; }
   .dt-snav { display: none; }
   .dt-soon { top: calc(50% + 42px); }
   .dt-wt { font-size: 18px; }
@@ -2185,9 +2216,9 @@ html.light .dt-rules { border-color: #e7e3da; }
   .dt-wacts { width: 100%; }
   .dt-act span, .dt-ld a span { display: none; }
   .dt-ld { margin-left: auto; }
-  .dt-ld a { padding: 0 9px; }
+  .dt-ld a { padding: 0 11px; }
   .dt-th .dt-hook { font-size: 13px; }
-  .dt-act { padding: 0 9px; }
+  .dt-act { padding: 0 11px; }
   .dt-ni { grid-template-columns: 150px 1fr; }
   .dt-ubox { padding: 28px 20px 22px; }
 }
@@ -2306,7 +2337,7 @@ html.light .dt-rules { border-color: #e7e3da; }
     toTop();
     if (p !== false) push({ v: id }, '#watch=' + id); };
   /* Shorts view: the side menu stays, one tall Short at a time, scroll or use the arrows */
-  const slide = v => `<div class="dt-slide" data-s="${v.id}"><div class="dt-sclip dt-sv">${art(v)}${hook(v.hook)}
+  const slide = v => `<div class="dt-slide" data-s="${v.id}"><div class="dt-scol"><div class="dt-sclip dt-sv">${art(v)}${hook(v.hook)}</div>
       <div class="dt-sinfo"><div class="dt-sch">${avatar(v.ch)}<span>${v.by || v.ch}</span><a class="dt-sub" href="dashboard-app.html" data-login>Subscribe</a></div><p>${v.t}</p></div></div>
     <div class="dt-sacts">
       <a href="dashboard-app.html" data-login aria-label="Like (members)"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7c1.2 0 2 .9 2 2v3h5.2a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17 20H7"/></svg></i>Like</a>
@@ -2316,20 +2347,21 @@ html.light .dt-rules { border-color: #e7e3da; }
     </div></div>`;
   const feed = $('dtSFeed');
   feed.innerHTML = S.map(slide).join('');
-  const sIndex = () => Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
+  const slides = () => feed.children, topOf = i => slides()[i] ? slides()[i].offsetTop - feed.offsetTop - (slides()[0].offsetTop - feed.offsetTop) : 0;
+  const sIndex = () => { let best = 0, d = 1e9; for (let i = 0; i < slides().length; i++) { const x = Math.abs(topOf(i) - feed.scrollTop); if (x < d) { d = x; best = i; } } return best; };
   function snav() { const a = document.querySelectorAll('[data-sn]'), i = sIndex(); a[0].disabled = i <= 0; a[1].disabled = i >= S.length - 1; }
   function shorts(id, p) { closeSide();
     const sv = $('dtShortsV'), i = Math.max(0, SHORT_IDS.indexOf(id));
     $('dtBrowse').hidden = true; $('dtWatchV').hidden = true; shell.classList.remove('watching'); shell.classList.add('shorting');
     sv.hidden = false; sv.classList.add('dt-fade');
-    feed.style.scrollSnapType = 'none'; feed.scrollTop = i * feed.clientHeight; feed.style.scrollSnapType = '';
+    feed.style.scrollSnapType = 'none'; feed.scrollTop = topOf(i); feed.style.scrollSnapType = '';
     requestAnimationFrame(() => requestAnimationFrame(() => sv.classList.remove('dt-fade')));
     document.querySelectorAll('.dt-side [data-pill], .dt-side [data-ch], .dt-side [data-home]').forEach(a => a.classList.remove('on'));
     document.querySelectorAll('.dt-side [data-shorts]').forEach(a => a.classList.add('on'));
     document.querySelectorAll('.dt-chip').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', false); });
     toTop(); snav(); feed.focus({ preventScroll: true });
     if (p !== false) push({ s: S[i].id }, '#shorts=' + S[i].id); }
-  const sGo = d => { const i = Math.min(S.length - 1, Math.max(0, sIndex() + d)); feed.scrollTo({ top: i * feed.clientHeight, behavior: 'smooth' }); };
+  const sGo = d => { const i = Math.min(S.length - 1, Math.max(0, sIndex() + d)); feed.scrollTo({ top: topOf(i), behavior: 'smooth' }); };
   document.querySelectorAll('[data-sn]').forEach(b => b.addEventListener('click', () => sGo(+b.dataset.sn)));
   feed.addEventListener('scroll', () => { clearTimeout(feed._t); feed._t = setTimeout(() => { snav();
     const v = S[sIndex()]; if (v) try { history.replaceState({ s: v.id }, '', '#shorts=' + v.id); } catch (e) {} }, 160); });
@@ -2338,7 +2370,7 @@ html.light .dt-rules { border-color: #e7e3da; }
       try { navigator.clipboard.writeText(u).then(() => toast('Link copied'), () => toast('Copy this link: ' + u)); } catch (x) { toast('Copy this link: ' + u); } } });
   addEventListener('keydown', e => { if (!shell.classList.contains('shorting') || e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); sGo(1); } if (e.key === 'ArrowUp') { e.preventDefault(); sGo(-1); } });
-  addEventListener('resize', () => { if (shell.classList.contains('shorting')) { const i = sIndex(); feed.scrollTop = i * feed.clientHeight; } });
+  addEventListener('resize', () => { if (shell.classList.contains('shorting')) { const i = sIndex(); feed.scrollTop = topOf(i); } });
 
   /* the infographic is drawn at 960×540 and scaled to the player, so it looks the same on a phone */
   function fitEmbed() { const f = document.querySelector('.dt-embed'); if (f) { const pl = $('dtPlayer'); f.style.transform = `scale(${Math.max(pl.clientWidth / 960, pl.clientHeight / 540)})`; } }   // cover the player, no gap at the edges

@@ -1,6 +1,6 @@
 # Developer notes: read before you start
 
-Last updated 18 November 2026. Questions go to Dusty.
+Last updated 29 November 2026. Questions go to Dusty.
 
 ## 1. Corrections to the two docs (waiting to be accepted in the live checklist)
 
@@ -39,7 +39,10 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 | `privacy-legal.html` | Draft legal text for lawyer review. Placeholders (dotted yellow) for ABN, AFSL number, AFCA number, payment provider, withdrawal limits and overseas data locations. "Leave a Reply" form needs: a `FEEDBACK_URL` endpoint, Google reCAPTCHA (placeholder box is marked), server-side token check, and real Google/Trustpilot review links. |
 | `index.html` | The Feedback / Leave a review icons use the same `FEEDBACK_URL` and `REVIEW_LINKS`: fill in once. |
 | `about.html` | Done. Team photos are embedded. |
-| Old-template pages | `contact`, `faq`, `how-it-works`, `memberships`, `pools`, `referrals`, `signup` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
+| `contact.html` | Moved to the new template (29 Nov). The form is front-end only: send it to email or the CRM. `?topic=complaint` (DoshTube "Report this video") opens it on "A complaint". Phone and support email are still placeholders. |
+| `checkout.html` | Front-end only. See **Checkout** below. |
+| `doshtube.html` | Sample videos and titles until the real ones arrive. Upload, subscribe, like, save and comment are members only (they open the log-in). |
+| Old-template pages | `faq`, `how-it-works`, `memberships`, `pools`, `referrals`, `signup` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
 
 ### Dashboard data fields (`data-f` in `dashboard-app.html`)
 
@@ -57,7 +60,51 @@ Trade page (updated 27 Nov): left column is **Dosh** (AI trader), right column i
 
 Lists (stacked cards, wallet cards, referral cards) are drawn by script: replace the blank renders (`window.BLANK`) with the member's records from the server.
 
-## 3. Never commit
+## 3. Checkout (`checkout.html`, 29 Nov)
+
+One page, three views. The page picks the view itself; the developer supplies the real data.
+
+| Who | What they see |
+|---|---|
+| Not logged in, buying a trading robot (`?product=Name&amount=899`) | **Guest checkout**: details, billing address, payment, order summary. Robots are the only thing a guest can buy. |
+| Not logged in, anything else (`?plan=gold`, `?action=invest…`) | **"Become a member"** screen with links to sign-up (the long form with the ID check) and log-in. |
+| Logged-in, verified member | **Member checkout**: member details, saved payment method, the order list, summary, PDS tick, Confirm. |
+
+Example to look at: `checkout.html?member&example` (Dusty as a Gold member buying DM-2000, D0-1000 and $1,000 in DH01.03).
+
+### What the developer connects
+
+1. **Real login decides the view.** Today the page treats the visitor as a member if the demo login set `sessionStorage['dosh-member']` (or `?member` is in the address). Replace both with the real session: show the member checkout only when the **server** confirms a logged-in, identity-verified member. Remove `?member` and `?example` before launch.
+2. **Member details.** Before the page script runs, set `window.DOSH_MEMBER` from the server:
+   ```js
+   window.DOSH_MEMBER = { name: 'Duston Archer', id: 'D000', tier: 'Gold', phone: '+61 4•• ••• 107',
+     addr: ['U2-107 Badajoz Road', 'North Ryde, New South Wales, Australia, 2113'],
+     pay: { brand: 'VISA', label: 'Visa ending 4242', note: 'Expires 08/29' } };
+   ```
+   Show the phone masked. `pay` comes from the member's saved Stripe payment method (brand, last 4, expiry only).
+3. **The cart.** Set `window.DOSH_CART` from the server (the page also reads `localStorage['dosh-cart']` as a fallback). Each line:
+   ```js
+   { kind: 'Pre-made portfolio', ic: 'mkt', col: '#e0a83a', code: 'DM-2000',
+     name: 'Markets portfolio DM-2000', sub: 'Markets 40% · DoshBots 20% · D1 Combo 20% · D0 Combo 20%',
+     amount: 2000, gst: false, qty: 1 }
+   ```
+   - `ic` (square icon, same as the Services portfolio cards): `bots`, `d1`, `d0`, `mkt`, `prop`, `robot`, `crown`.
+   - `col` (square outline): DoshBots `#4070f4`, D1 `#22d3ee`, D0 `#9b6cf5`, Markets `#e0a83a`, Property DH `#0fbf84`, Property DP `#2f7fc4`, robots `#8ec5ff`, memberships `#d4a83c`.
+   - `gst: true` for purchases (memberships, robots: price includes GST); leave it out for investments (no GST line). Confirm both with the accountant.
+   - The page works out totals, GST and the button text ("Pay $…" or "Confirm and invest $…") from this list.
+   - The "Add" / "Invest" buttons on the Services page must add lines to the member's cart on the server.
+4. **Payment with Stripe.**
+   - Guest checkout: mount Stripe's Payment Element in `#coStripe` (or send the Pay button to a Stripe Payment Link per robot). Card numbers are only ever typed into Stripe's box, never our inputs.
+   - Member checkout: charge the member's saved Stripe payment method (Stripe Customer). "Change" goes to their payment settings in the dashboard.
+   - Memberships are Stripe subscriptions (monthly); robots are one-off payments.
+   - Stripe secret keys live on the server only. The page only ever gets the publishable key.
+5. **Check everything again on the server.** Never trust prices or rules from the page. On the server re-check: the member is verified, prices, minimum investments (e.g. DM-2000 minimum $2,000), the tier rules (which packs each membership includes), and that the PDS / Investor Disclaimer box was ticked (record the time and document version).
+6. **After payment.** Use Stripe webhooks (not the browser) to confirm payment, then: record each investment so it shows in the member's dashboard, start or upgrade the membership, or send the robot licence. Email the receipt.
+7. **Still to confirm with Dusty, the accountant or the adviser:** fees (shown as "to confirm"), GST treatment, membership cancel terms, whether investments are paid by card or by bank transfer / PayID, and how pool and property money must be held. Taking investment money needs the AFSL / legal review first.
+
+The "Ready to checkout" box (`#coDone`, `#coMDone`) is a placeholder for the demo: replace it with Stripe's real success and error messages.
+
+## 4. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
 - The member spreadsheet with the PASSWORD column (delete that column; store hashed passwords only).

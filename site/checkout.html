@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout — Dosh Capital</title>
-<meta name="description" content="Complete your Dosh Capital purchase.">
+<meta name="description" content="Secure checkout for Dosh Capital memberships and trading robots.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Archivo:wdth,wght@62..125,700..800&display=swap" rel="stylesheet">
 <script>
 /* light / dark — same setting as the member dashboard; ?light / ?dark in the address wins */
@@ -824,23 +824,114 @@ html.light .step .demo-alloc .alloc-hd { color: #15191f; }
 #signinOverlay .captcha-slot { margin-bottom: 20px; padding: 14px 16px; border: 1px dashed rgba(0,0,0,.2); background: rgba(255,255,255,.5); font-size: 12px; color: #6b6460; letter-spacing: .04em; }
 #signinOverlay .captcha-slot::after { content: ' — ' attr(data-dev); color: #a09890; font-size: 10.5px; }
 
-.co-page { padding: 60px 0 110px; }
-.co-page .wrap { width: min(1500px, 100% - 48px); margin: 0 auto; }
-.co-box { max-width: 720px; margin: 0 auto; text-align: center; padding: 64px 48px; border-radius: 22px; background: #101827; border: 1px solid rgba(255,255,255,.08); }
-html.light .co-box { background: #fff; border-color: #ece8df; box-shadow: 0 10px 28px -8px rgba(20,24,34,.10); }
-.co-title { margin: 14px 0 12px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 5vw, 54px); letter-spacing: 0; color: var(--text); }
-html.light .co-title { color: #15191f; }
-.co-sub { margin: 0 auto 28px; max-width: 520px; font-size: 15px; line-height: 1.7; color: var(--mute); }
-.co-sum { margin: 0 auto 30px; max-width: 440px; text-align: left; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
-html.light .co-sum { background: #f7f5f0; border-color: #ece8df; }
-.co-sum-h { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute-2); margin-bottom: 10px; }
-.co-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 14px; }
-.co-row:first-child { border-top: 0; } html.light .co-row { border-top-color: #ece8df; }
-.co-row span { color: var(--mute); } .co-row b { color: var(--text); } html.light .co-row b { color: #15191f; }
-.co-acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.co-acts .btn { border-radius: 0 !important; }
-.co-note { margin: 26px 0 0; font-size: 13px; color: var(--mute-2); } .co-note a { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 760px) { .co-page { padding: 30px 0 80px; } .co-page .wrap { width: calc(100% - 32px); } .co-box { padding: 44px 22px; } }
+/* ═════ HOW DOSHCOIN WORKS (9 Nov) — fonts as the home page's How It Works ═════ */
+.dc-hero { padding: 150px 0 20px; }
+.dc-hero h1 { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.08; letter-spacing: -.005em; margin: 14px 0 16px; }
+.dc-hero p { font-size: 15px; line-height: 1.7; max-width: 640px; margin: 0; }
+.dc-hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.dc-sec { padding: 70px 0; }
+.how.dc-sec { margin-top: 70px; }
+.dc-h2 { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: clamp(28px, 4vw, 50px); line-height: 1.15; margin: 10px 0 14px; }
+.dc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.dc-head h2 { margin-bottom: 0; }
+/* eyebrows in the theme brown, both modes (as the home page) */
+.dc-hero .eyebrow, .dc-sec .eyebrow, html.light .dc-hero .eyebrow, html.light .dc-sec .eyebrow { color: #C48870 !important; }
+.dc-hero .eyebrow::before, .dc-sec .eyebrow::before { background: #C48870 !important; }
+/* buttons as the home page hero: square corners */
+.dc-hero .btn { border-radius: 0 !important; height: 42px; padding: 0 18px; font-size: 13.5px; }
+/* thinner slider bars */
+.dc-sec input[type=range] { -webkit-appearance: none; appearance: none; height: 14px; background: transparent; margin: 6px 0; }
+.dc-sec input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #d4a83c var(--p, 50%), rgba(255,255,255,.16) var(--p, 50%)); }
+.dc-sec input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: rgba(255,255,255,.16); }
+.dc-sec input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: #d4a83c; }
+.dc-sec input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #d4a83c; margin-top: -5.5px; border: 2px solid #0f1724; box-shadow: 0 0 0 1px #d4a83c; cursor: pointer; }
+.dc-sec input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #d4a83c; border: 2px solid #0f1724; cursor: pointer; }
+html.light .dc-sec input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #c99a3e var(--p, 50%), #e6e0d4 var(--p, 50%)); }
+html.light .dc-sec input[type=range]::-moz-range-track { background: #e6e0d4; }
+html.light .dc-sec input[type=range]::-webkit-slider-thumb { border-color: #fff; }
+html.light .dc-sec input[type=range]::-moz-range-thumb { border-color: #fff; }
+/* footer: the faded-end gold line, as on the other pages */
+.foot::before { transform: none !important; background: linear-gradient(90deg, transparent 0%, rgba(212,168,60,.8) 25%, rgba(212,168,60,.8) 75%, transparent 100%) !important; }
+.dc-sub, .dc-head p { font-size: 13.5px; line-height: 1.6; max-width: 470px; }
+.dc-sub + .dc-sub { margin-top: 12px; }
+.dc-h3 { font-size: 15px; font-weight: 700; margin: 34px 0 12px; letter-spacing: -.005em; }
+.dc-two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
+.dc-two-even { grid-template-columns: 1fr 1fr; gap: 16px; }
+.dc-card { border-radius: 15px; padding: 18px; background: #0f1724; border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.dc-ticks { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 7px; font-size: 12.5px; }
+.dc-ticks li { display: flex; gap: 8px; align-items: flex-start; }
+.dc-ticks svg { flex: none; margin-top: 3px; color: #4fd3a0; }
+.dc-ticks-lg { margin: 0; gap: 12px; font-size: 14px; }
+.how.dc-sec .step p { min-height: 0 !important; }
+.dc-tblw { padding: 0; overflow-x: auto; }
+.dc-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.dc-hold { font-size: 12.5px; } .dc-hold th { font-size: 10px !important; letter-spacing: .1em !important; padding: 12px 9px !important; } .dc-hold td { padding: 11px 9px !important; }
+.dc-pool .dc-who { display: flex; justify-content: space-between; gap: 10px; }
+.dc-tbl th { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C48870; text-align: right; padding: 13px 12px; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.1); }
+.dc-tbl td { padding: 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,.07); white-space: nowrap; }
+.dc-tbl th:first-child, .dc-tbl td:first-child { text-align: left; padding-left: 18px; }
+.dc-tbl th:last-child, .dc-tbl td:last-child { padding-right: 18px; }
+.dc-tbl tbody tr:last-child td { border-bottom: 0; }
+.dc-tbl tfoot td { border-top: 1px solid rgba(255,255,255,.18); border-bottom: 0; font-weight: 700; }
+.dc-pts td, .dc-pts th { text-align: left !important; white-space: normal; }
+.dc-pts td:first-child { font-weight: 700; width: 38%; }
+.dc-tbl .nm b { display: block; } .dc-tbl .nm small { opacity: .65; font-size: 11px; }
+.dc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dc-kpi small { display: block; font-size: 12px; opacity: .7; }
+.dc-kpi b { display: block; font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dc-gold b { color: #d4a83c; }
+.dc-tree { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dc-master { max-width: 380px; margin: 0 auto 26px; position: relative; }
+.dc-master::after { content: ""; position: absolute; left: 50%; bottom: -27px; height: 26px; border-left: 1px solid rgba(255,255,255,.18); }
+.dc-pool { border-top: 3px solid #1d4e89; }
+html.light .dc-card.dc-pool { border-top: 3px solid #7fb0ea; }
+.dc-pool .hd { display: flex; justify-content: space-between; align-items: baseline; }
+.dc-pool .hd b { font-size: 16px; }
+.dc-pool .who { font-size: 12px; opacity: .65; margin: 2px 0 10px; }
+.dc-pool .val { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dc-pool .val small { font-size: 13px; font-weight: 700; }
+.dc-pool .fee { font-size: 12px; opacity: .8; margin: 6px 0 6px; } .dc-pool .fee b { color: #d4a83c; }
+.dc-pool .row { display: flex; justify-content: space-between; font-size: 11px; opacity: .6; }
+.dc-up { color: #4fd3a0; } .dc-down { color: #ff7a6e; }
+.dc-coin { color: #d4a83c; font-weight: 800; }
+.dc-out { color: #f5c542; font-weight: 500; }
+.dc-stack { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.45; vertical-align: middle; } .dc-stack small { font-size: 11px; line-height: 1.4; opacity: .55; margin-top: 2px; }
+.dc-hold tbody td { height: 60px; box-sizing: border-box; padding-top: 8px !important; padding-bottom: 8px !important; }
+.dc-hold tr.dc-me td { background: rgba(212,168,60,.09); }
+.dc-hold tr.dc-me td:first-child { box-shadow: inset 3px 0 0 #d4a83c; }
+html.light .dc-hold tr.dc-me td { background: #fbf4e2; }
+html.light .dc-out { color: #a8791f; }
+.dc-sec input[type=range] { width: 100%; accent-color: #d4a83c; }
+.dc-sl { margin-bottom: 14px; } .dc-sl:last-child { margin-bottom: 0; }
+.dc-sl label { display: flex; justify-content: space-between; font-size: 12.5px; opacity: .85; margin-bottom: 3px; }
+.dc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.dc-fld span { display: block; font-size: 11.5px; opacity: .7; margin-bottom: 4px; }
+.dc-fld input { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; font: inherit; font-size: 14px; }
+.dc-eq { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: rgba(212,168,60,.08); border: 1px solid rgba(212,168,60,.25); font-size: 13px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.dc-eq b { color: #d4a83c; }
+.dc-note { font-size: 11.5px; opacity: .6; margin-top: 16px; line-height: 1.6; }
+/* light mode: white cards, as the home page */
+html.light .dc-card { background: #fff; border-color: #ece8df; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+html.light .dc-tbl th { border-bottom-color: #ece8df; } html.light .dc-tbl td { border-bottom-color: #f1ede5; } html.light .dc-tbl tfoot td { border-top-color: #e2dccf; }
+html.light .dc-master::after { border-left-color: #d9d2c4; }
+html.light .dc-fld input { background: #faf8f4; border-color: #e2dccf; }
+html.light .dc-up { color: #1f9e7f; } html.light .dc-down { color: #c8463c; }
+html.light .dc-coin, html.light .dc-gold b, html.light .dc-eq b, html.light .dc-pool .fee b { color: #a8791f; }
+html:not(.light) .dc-sub, html:not(.light) .dc-head p, html:not(.light) .dc-hero p { color: #c4cfdc; }
+html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f57; }
+@media (max-width: 1100px) { .how.dc-sec .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .dc-two, .dc-two-even { grid-template-columns: 1fr; gap: 22px; } .dc-kpis { grid-template-columns: 1fr 1fr; } .dc-tree { grid-template-columns: 1fr; } .dc-master::after { display: none; } }
+@media (max-width: 600px) { .how.dc-sec .steps { grid-template-columns: 1fr; } .dc-hero { padding-top: 120px; } .dc-hero p br, .dc-head p br { display: none; } .dc-kpi b { font-size: 19px; } }
+</style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
 </style>
 </head>
 <body>
@@ -937,18 +1028,103 @@ html.light .co-sum { background: #f7f5f0; border-color: #ece8df; }
   </section>
 </div></div>
 
-<main>
+<main class="co">
+  <section class="co-w co-head">
+    <a class="co-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Keep browsing</a>
+    <h1>Checkout</h1>
+    <p class="co-secure"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout · payments by Stripe</p>
+  </section>
 
-<section class="co-page">
-  <div class="wrap"><div class="co-box">
-    <span class="eyebrow">Checkout</span>
-    <h1 class="co-title">Almost there</h1>
-    <p class="co-sub">Secure checkout is being set up. You'll be able to complete your purchase here very soon.</p>
-    <div class="co-sum" id="coSum" hidden><div class="co-sum-h">Your selection</div><div id="coRows"></div></div>
-    <div class="co-acts"><a class="btn btn-white" href="index.html">Back to home</a><a class="btn btn-ghost" href="services.html#portfolios">Browse portfolios</a></div>
-    <p class="co-note">Questions in the meantime? <a href="contact.html">Contact the Dosh team</a>.</p>
-  </div></div>
-</section>
+  <section class="co-w co-empty" id="coEmpty" hidden>
+    <div class="co-panel co-emptybox"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L21 8H6.2"/></svg><h2>Your cart is empty</h2><p>Choose a membership or a trading robot to get started.</p>
+      <div class="co-emptyacts"><a class="co-btn2" href="index.html#plans">See memberships</a><a class="co-btn2" href="product.html">See trading robots</a></div></div>
+  </section>
+
+  <section class="co-w co-empty" id="coGate" hidden>
+    <div class="co-panel co-emptybox"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h2 id="coGateT">This is for members</h2><p id="coGateP">Memberships, portfolios, combos and property are for verified members. Joining takes a few minutes, with a quick ID check.</p>
+      <div class="co-emptyacts"><a class="co-btn2 co-gold" id="coGateJoin" href="signup.html">Become a member</a><button type="button" class="co-btn2" data-login>Log in</button></div></div>
+  </section>
+
+  <!-- MEMBER CHECKOUT: filled by JS from MEMBER and CART (the developer loads both from the server for the logged-in member) -->
+  <section class="co-w co-grid co-mgrid" id="coMember" hidden>
+    <div class="co-steps">
+      <div class="co-panel co-step co-mrow">
+        <div class="co-sh"><h2>Member</h2><span class="co-ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Identity verified</span><a class="co-link" href="dashboard-app.html">Change</a></div>
+        <div class="co-who" id="coWho"></div>
+      </div>
+      <div class="co-panel co-step co-mrow">
+        <div class="co-sh"><h2>Payment method</h2><a class="co-link" href="dashboard-app.html">Change</a></div>
+        <div class="co-pm" id="coPm"></div>
+      </div>
+      <div class="co-panel co-step co-mrow">
+        <div class="co-sh"><h2 id="coOrdT">Your order</h2><a class="co-link" href="services.html">Add more</a></div>
+        <div class="co-list" id="coList"></div>
+      </div>
+    </div>
+    <aside class="co-side">
+      <div class="co-panel co-sum">
+        <h2>Summary</h2>
+        <div class="co-lines" id="coMLines"></div>
+        <div class="co-total"><span>Total</span><b id="coMTotal"></b></div>
+        <label class="co-ok"><input type="checkbox" id="coAgree"><span>I have read the <a href="privacy-legal.html">Product Disclosure Statement</a> and <a href="privacy-legal.html">Investor Disclaimer</a>.</span></label>
+        <button type="button" class="co-pay-btn" id="coMPay"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="coMPayTxt">Confirm</span></button>
+        <p class="co-agree">By confirming you agree to our <a href="privacy-legal.html">Terms &amp; conditions</a>.</p>
+        <div class="co-done" id="coMDone" hidden><b>Ready to checkout</b><p>Everything is ready. Payments go live as soon as Stripe is connected.</p></div>
+      </div>
+      <div class="co-panel co-safe">
+        <div class="co-safeh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Dosh keeps your details and payment safe</b></div>
+        <p>Payments by Stripe. Your card details never touch our site, and every investment shows in your dashboard straight away.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="co-w co-grid" id="coGrid">
+    <form class="co-steps" id="coForm" novalidate>
+      <div class="co-panel co-step">
+        <div class="co-sh"><span class="co-n">1</span><h2>Your details</h2><button type="button" class="co-link" data-login>Already a member? Log in</button></div>
+        <div class="co-two"><div class="co-fld"><label for="coName">Full name</label><input id="coName" autocomplete="name" required></div>
+        <div class="co-fld"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required></div></div>
+        <p class="co-hint">We’ll send your receipt and account details to this email.</p>
+      </div>
+
+      <div class="co-panel co-step">
+        <div class="co-sh"><span class="co-n">2</span><h2>Billing address</h2></div>
+        <div class="co-fld"><label for="coAddr">Street address</label><input id="coAddr" autocomplete="address-line1" required></div>
+        <div class="co-three"><div class="co-fld"><label for="coCity">Suburb</label><input id="coCity" autocomplete="address-level2" required></div>
+        <div class="co-fld"><label for="coState">State</label><select id="coState" autocomplete="address-level1"><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div>
+        <div class="co-fld"><label for="coPost">Postcode</label><input id="coPost" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div></div>
+        <div class="co-fld"><label for="coCountry">Country</label><select id="coCountry" autocomplete="country-name"><option>Australia</option></select></div>
+      </div>
+
+      <div class="co-panel co-step">
+        <div class="co-sh"><span class="co-n">3</span><h2>Payment</h2></div>
+        <div class="co-pays" role="radiogroup" aria-label="Payment method">
+          <label class="co-pay"><input type="radio" name="coPay" value="card" checked><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Card</span></label>
+          <label class="co-pay"><input type="radio" name="coPay" value="apple"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Apple Pay</span></label>
+          <label class="co-pay"><input type="radio" name="coPay" value="google"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>Google Pay</span></label>
+        </div>
+        <!-- DEVELOPER: mount Stripe's Payment Element here (stripe.elements().create('payment').mount('#coStripe')).
+             Card numbers must only ever be typed into Stripe's box, never into our own inputs. -->
+        <div class="co-stripe" id="coStripe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Card details are entered in Stripe’s secure box</b><span>It appears here once payments are connected. Dosh never sees or stores your card number.</span></div></div>
+      </div>
+    </form>
+
+    <aside class="co-panel co-sum" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <div class="co-item" id="coItem"></div>
+      <div class="co-promo"><input id="coCode" placeholder="Promo code" aria-label="Promo code"><button type="button" id="coApply">Apply</button></div>
+      <div class="co-lines">
+        <div><span>Subtotal</span><b id="coSub"></b></div>
+        <div><span>Includes GST (10%)</span><b id="coGst"></b></div>
+      </div>
+      <div class="co-total"><span>Total</span><b id="coTotal"></b></div>
+      <p class="co-bill" id="coBill"></p>
+      <button type="button" class="co-pay-btn" id="coPayBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="coPayTxt">Pay</span></button>
+      <p class="co-agree">By paying you agree to our <a href="privacy-legal.html">Terms &amp; conditions</a> and <a href="privacy-legal.html">Refund policy</a>.</p>
+      <div class="co-trust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Secure payment by Stripe. Your card details never touch our site.</span></div>
+      <div class="co-done" id="coDone" hidden><b>Ready to checkout</b><p>Your details look good. Payments go live as soon as Stripe is connected, then this button takes your payment.</p></div>
+    </aside>
+  </section>
 <div id="signinOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
   <div class="modal-box">
     <div class="modal-glow"></div>
@@ -1022,18 +1198,68 @@ html.light .co-sum { background: #f7f5f0; border-color: #ece8df; }
 const $ = id => document.getElementById(id);
 
 (function () {
-  let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  const PLANS = { basic: ['Basic', 'Free first month'], bronze: ['Bronze', '$9.95 / month'], silver: ['Silver', '$14.95 / month'], gold: ['Gold', '$19.95 / month'] };
-  const money = v => /^\d+$/.test(v) ? '$' + (+v).toLocaleString('en-AU') + ' AUD' : (v === '10000+' ? 'More than $10,000' : v);
-  const rows = [], plan = q.get('plan'), act = q.get('action'), amt = q.get('amount'), pool = q.get('pool');
-  if (plan && PLANS[plan]) rows.push(['Membership', PLANS[plan][0]], ['Price', PLANS[plan][1]]);
-  const prod = q.get('product'); if (prod) rows.push(['Trading robot', prod], ['Licence', 'Single account']);
-  if (act) rows.push(['Action', { join: 'Join a pool', create: 'Create a pool', invest: 'Invest', add: 'Add funds', withdraw: 'Withdraw' }[act] || act]);
-  if (pool) rows.push(['Pool', pool]);
-  if (amt) rows.push(['Amount', money(amt)]);
-  if (!rows.length) return;
-  document.getElementById('coRows').innerHTML = rows.map(r => `<div class="co-row"><span>${r[0]}</span><b>${String(r[1]).replace(/[<>&"]/g, '')}</b></div>`).join('');
-  document.getElementById('coSum').hidden = false;
+  const q = id => document.getElementById(id);
+  if (!q('dcHold')) return;
+  const pools = [
+    { id: 'D000', who: 'Master pool · Dusty Archer (D001)', ret: 51 },
+    { id: 'D100', who: '20 members · Duston Archer (D101) first', ret: 56 },
+    { id: 'D200', who: '20 members', ret: 68 },
+    { id: 'D300', who: '20 members', ret: 50 }];
+  const D = {}; document.querySelectorAll('[data-d]').forEach(i => D[i.dataset.d] = +i.value);
+  const money = v => (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-AU', { maximumFractionDigits: 0 });
+  const money2 = v => (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+  const f2 = v => v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const val = id => +q(id).value;
+  const card = (p, i) => `<div class="hd"><b>Pool ${p.id}</b><span id="dcpp${i}"></span></div><div class="who dc-who"><span>${p.who}</span><span>($5,000)</span></div>
+    <div class="val" id="dcpv${i}"></div><div class="fee" id="dcpf${i}"></div>
+    <input type="range" min="-30" max="100" step="1" value="${p.ret}" data-pool="${i}" aria-label="Pool ${p.id} return">
+    <div class="row"><span>−30%</span><span>Started at $5,000</span><span>+100%</span></div>`;
+  q('dcP0').innerHTML = card(pools[0], 0);
+  q('dcPools').innerHTML = pools.slice(1).map((p, i) => `<div class="dc-card dc-pool">${card(p, i + 1)}</div>`).join('');
+  document.querySelectorAll('[data-pool]').forEach(r => r.addEventListener('input', e => { pools[+e.target.dataset.pool].ret = +e.target.value; calc(); }));
+  document.querySelectorAll('[data-d]').forEach(r => r.addEventListener('input', e => { const k = e.target.dataset.d; D[k] = Math.max(0, +e.target.value || 0); if (k === 'wd') D.wd = Math.min(100, D.wd); calc(); }));
+  ['drCut', 'drFee', 'drPer', 'drRef', 'drLoy', 'drMon'].forEach(id => q(id).addEventListener('input', calc));
+  function calc() {
+    const cut = val('drCut') / 100, fee = val('drFee') / 100, per = val('drPer'), refP = val('drRef') / 100, loyP = val('drLoy') / 100, mon = val('drMon');
+    q('dvCut').textContent = Math.round(cut * 100) + '%'; q('dvFee').textContent = Math.round(fee * 100) + '%'; q('dvPer').textContent = '$' + per; q('dvRef').textContent = refP.toFixed(2); q('dvLoy').textContent = loyP.toFixed(2); q('dvMon').textContent = mon;
+    const r = pools.map(p => p.ret / 100), prof = r.map(x => 5000 * x), pos = x => Math.max(0, x);
+    pools.forEach((p, i) => {
+      q('dcpv' + i).innerHTML = money(5000 + prof[i]) + ' <small class="' + (prof[i] >= 0 ? 'dc-up' : 'dc-down') + '">' + (prof[i] >= 0 ? 'profit ' : 'loss ') + money(Math.abs(prof[i])) + '</small>';
+      q('dcpf' + i).innerHTML = i ? `Per $250 seat: profit <b>${money2(250 * r[i])}</b> · ${Math.round(cut * 100)}% to DoshCoin ${money2(pos(cut * 250 * r[i]))}` : `Dusty’s profit · ${Math.round(cut * 100)}% to DoshCoin <b>${money2(pos(cut * prof[0]))}</b>`;
+      const e = q('dcpp' + i); e.textContent = pct(p.ret); e.className = p.ret >= 0 ? 'dc-up' : 'dc-down';
+    });
+    const loy = wd => wd > 0 ? 0 : loyP * mon;
+    const seat = i => { const p = 250 * r[i]; return { n: i === 1 ? 19 : 20, poolVal: 5000 * (1 + r[i]), cutAmt: cut * pos(p), profit: p, member: 0, netIn: 0, netOut: fee * pos(p), act: loy(0), start: 50, wd: 0 }; };
+    const dAct = D.refs * refP + 0.2 * D.monthly / 100 + 0.1 * D.assets + 0.1 * D.cats + 0.1 * D.robots / 100 + 0.1 * D.premade / 100 + 0.2 * D.agents + loy(D.wd);
+    const H = [
+      { nm: 'Duston Archer', sub: `D101 · Gold · ${D.refs} referrals · ${D.netMembers} in network`, n: 1, noPool: true, seatProf: 250 * r[1], poolVal: 5000 * (1 + r[1]), cutAmt: cut * pos(250 * r[1]), profit: D.profit, member: D.member, netIn: D.netIn, netOut: fee * pos(D.profit), act: dAct, start: 50, wd: D.wd },
+      Object.assign({ nm: 'D100 members', sub: 'D102–D120 · $250 seat' }, seat(1)),
+      Object.assign({ nm: 'D200 members', sub: 'D201–D220 · $250 seat' }, seat(2)),
+      Object.assign({ nm: 'D300 members', sub: 'D301–D320 · $250 seat' }, seat(3))];
+    const memberFees = H.reduce((a, h) => a + h.netOut * h.n, 0);
+    const dusty = { nm: 'Dusty Archer', sub: 'D001 · owner · 60 members', n: 1, poolVal: 5000 + prof[0], cutAmt: cut * pos(prof[0]), profit: prof[0], member: 0, netIn: memberFees, netOut: fee * pos(prof[0]), act: 60 * refP + loy(0), start: 17000, wd: 0, owner: true };
+    const all = [dusty, ...H], netFees = memberFees + dusty.netOut, cuts = all.reduce((a, h) => a + h.cutAmt * h.n, 0), fees = netFees + cuts;
+    all.forEach(h => { h.pts = (pos(h.profit) + h.member + h.netIn + h.netOut) / per + h.act; });
+    const tot = all.reduce((a, h) => a + h.pts * h.n, 0) || 1, pv = fees / tot, end = 20000 + fees;
+    let sum = 0;
+    q('dcHold').innerHTML = all.map(h => {
+      const earned = h.pts * pv, v = (h.start + earned) * (1 - h.wd / 100), x = '';
+      sum += v * h.n;
+      return `<tr${h.noPool ? ' class="dc-me"' : ''}><td class="nm"><b>${h.nm}</b><small>${h.sub}</small></td><td>${h.noPool ? '–' : money2(h.poolVal)}</td><td>${h.noPool ? `<span class="dc-stack">${money2(h.profit)}<small>${money2(h.seatProf)}</small></span>` : money2(h.profit)}</td><td class="dc-out">${money2(h.cutAmt)}</td>
+        <td>${h.netIn ? money2(h.netIn) : '–'}</td><td class="dc-out">${money2(h.netOut)}</td><td>${f2(h.act)}</td><td><b>${f2(h.pts)}</b>${x}</td>
+        <td>${money2(h.start)}</td><td class="dc-up">+${money2(earned)}</td><td class="dc-coin">${money2(v)}${x}</td><td>${(v / end * 100).toFixed(h.owner ? 2 : 3)}%</td></tr>`;
+    }).join('');
+    q('dcTot').innerHTML = `<td><b>Total</b></td><td>${money2(prof.reduce((a, x) => a + 5000 + x, 0))}</td><td></td><td class="dc-out">${money2(cuts)}</td><td colspan="3"></td><td>${f2(tot)}</td><td>$20,000.00</td><td class="dc-up">+${money2(fees)}</td><td class="dc-coin">${money2(sum)}</td><td>${(sum / end * 100).toFixed(1)}%</td>`;
+    q('dcFees').textContent = money2(fees); q('dcEnd').textContent = money2(end); q('dcPt').textContent = money2(pv);
+    const freed = end - sum;
+    q('dcEq').innerHTML = `Paid in = network fees ${money2(netFees)} (members ${money2(memberFees)} + Dusty ${money2(dusty.netOut)}) + ${Math.round(cut * 100)}% of pool profit ${money2(cuts)} = <b>${money2(fees)}</b><br>
+      DoshCoin = $20,000 + ${money2(fees)} = <b>${money2(end)}</b> · Value of 1 point = ${money2(fees)} ÷ ${f2(tot)} points = <b>${money2(pv)}</b>` +
+      (freed > 0.005 ? `<br>Withdrawals released ${money2(freed)} of DoshCoin back to the fund.` : '');
+  }
+  const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  document.querySelectorAll('.dc-sec input[type=range]').forEach(r => { fill(r); r.addEventListener('input', () => fill(r)); });
+  calc();
 })();
 (function () {
 
@@ -1600,6 +1826,260 @@ html.light .hx-note { border-top-color: #eeebe4; color: #3b4250; }
         pop.innerHTML = '<button class="x" type="button" aria-label="Close">×</button><h4>Thank you</h4><p>Your feedback has been sent.</p>'; }); },
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-hx]'); if (!b) return; const f = A[b.dataset.hx]; if (f) f(b); });
+})();
+</script>
+<style>
+/* ── Checkout page (same look as Contact) ── */
+.co { padding: 54px 0 90px; }
+.co-w { width: min(1040px, 100% - 48px); margin: 0 auto; }
+@media (min-width: 761px) { .nav .wrap.navgrid { width: min(1240px, 100% - 48px) !important; } }   /* desktop: header the same width as the footer */
+.co-back { display: inline-flex; align-items: center; gap: 6px; color: #aab4c3; font: 600 13px 'Manrope', sans-serif; text-decoration: none; transition: color .4s ease; }
+.co-back:hover { color: #f2f5f9; }
+.co h1 { margin: 12px 0 6px; font: 500 clamp(34px, 4vw, 50px)/1.08 'Cormorant Garamond', 'Times New Roman', serif; color: #f2f5f9; }
+.co-secure { display: flex; align-items: center; gap: 7px; margin: 0; color: #8fd3a8; font: 600 13px 'Manrope', sans-serif; }
+.co-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: start; margin-top: 32px; }
+.co-steps { display: grid; gap: 14px; }
+.co-panel { border-radius: 10px; background: linear-gradient(180deg, rgba(62,76,96,.45) 0%, rgba(86,104,128,.38) 100%); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.co-step { padding: 22px 24px 8px; }
+.co-sh { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.co-sh h2, .co-sum h2 { margin: 0; color: #f2f5f9; font: 700 17px 'Manrope', sans-serif; letter-spacing: -.01em; }
+.co-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1c2839; color: #f2f5f9; font: 700 13px 'Manrope', sans-serif; }
+.co-link { margin-left: auto; border: 0; background: none; padding: 0; color: #8ec5ff; font: 600 13px 'Manrope', sans-serif; cursor: pointer; }
+.co-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.co-three { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; }
+.co-fld { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.co-fld label { color: #8f9aab; font: 700 11px 'Manrope', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.co-fld input, .co-fld select, .co-promo input { width: 100%; box-sizing: border-box; height: 44px; padding: 0 13px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); background-color: rgba(0,0,0,.18); color: #f2f5f9; font: 600 15px 'Manrope', sans-serif; outline: none; transition: border-color .4s ease, box-shadow .4s ease; }
+.co-fld select { -webkit-appearance: none; appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aab4c3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.co-fld select option { color: #111; }
+.co-fld input:focus, .co-fld select:focus, .co-promo input:focus { border-color: #8ec5ff; box-shadow: 0 0 0 3px rgba(142,197,255,.18); }
+.co-fld.bad input { border-color: rgba(230,90,90,.8); }
+.co-hint { margin: -6px 0 16px; color: #8f9aab; font: 400 13px/1.5 'Manrope', sans-serif; }
+.co-pays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.co-pay { cursor: pointer; }
+.co-pay input { position: absolute; opacity: 0; pointer-events: none; }
+.co-pay span { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.18); color: #d6dce5; font: 700 14px 'Manrope', sans-serif; transition: border-color .4s ease, background .4s ease, color .4s ease; }
+.co-pay input:checked + span { border-color: #d4a83c; background: rgba(212,168,60,.1); color: #f2f5f9; box-shadow: inset 0 0 0 1px #d4a83c; }
+.co-stripe { display: flex; gap: 12px; align-items: flex-start; padding: 16px; margin-bottom: 16px; border-radius: 6px; border: 1px dashed rgba(255,255,255,.22); color: #aab4c3; }
+.co-stripe svg { flex: none; margin-top: 2px; color: #8fd3a8; }
+.co-stripe b { display: block; color: #f2f5f9; font: 700 14px 'Manrope', sans-serif; margin-bottom: 3px; }
+.co-stripe span { font: 400 13px/1.5 'Manrope', sans-serif; }
+.co-sum { position: sticky; top: 100px; padding: 22px 22px 20px; }
+.co-sum h2 { margin-bottom: 16px; }
+.co-item { display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.co-thumb { display: grid; place-items: center; width: 54px; height: 54px; box-sizing: border-box; border-radius: 8px; background: #000; border: 1.5px solid #8ec5ff; color: #8ec5ff; }
+.co-item b { display: block; color: #f2f5f9; font: 700 15px 'Manrope', sans-serif; }
+.co-item small { display: block; margin-top: 3px; color: #8f9aab; font: 500 12.5px 'Manrope', sans-serif; }
+.co-item .co-price { color: #f2f5f9; font: 700 15px 'Manrope', sans-serif; white-space: nowrap; }
+.co-qty { display: inline-flex; align-items: center; margin-top: 8px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; overflow: hidden; }
+.co-qty button { width: 28px; height: 26px; border: 0; background: rgba(0,0,0,.18); color: #f2f5f9; font: 700 15px 'Manrope', sans-serif; cursor: pointer; }
+.co-qty span { min-width: 30px; text-align: center; color: #f2f5f9; font: 700 13px 'Manrope', sans-serif; }
+.co-promo { display: flex; gap: 8px; margin: 16px 0; }
+.co-promo input { height: 40px; font-size: 14px; }
+.co-promo button, .co-btn2 { flex: none; height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: none; color: #f2f5f9; font: 700 13.5px 'Manrope', sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; transition: background .4s ease; }
+.co-promo button:hover, .co-btn2:hover { background: rgba(255,255,255,.08); }
+.co-pmsg { margin: -8px 0 12px; color: #aab4c3; font: 500 12.5px 'Manrope', sans-serif; }
+.co-lines div, .co-total { display: flex; justify-content: space-between; align-items: baseline; }
+.co-lines div { margin-bottom: 8px; color: #aab4c3; font: 500 14px 'Manrope', sans-serif; }
+.co-lines b { color: #d6dce5; font-weight: 600; }
+.co-total { margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); color: #f2f5f9; font: 700 16px 'Manrope', sans-serif; }
+.co-total b { font-size: 24px; letter-spacing: -.02em; }
+.co-bill { min-height: 0; margin: 6px 0 0; color: #8f9aab; font: 500 12.5px/1.5 'Manrope', sans-serif; text-align: right; }
+.co-bill:empty { display: none; }
+.co-pay-btn { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; height: 50px; margin-top: 18px; border: 0; border-radius: 6px; background: linear-gradient(135deg, #ffd76a 0%, #f5c542 35%, #d4a83c 70%, #b8862a 100%); color: #1a1206; font: 800 16px 'Manrope', sans-serif; cursor: pointer; transition: filter .4s ease, transform .4s ease; }
+.co-pay-btn:hover { filter: brightness(1.06); }
+.co-agree { margin: 12px 0 0; color: #8f9aab; font: 400 12px/1.5 'Manrope', sans-serif; text-align: center; }
+.co-agree a { color: #c9d1dc; text-decoration: underline; }
+.co-trust { display: flex; gap: 9px; align-items: flex-start; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); color: #aab4c3; font: 500 12.5px/1.5 'Manrope', sans-serif; }
+.co-trust svg { flex: none; color: #8fd3a8; margin-top: 1px; }
+.co-done { margin-top: 14px; padding: 14px; border-radius: 6px; background: rgba(143,211,168,.1); border: 1px solid rgba(143,211,168,.35); }
+.co-done b { display: block; color: #f2f5f9; font: 700 14px 'Manrope', sans-serif; margin-bottom: 3px; }
+.co-done p { margin: 0; color: #c9d1dc; font: 400 13px/1.5 'Manrope', sans-serif; }
+.co-emptybox { padding: 46px 24px; text-align: center; color: #aab4c3; }
+.co-emptybox svg { display: block; margin: 0 auto; color: #d4a83c; }
+.co-empty { margin-top: 32px; }
+.co-emptybox h2 { margin: 12px 0 6px; color: #f2f5f9; font: 500 30px 'Cormorant Garamond', serif; }
+.co-emptybox p { margin: 0 0 20px; font: 400 15px 'Manrope', sans-serif; }
+.co-emptyacts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.co-empty[hidden], .co-grid[hidden], .co-ok[hidden] { display: none; }
+.co-gold { border: 0 !important; background: linear-gradient(135deg, #ffd76a 0%, #f5c542 35%, #d4a83c 70%, #b8862a 100%) !important; color: #1a1206 !important; }
+/* member checkout */
+.co-mgrid .co-step { padding: 20px 24px; }
+.co-mgrid .co-sh { margin-bottom: 14px; }
+.co-mgrid .co-link { color: #8ec5ff; font-size: 14px; text-decoration: none; }
+.co-ver { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(143,211,168,.12); color: #8fd3a8; font: 700 11.5px 'Manrope', sans-serif; }
+.co-who { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; }
+.co-av { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #1c2839; color: #d4a83c; font: 800 15px 'Manrope', sans-serif; }
+.co-who b { color: #f2f5f9; font: 700 15px 'Manrope', sans-serif; }
+.co-tier { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: linear-gradient(135deg, #ffd76a, #b8862a); color: #1a1206; font: 800 10.5px 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
+.co-who p { margin: 4px 0 0; color: #aab4c3; font: 400 14px/1.55 'Manrope', sans-serif; }
+.co-pm { display: flex; align-items: center; gap: 12px; color: #f2f5f9; font: 600 15px 'Manrope', sans-serif; }
+.co-pm i { display: grid; place-items: center; width: 44px; height: 30px; border-radius: 5px; background: #1c2839; color: #f2f5f9; font: 800 italic 12px 'Manrope', sans-serif; font-style: italic; }
+.co-pm small { display: block; color: #8f9aab; font: 500 12.5px 'Manrope', sans-serif; }
+.co-list { display: grid; }
+.co-li { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.co-li:first-child { border-top: 0; padding-top: 2px; }
+.co-code { display: grid; place-items: center; width: 58px; height: 58px; box-sizing: border-box; border-radius: 8px; background: #000; border: 1.5px solid; }
+.co-code svg { width: 32px; height: 32px; stroke-width: 1.15; }
+.co-li b { display: block; color: #f2f5f9; font: 700 15px 'Manrope', sans-serif; }
+.co-li small { display: block; margin-top: 3px; color: #8f9aab; font: 500 12.5px/1.45 'Manrope', sans-serif; }
+.co-kind { display: inline-block; margin-bottom: 4px; color: #8f9aab; font: 700 10.5px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.co-amt { text-align: right; }
+.co-amt b { font-size: 16px; }
+.co-amt button { margin-top: 6px; border: 0; background: none; padding: 0; color: #8f9aab; font: 600 12px 'Manrope', sans-serif; text-decoration: underline; cursor: pointer; }
+.co-side { display: grid; gap: 14px; position: sticky; top: 100px; }
+.co-side .co-sum { position: static; }
+.co-ok { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; color: #aab4c3; font: 500 12.5px/1.5 'Manrope', sans-serif; cursor: pointer; }
+.co-ok input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #d4a83c; }
+.co-ok a { color: #c9d1dc; text-decoration: underline; }
+.co-ok.bad span { color: #f08c8c; }
+.co-safe { padding: 18px 20px; }
+.co-safeh { display: flex; align-items: center; gap: 10px; color: #f2f5f9; font: 700 14.5px 'Manrope', sans-serif; }
+.co-safeh svg { color: #8fd3a8; flex: none; }
+.co-safe p { margin: 8px 0 0; color: #aab4c3; font: 400 13px/1.55 'Manrope', sans-serif; }
+/* light mode */
+html.light .co h1, html.light .co-sh h2, html.light .co-sum h2, html.light .co-item b, html.light .co-item .co-price, html.light .co-total, html.light .co-stripe b, html.light .co-done b, html.light .co-emptybox h2 { color: #15191f; }
+html.light .co-back, html.light .co-hint, html.light .co-lines div, html.light .co-bill, html.light .co-agree, html.light .co-trust, html.light .co-stripe, html.light .co-item small, html.light .co-pmsg, html.light .co-emptybox { color: #5d6470; }
+html.light .co-back:hover { color: #15191f; }
+html.light .co-lines b { color: #2b313c; }
+html.light .co-agree a { color: #2b313c; }
+html.light .co-secure, html.light .co-stripe svg, html.light .co-trust svg { color: #2f7a55; }
+html.light .co-panel { background: #fff; border-color: #ece8df; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+html.light .co-fld label { color: #5d6470; }
+html.light .co-fld input, html.light .co-fld select, html.light .co-promo input { background-color: #fff; border-color: #ddd8ce; color: #15191f; }
+html.light .co-fld input:focus, html.light .co-fld select:focus, html.light .co-promo input:focus { border-color: #2a9d8f; box-shadow: 0 0 0 3px rgba(42,157,143,.15); }
+html.light .co-n { background: #eceef2; color: #15191f; }
+html.light .co-link { color: #2a6fb0; }
+html.light .co-pay span { background: #fff; border-color: #ddd8ce; color: #2b313c; }
+html.light .co-pay input:checked + span { background: #fff8e6; color: #15191f; }
+html.light .co-stripe { border-color: #cfcabf; }
+html.light .co-item, html.light .co-total, html.light .co-trust { border-color: #ece8df; }
+html.light .co-qty { border-color: #ddd8ce; } html.light .co-qty button { background: #f4f2ed; color: #15191f; } html.light .co-qty span { color: #15191f; }
+html.light .co-promo button, html.light .co-btn2 { border-color: #cfcabf; color: #15191f; }
+html.light .co-promo button:hover, html.light .co-btn2:hover { background: #f4f2ed; }
+html.light .co-done { background: #effaf3; border-color: #bfe3cc; } html.light .co-done p { color: #3b4250; }
+html.light .co-who b, html.light .co-pm, html.light .co-li b, html.light .co-safeh { color: #15191f; }
+html.light .co-who p, html.light .co-safe p, html.light .co-ok { color: #4a515c; }
+html.light .co-li small, html.light .co-kind, html.light .co-pm small, html.light .co-amt button { color: #6b7280; }
+html.light .co-li { border-color: #ece8df; }
+html.light .co-av, html.light .co-pm i { background: #eceef2; color: #15191f; }
+html.light .co-av { color: #b8862a; }
+html.light .co-ver { background: #effaf3; color: #2f7a55; }
+html.light .co-mgrid .co-link { color: #2a6fb0; }
+html.light .co-ok a { color: #2b313c; }
+html.light .co-safeh svg { color: #2f7a55; }
+@media (max-width: 760px) {
+  .co-side { position: static; }
+  .co-li { grid-template-columns: 48px 1fr; }
+  .co-code { width: 48px; height: 48px; } .co-code svg { width: 26px; height: 26px; }
+  .co-amt { grid-column: 2; text-align: left; display: flex; align-items: baseline; gap: 14px; }
+  .co-amt br { display: none; }
+  .co-amt button { margin-top: 0; }
+  .co-mgrid .co-sh { flex-wrap: nowrap; }
+  .co-mgrid .co-link { margin-left: auto; }
+}
+@media (max-width: 760px) {
+  .co { padding: 30px 0 60px; }
+  .co-grid { grid-template-columns: 1fr; margin-top: 22px; }
+  .co-sum { position: static; }
+  .co-two, .co-three { grid-template-columns: 1fr; gap: 0; }
+  .co-step { padding: 18px 18px 4px; }
+  .co-pays { grid-template-columns: 1fr; }
+  .co-sh { flex-wrap: wrap; }
+  .co-link { margin-left: 38px; }
+}
+</style>
+<script>
+(function () {
+  const $ = id => document.getElementById(id); if (!$('coGrid')) return;
+  let q; try { q = new URLSearchParams(location.search); } catch (e) { q = new URLSearchParams(''); }
+  const clean = v => String(v || '').replace(/[<>&"]/g, '');
+  const money = n => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const ICON = {"crown": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 18h16M5 16l-1-9 5 4 3-6 3 6 5-4-1 9z\"/></svg>", "robot": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M12 4v4M9 13h.01M15 13h.01M9.5 16h5M3 12v3M21 12v3\"/></svg>", "chart": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19h16M7 15l4-4 3 3 5-6\"/></svg>", "bots": "<svg class=\"pm-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 21v-2.6h2.2a1.6 1.6 0 0 0 1.6-1.6V14l1.6-.5-1.6-2.6v-.6A7.6 7.6 0 0 0 10.7 3 7.3 7.3 0 0 0 3.4 10.3c0 2.4 1.1 4.3 2.8 5.6V21\"/><circle cx=\"10.8\" cy=\"9.8\" r=\"3.1\"/><circle cx=\"10.8\" cy=\"9.8\" r=\".9\"/><path d=\"M10.8 5.6v1.1M10.8 12.9V14M6.6 9.8h1.1M13.9 9.8H15M6.2 14.6h2.4l1 1.2M6.2 17h3.4M15.7 9.4h1\"/></svg>", "d1": "<svg class=\"pm-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(12 12) scale(.82) translate(-12 -12)\" stroke-width=\".98\"><path d=\"M10.6 4.2a8.6 8.6 0 1 0 9.2 9.2h-9.2z\"/><path d=\"M13.6 2.4v8.1h8.1a8.1 8.1 0 0 0-8.1-8.1z\"/><path d=\"M16.4 6.1h.01M18.6 7.8h.01M16.4 8.6h.01\" stroke-width=\"1.6\"/></g></svg>", "d0": "<svg class=\"pm-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.8 8.4 12 3.2l9.2 5.2zM3.6 8.4h16.8v1.6H3.6zM4.6 10v8M19.4 10v8M3.4 18h17.2v1.6H3.4zM2.6 21.2h18.8\"/><circle cx=\"12\" cy=\"6.2\" r=\".8\"/><path d=\"m7.4 16 2.6-2.8 1.8 1.6 3.6-3.6M13.4 11.2h2v2\"/></svg>", "mkt": "<svg class=\"pm-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.8 8.4 12 3.2l9.2 5.2zM3.6 8.4h16.8v1.6H3.6zM5 10v8M8 10v8M16 10v8M19 10v8M3.4 18h17.2v1.6H3.4zM2.6 21.2h18.8\"/><path d=\"M13.3 11.6c-.3-.5-.8-.8-1.4-.8-.8 0-1.4.5-1.4 1.1 0 1.5 2.9.8 2.9 2.4 0 .7-.7 1.2-1.5 1.2-.7 0-1.3-.3-1.6-.9M12 10v.8M12 15.5v.8\"/></svg>", "prop": "<svg class=\"pm-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7.6 9.2 6.2-5.4 6.2 5.4M9 8v5.6h9.6V8M12.4 13.6v-3.2h2.8v3.2\"/><path d=\"M2.4 13.4h2.4v7.2H2.4zM4.8 14.6l2.6-1.2c.7-.3 1.3-.3 2 0l3 1.2c.6.3.6 1.2-.1 1.4l-2.6.4M4.8 19.6l5.4 1.2c.7.2 1.4.1 2-.3l7-4.4c.6-.4.5-1.4-.3-1.5-.4-.1-.8 0-1.1.2l-4.2 2.4\"/></svg>"};
+  let member = false; try { member = !!sessionStorage.getItem('dosh-member'); } catch (e) {}
+  if (q.has('member')) member = true;
+
+  /* prices in AUD; memberships and robots include GST, investments carry no GST (to confirm with the accountant) */
+  const PLANS = { basic: ['Basic', 0, 'Free for the first month'], bronze: ['Bronze', 9.95, 'Billed monthly'], silver: ['Silver', 14.95, 'Billed monthly'], gold: ['Gold', 19.95, 'Billed monthly'] };
+  const COL = { DB: '#4070f4', D1: '#22d3ee', D0: '#9b6cf5', DM: '#e0a83a', DH: '#0fbf84', DP: '#2f7fc4', R: '#8ec5ff', M: '#d4a83c' };
+  const plan = (q.get('plan') || '').toLowerCase(), prod = q.get('product'), act = q.get('action'), amt = parseFloat(q.get('amount'));
+
+  /* ── one order list for every purchase: { kind, code, name, sub, amount, gst, qty } ── */
+  function fromUrl() {
+    if (PLANS[plan]) { const p = PLANS[plan]; return [{ kind: 'Membership', ic: 'crown', code: p[0].slice(0, 2).toUpperCase(), col: COL.M, name: p[0] + ' membership', sub: p[2], amount: p[1], gst: true }]; }
+    if (prod) return [{ kind: 'Trading robot', ic: 'robot', code: 'BOT', col: COL.R, name: clean(prod) + ' trading robot', sub: 'Licence for one MT4 account', amount: isFinite(amt) ? amt : 0, gst: true, qty: 1 }];
+    if (act) return [{ kind: 'Investment', ic: 'bots', code: clean(q.get('pool') || 'POOL').slice(0, 7), col: COL.DB, name: clean(q.get('pool') || 'Dosh pool'), sub: 'Invest', amount: isFinite(amt) ? amt : 0 }];
+    return [];
+  }
+  /* EXAMPLE: a Gold member who logged back in and bought a Markets portfolio, a D0 Combo and $1,000 in a property build */
+  const EXAMPLE = [
+    { kind: 'Pre-made portfolio', ic: 'mkt', code: 'DM-2000', col: COL.DM, name: 'Markets portfolio DM-2000', sub: 'Markets 40% · DoshBots 20% · D1 Combo 20% · D0 Combo 20%', amount: 2000 },
+    { kind: 'D0 Combo', ic: 'd0', code: 'D0-1000', col: COL.D0, name: 'D0 Combo D0-1000', sub: 'Four assets chosen for you as a ready-made combination', amount: 1000 },
+    { kind: 'Property', ic: 'prop', code: 'DH01.03', col: COL.DH, name: 'Riverside Grove DH01.03', sub: 'Duston Homzz · Self-standing homes · target 46% over 24 months', amount: 1000 }
+  ];
+  const MEMBER = window.DOSH_MEMBER || { name: 'Duston Archer', id: 'D000', tier: 'Gold', phone: '+61 4•• ••• 107',
+    addr: ['U2-107 Badajoz Road', 'North Ryde, New South Wales, Australia, 2113'], pay: { brand: 'VISA', label: 'Visa ending 4242', note: 'Expires 08/29' } };
+
+  if (member) {
+    let cart = window.DOSH_CART || (q.has('example') ? EXAMPLE : null);
+    if (!cart) try { cart = JSON.parse(localStorage.getItem('dosh-cart') || 'null'); } catch (e) {}
+    if (!cart || !cart.length) cart = fromUrl();
+    if (!cart.length) { $('coGrid').hidden = true; $('coEmpty').hidden = false; return; }
+    $('coGrid').hidden = true; $('coMember').hidden = false;
+    const ini = MEMBER.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+    $('coWho').innerHTML = `<span class="co-av">${ini}</span><div><b>${clean(MEMBER.name)}</b><span class="co-tier">${clean(MEMBER.tier)}</span><span class="co-tier" style="background:#1c2839;color:#f2f5f9">${clean(MEMBER.id)}</span>
+      <p>${clean(MEMBER.phone)}<br>${MEMBER.addr.map(clean).join('<br>')}</p></div>`;
+    $('coPm').innerHTML = `<i>${clean(MEMBER.pay.brand)}</i><div>${clean(MEMBER.pay.label)}<small>${clean(MEMBER.pay.note)}</small></div>`;
+    function drawM() {
+      $('coOrdT').textContent = `Your order (${cart.length})`;
+      $('coList').innerHTML = cart.map((it, i) => `<div class="co-li"><span class="co-code" style="border-color:${it.col};color:${it.col}">${ICON[it.ic] || ICON.chart}</span>
+        <div><span class="co-kind">${clean(it.kind)}</span><b>${clean(it.name)}</b><small>${clean(it.sub)}</small></div>
+        <div class="co-amt"><b>${money(it.amount * (it.qty || 1))}</b><br><button type="button" data-rm="${i}">Remove</button></div></div>`).join('');
+      const inv = cart.filter(x => !x.gst).reduce((a, x) => a + x.amount, 0), buy = cart.filter(x => x.gst).reduce((a, x) => a + x.amount * (x.qty || 1), 0), tot = inv + buy;
+      let L = '';
+      if (inv) L += `<div><span>Investments</span><b>${money(inv)}</b></div>`;
+      if (buy) L += `<div><span>Purchases</span><b>${money(buy)}</b></div><div><span>Includes GST (10%)</span><b>${money(buy / 11)}</b></div>`;
+      if (inv) L += `<div><span>GST on investments</span><b>None</b></div>`;
+      L += `<div><span>Fees</span><b><span class="todo" title="To be confirmed before launch">to confirm</span></b></div>`;
+      $('coMLines').innerHTML = L; $('coMTotal').textContent = money(tot) + ' AUD';
+      $('coMPayTxt').textContent = inv ? 'Confirm and invest ' + money(tot) : 'Pay ' + money(tot);
+      $('coAgree').closest('.co-ok').hidden = !inv;
+      if (!cart.length) { $('coMember').hidden = true; $('coEmpty').hidden = false; }
+    }
+    $('coList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; cart.splice(+b.dataset.rm, 1); drawM(); });
+    $('coMPay').addEventListener('click', () => { const ok = $('coAgree').closest('.co-ok'); if (!ok.hidden && !$('coAgree').checked) { ok.classList.add('bad'); return; } ok.classList.remove('bad'); $('coMDone').hidden = false; });
+    $('coAgree').addEventListener('change', () => $('coAgree').closest('.co-ok').classList.remove('bad'));
+    drawM(); return;
+  }
+
+  /* ── guests: trading robots only; everything else needs a member account ── */
+  if (PLANS[plan] || act) {
+    $('coGrid').hidden = true; $('coGate').hidden = false;
+    if (PLANS[plan]) { $('coGateT').textContent = 'Become a ' + PLANS[plan][0] + ' member'; $('coGateJoin').href = 'signup.html?plan=' + plan; $('coGateJoin').textContent = 'Start your ' + PLANS[plan][0] + ' membership'; }
+    return;
+  }
+  if (!prod) { $('coGrid').hidden = true; $('coEmpty').hidden = false; return; }
+  const item = { name: clean(prod) + ' trading robot', sub: 'Licence for one MT4 account', price: isFinite(amt) ? amt : 0 };
+  let n = 1;
+  function draw() {
+    const total = item.price * n, gst = total / 11;
+    $('coItem').innerHTML = `<span class="co-thumb">${ICON.robot}</span><div><b>${item.name}</b><small>${item.sub}</small><span class="co-qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><span>${n}</span><button type="button" data-q="1" aria-label="More">+</button></span></div><span class="co-price">${money(total)}</span>`;
+    $('coSub').textContent = money(total); $('coGst').textContent = money(gst); $('coTotal').textContent = money(total) + ' AUD';
+    $('coBill').textContent = 'One-off payment'; $('coPayTxt').textContent = 'Pay ' + money(total);
+  }
+  $('coItem').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; n = Math.min(5, Math.max(1, n + +b.dataset.q)); draw(); });
+  draw();
+  $('coApply').addEventListener('click', () => { let m = document.querySelector('.co-pmsg'); if (!m) { m = document.createElement('p'); m.className = 'co-pmsg'; $('coApply').parentNode.after(m); }
+    m.textContent = $('coCode').value.trim() ? 'Promo codes are checked when you pay.' : 'Type a promo code first.'; });
+  /* front end only: the developer connects Pay to Stripe (Payment Element or a Payment Link) */
+  $('coPayBtn').addEventListener('click', () => {
+    let ok = true;
+    ['coName', 'coEmail', 'coAddr', 'coCity', 'coPost'].forEach(id => { const el = $(id), good = id === 'coEmail' ? /^\S+@\S+\.\S+$/.test(el.value) : id === 'coPost' ? /^\d{4}$/.test(el.value) : !!el.value.trim();
+      el.parentNode.classList.toggle('bad', !good); if (!good) ok = false; });
+    if (!ok) { const b = document.querySelector('.co-fld.bad input'); b && b.focus(); return; }
+    $('coDone').hidden = false;
+  });
+  $('coForm').addEventListener('input', e => { const f = e.target.closest('.co-fld'); if (f) f.classList.remove('bad'); });
 })();
 </script>
 </body>

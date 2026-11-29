@@ -914,7 +914,7 @@ html.light .ai-panel { background: #fff; border-color: #ece8df; box-shadow: 0 10
 .ai-svg .gl { stroke: rgba(255,255,255,.06); } html.light .ai-svg .gl { stroke: #eeebe4; }
 .ai-svg .ln { transition: d .9s ease; }
 .ai-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.ai-kpi { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); }
+.ai-kpi { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; justify-content: space-between; }   /* the figures line up even when a label wraps to two lines */
 .ai-kpi span { display: block; font-size: 10.5px; font-weight: 600; color: #8592a3; margin-bottom: 3px; } .ai-kpi b { font-size: 16px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; } .ai-kpi b.pos { color: #4fd3a0; } .ai-kpi b.neg { color: #f08484; }
 html.light .ai-kpi { background: #f8f7f3; border-color: #efece5; } html.light .ai-kpi b { color: #15191f; } html.light .ai-kpi b.pos { color: #1f9e7f; } html.light .ai-kpi b.neg { color: #c8575a; }
 .ai-big .ai-kpis { grid-template-columns: repeat(3, minmax(0, 220px)); }
@@ -1287,6 +1287,16 @@ html.light .ai-chips button { color: #8a8f97 !important; border-color: #e4e0d7 !
 .ai-ctbtn:hover { filter: brightness(1.08); }
 .ai-ctmock > small { display: block; margin-top: 12px; font-size: 11px; color: #7f8a98; }
 @media (max-width: 600px) { .ai-ctrow { grid-template-columns: 34px 1fr auto auto; gap: 10px; } .ai-ctst small { white-space: nowrap; } .ai-cthide { display: none; } .ai-cth { margin-top: 60px; } }
+</style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
 </style>
 </head>
 <body>

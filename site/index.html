@@ -981,7 +981,17 @@ html.light .pm-dosh .tile { background: #fff !important; } html.light .pm-dosh .
 .how .head, .how .step { transition: opacity .9s ease, transform .9s cubic-bezier(.22,.8,.3,1); }
 .how .step:nth-child(1) { transition-delay: .12s; } .how .step:nth-child(2) { transition-delay: .22s; } .how .step:nth-child(3) { transition-delay: .32s; } .how .step:nth-child(4) { transition-delay: .42s; }
 html.hw-wait .how .head, html.hw-wait .how .step { opacity: 0; transform: translateY(34px); }
-</style></head>
+</style><style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
+</head>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro", "pm-wait", "hw-wait", "ks-wait");</script><body>
 <header class="nav">
   <div class="wrap navgrid">
@@ -1392,9 +1402,11 @@ const IC = {
 function fitHero() {
   const h = document.querySelector('.hero h1'); h.style.fontSize = '56px';
   const widest = Math.max(...[...h.children].map(s => s.scrollWidth));
-  h.style.fontSize = Math.max(14, Math.min(56, Math.floor(56 * h.clientWidth / widest))) + 'px';
+  let fs = Math.max(14, Math.min(56, Math.floor(56 * h.clientWidth / widest * .97)));   /* 3% spare so the last letter never touches the edge */
+  h.style.fontSize = fs + 'px';
+  while (fs > 14 && Math.max(...[...h.children].map(s => s.scrollWidth)) > h.clientWidth - 4) h.style.fontSize = --fs + 'px';   /* still too wide? step down until it fits */
 }
-fitHero(); addEventListener('resize', fitHero); if (document.fonts) document.fonts.ready.then(fitHero);
+fitHero(); addEventListener('resize', fitHero); addEventListener('load', fitHero); if (document.fonts) { document.fonts.ready.then(fitHero); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitHero); }
 
 /* hero: three of the six dashboard cards */
 $('heroCards').innerHTML = [

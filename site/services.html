@@ -2545,6 +2545,16 @@ html.light .ab-stat-l { color: #C48870; }
 .svc-bp .browse-all-btn:hover, .svc-bp .browse-all-btn:focus-visible { background: #7e4fdc !important; border-color: #7e4fdc !important; color: #fff !important; box-shadow: 0 8px 24px rgba(126,79,220,.35); }
 @media (max-width: 600px) { .pm-tab, .bp-tab { font-size: clamp(11px, 3.3vw, 14px) !important; height: 30px; } .pm-tabbar, .bp-tabbar { gap: 2px !important; } }
 </style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="nav">
