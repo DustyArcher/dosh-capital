@@ -1805,10 +1805,13 @@ html.light .pg-ghost:hover { background: #f4f2ed; }
 .pg-out b .c { font-size: .55em; opacity: .7; }
 .pg-out b small { font: 700 14px 'Manrope', sans-serif; margin-left: 6px; color: #aab4c3; }
 .pg-out p { margin: 0; color: #aab4c3; font: 400 14px 'Manrope', sans-serif; }
-.pg-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 56px; padding: 26px; background: linear-gradient(98deg, #d9e8f8 0%, #c4d9f1 40%, #aec8e8 100%) !important; border-color: transparent !important; }   /* the light-blue strip from the old page */
-.pg-strip .pg-btn { background: #fff; color: #0f1724; box-shadow: 0 8px 24px rgba(12,22,34,.25); }
-.pg-strip h3 { margin: 0 0 4px; color: #0f1724 !important; font: 500 28px 'Cormorant Garamond', 'Times New Roman', serif; }
-.pg-strip p { margin: 0; color: rgba(12,22,34,.7) !important; font: 600 15px 'Manrope', sans-serif; }
+.pg-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 56px; padding: 34px 38px; border-radius: 18px !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35) !important;
+  background: linear-gradient(98deg, #8cb5e6 0%, #7ea6d5 30%, #6c8fb9 58%, #5a7698 82%, #4f6684 100%) !important; }   /* same strip as the home page */
+html.light .pg-strip { background: linear-gradient(98deg, #d9e8f8 0%, #c4d9f1 40%, #aec8e8 100%) !important; }
+.pg-strip .pg-btn { height: 46px; padding: 0 22px; border-radius: 12px; background: #fff; color: #0f1b2a; box-shadow: 0 8px 24px rgba(12,22,34,.25); }
+html.light .pg-strip .pg-btn { background: #15191f; color: #fff; }
+.pg-strip h3 { margin: 0; color: #0c1622 !important; font: 500 clamp(30px, 3vw, 42px)/1.1 'Cormorant Garamond', 'Times New Roman', serif; }
+.pg-strip p { margin: 6px 0 0; color: rgba(12,22,34,.7) !important; font: 600 16px 'Manrope', sans-serif; }
 html.light .pg-step h3, html.light .pg-h2, html.light .pg-val, html.light .pg-out b, html.light .pg-strip h3 { color: #15191f; }
 html.light .pg-step p, html.light .pg-out p, html.light .pg-strip p, html.light .pg-out b small { color: #4a515c; }
 html.light .pg-out { background: #f7f5f0; border-color: #ece8df; }
