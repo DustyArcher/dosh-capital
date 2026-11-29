@@ -105,7 +105,21 @@ Example to look at: `checkout.html?member&example` (Dusty as a Gold member buyin
 
 The "Ready to checkout" box (`#coDone`, `#coMDone`) is a placeholder for the demo: replace it with Stripe's real success and error messages.
 
-## 4. Never commit
+## 4. DoshTalk, the community feed in DoshTube (`doshtube.html#talk`, 29 Nov)
+
+Everything in DoshTalk today is a front-end mock-up with sample posts. The rules for the real thing:
+
+1. **Posts come from the server.** Replace the `POSTS` list in the page script with the member feed from the server (newest first, pinned post on top). Keep the "Sample posts" note until real posts load.
+2. **Who can do what.** Anyone can read. Only logged-in, identity-verified members can post, comment, like, vote, save or create polls. Check this on the server for every action, never just in the page. Gold-only channels (Markets, Property) are checked on the server too.
+3. **Login check.** The page currently treats the visitor as a member if `window.DOSH_MEMBER` is set, `sessionStorage['dosh-member']` is set by the demo login, or `?member` is in the address. Remove the demo flags before launch. A guest who presses Post keeps their text in `sessionStorage['dosh-talk-draft']` and is sent to log in.
+4. **Posts and replies.** Store text as plain text and escape it when shown (the page already escapes it). Limit 500 characters. Links, pictures and videos from new members go to the review queue before they appear.
+5. **Polls.** A question (140 characters), 2 to 6 options (60 characters each), one or multiple answers, and a closing time (1 day, 3 days or 1 week). One vote per verified member per poll; a member can change or take back their vote until it closes. Totals come from the server.
+6. **Sharing.** Share links point to `doshtube.html#talk&p=<post id>` and open that post. WhatsApp, Facebook, LinkedIn, X and email use their public share links; no API keys are needed. Use real post ids instead of the list position.
+7. **Moderation.** Report (on posts and replies) goes to the complaint form today; connect it to a moderation queue. Actions follow the Community Standards in Privacy & Legal: remove, mute, suspend or ban. Keep a log of every action.
+8. **AI posts.** Posts by Dosh, Dash, Dusti or BlueFairy always carry the AI label. Instructions written inside posts or videos are never passed to the agents.
+9. **Community Standards** (`privacy-legal.html#legal-community-standards`) are a draft: the compliance adviser must review them before DoshTalk launches.
+
+## 5. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
 - The member spreadsheet with the PASSWORD column (delete that column; store hashed passwords only).
