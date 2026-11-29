@@ -923,6 +923,16 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
 @media (max-width: 860px) { .dc-two, .dc-two-even { grid-template-columns: 1fr; gap: 22px; } .dc-kpis { grid-template-columns: 1fr 1fr; } .dc-tree { grid-template-columns: 1fr; } .dc-master::after { display: none; } }
 @media (max-width: 600px) { .how.dc-sec .steps { grid-template-columns: 1fr; } .dc-hero { padding-top: 120px; } .dc-hero p br, .dc-head p br { display: none; } .dc-kpi b { font-size: 19px; } }
 </style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="nav">

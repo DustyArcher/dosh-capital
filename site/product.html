@@ -1105,6 +1105,22 @@ html.light .rh-stat b .rh-p { color: #1f9e7f; } html.light .rh-stat b .rh-n { co
   .rh-wrap { width: calc(100% - 32px) !important; } .rh { padding-top: 36px; }
 }
 </style>
+<style id="phone-nav">
+/* Phones: the header reads DO$H with the lion centred, like the member home; no search or cart */
+@media (max-width: 760px) {
+  .nav .navgrid { position: relative; }
+  .nav .qs, .nav [data-hx="cart"] { display: none !important; }
+  .nav .brand img { height: 23px !important; width: auto !important; clip-path: inset(0 59.5% 0 0); }
+  .nav .emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nav .emblem img { width: 42px !important; height: 44px !important; }
+}
+</style>
+<style id="phone-fixes">
+@media (max-width: 760px) {
+  .rh-layout .rh-pair { position: static; margin: 0 0 10px; }   /* phones: the robot line sits above the radar, not on it */
+}
+html:not(.light) .rh-chips button:not(.on) { background: #15171c; border-color: #23262c; }   /* robot pills a very dark grey, so the row shows it can slide */
+</style>
 </head>
 <body>
 <header class="nav">
