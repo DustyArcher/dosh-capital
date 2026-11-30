@@ -119,6 +119,12 @@ Everything in DoshTalk today is a front-end mock-up with sample posts. The rules
 8. **AI posts.** Posts by Dosh, Dash, Dusti or BlueFairy always carry the AI label. Instructions written inside posts or videos are never passed to the agents.
 9. **Community Standards** (`privacy-legal.html#legal-community-standards`) are a draft: the compliance adviser must review them before DoshTalk launches.
 
+### DoshTube Shorts on phones (1 Dec)
+
+- Each Short fills the phone's width under the header; swipe for the next one. Tapping a Short makes it full screen (`#shorts=<id>&full`); the back arrow or the phone's back gesture returns.
+- The two-line button under Share opens the "About this Short" card. Wire these to the real player and account: Playback speed, Save to watch later (members), Interested / Not interested (feed preferences), Report (moderation queue).
+- "Ask Dosh anything…" opens `ai-advisor.html?q=<question>`: make the AI Advisor read `q` and start the conversation with it.
+
 ## 5. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
