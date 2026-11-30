@@ -1128,7 +1128,7 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
         </aside>
       </section>
       <section class="dt-shortsv" id="dtShortsV" hidden>
-        <button type="button" class="dt-sback" id="dtSBack" aria-label="Back to the smaller view"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="dt-sback" id="dtSBack" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="dt-sfeed" id="dtSFeed" tabindex="-1" aria-label="Shorts"></div>
         <div class="dt-snav"><button type="button" class="dt-arr" data-sn="-1" aria-label="Previous Short"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="dt-arr dt-down" data-sn="1" aria-label="Next Short"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
       </section>
@@ -2437,6 +2437,10 @@ html.light .dt-pbox .dt-cpost:disabled { background: #efece6; color: #8a909a; }
   .dt { --navh: 72px; --toph: 104px; }
   /* phone: no topic pills while a video or a Short is open */
   .dt-shell.watching, .dt-shell.shorting { --toph: 60px; }
+  /* Shorts on a phone: only the main header stays, the DoshTube bar hides to give the Short more room */
+  .dt-shell.shorting { --toph: 0px; }
+  .dt-shell.shorting .dt-top { display: none; }
+  .dt-shell.shorting .dt-frame { padding-top: 0; }
   .dt-shell.watching .dt-cscroll, .dt-shell.shorting .dt-cscroll { display: none; }
   .dt-grid { grid-template-columns: 1fr; gap: 44px; }
   .dt-grid:not(.dt-mgrid) > .dt-card { position: relative; }
@@ -2486,12 +2490,14 @@ html.light .dt-pbox .dt-cpost:disabled { background: #efece6; color: #8a909a; }
   .dt-sacts .dt-smore { display: flex; }
   .dt-smore i { height: 30px; }
   /* phone: each Short fills the width and the space under the header; swipe up for the next one */
-  .dt-shortsv { --sh: calc(100vh - var(--navh) - var(--toph) - 8px); --sh: calc(100svh - var(--navh) - var(--toph) - 8px); margin: 0 -16px; }
+  .dt-shortsv { --sh: calc(100vh - var(--navh) - var(--toph)); --sh: calc(100svh - var(--navh) - var(--toph)); margin: 0 -16px; }
+  .dt-shortsv .dt-sback { display: grid; position: absolute; top: 12px; }
+  .dt-shortsv .dt-hook { top: 64px; }
   .dt-shortsv .dt-slide { --cw: 100%; height: var(--sh); padding: 0; margin: 0; border: 0; }
   .dt-shortsv .dt-scol { width: 100%; height: 100%; }
   .dt-shortsv .dt-sclip.dt-sv { width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
   .dt-shortsv .dt-sinfo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 70px 76px 18px 16px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0)); color: #fff; pointer-events: none; }
-  .dt-shortsv .dt-sinfo .dt-sub { background: #fff; color: #0f1724; }
+  .dt-shortsv .dt-sinfo .dt-sub { display: none; }   /* no Subscribe over the Short on a phone */
   .dt-shortsv .dt-sacts { right: 6px; bottom: 22px; z-index: 2; }
   /* tap a Short: it fills the screen */
   .dt-shortsv.full { position: fixed; inset: 0; z-index: 9000; background: #000; --sh: 100vh; --sh: 100dvh; }
@@ -2500,11 +2506,10 @@ html.light .dt-pbox .dt-cpost:disabled { background: #efece6; color: #8a909a; }
   .dt-shortsv.full .dt-scol { width: 100%; height: 100%; }
   .dt-shortsv.full .dt-sclip.dt-sv { width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; cursor: default; }
   .dt-shortsv.full .dt-sinfo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 70px 76px calc(22px + env(safe-area-inset-bottom)) 16px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0)); color: #fff; pointer-events: none; }
-  .dt-shortsv.full .dt-sinfo .dt-sub { background: #fff; color: #0f1724; }
   .dt-shortsv.full .dt-sacts { right: 6px; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 2; }
   .dt-shortsv.full .dt-hook { top: calc(64px + env(safe-area-inset-top)); }
   .dt-sback { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 10px; z-index: 9100; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .dt-shortsv.full .dt-sback { display: grid; }
+  .dt-shortsv.full .dt-sback { display: grid; position: fixed; top: calc(12px + env(safe-area-inset-top)); }
   .dt-soon { top: calc(50% + 42px); }
   .dt-wt { font-size: 18px; }
   .dt-sub-t { display: none; }
@@ -2688,7 +2693,7 @@ html.light .dt-pbox .dt-cpost:disabled { background: #efece6; color: #8a909a; }
   function endFull(fromPop) { if (!sfull()) return; closeBS(); setFull(false);
     if (!fromPop && fullPushed) { fullPushed = false; history.back(); return; } fullPushed = false;
     const v = S[sIndex()]; if (v) try { history.replaceState({ s: v.id }, '', '#shorts=' + v.id); } catch (e) {} }
-  $('dtSBack').addEventListener('click', () => endFull());
+  $('dtSBack').addEventListener('click', () => { if (sfull()) return endFull(); showBrowse(true); render(); toTop(); });
   addEventListener('resize', () => { if (sfull() && !phone()) endFull(); });
 
   /* phone: the two-line button opens a card that slides up, like Instagram's "About this reel" */
