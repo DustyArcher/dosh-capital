@@ -125,7 +125,19 @@ Everything in DoshTalk today is a front-end mock-up with sample posts. The rules
 - The two-line button under Share opens the "About this Short" card. Wire these to the real player and account: Playback speed, Save to watch later (members), Interested / Not interested (feed preferences), Report (moderation queue).
 - "Ask Dosh anything…" opens `ai-advisor.html?q=<question>`: make the AI Advisor read `q` and start the conversation with it.
 
-## 5. Never commit
+## 5. DoshLot, the weekly members' game (`doshlot.html`, 2 Dec)
+
+A free game of skill: members pick the 7 currency pairs (of 35) and the 3 stocks (of 21) that rise the most from Monday's open to Friday's close. Everything on the page is a front-end mock-up with sample figures.
+
+1. **Week and closing time.** Entries close Monday 12:00 pm Sydney time; results on Saturday. The page works this out in the browser using AEDT (+11). The server must use the real Sydney time zone (it changes with daylight saving) and refuse entries after the close.
+2. **Entries.** Members only, free, up to 5 tickets per member per week, each with 7 different pairs and 3 different stocks. Store them on the server against the member's id. The page keeps unfinished tickets in `sessionStorage['doshlot-v2']` so a guest doesn't lose them when sent to log in. Remove the demo member flags (`?member`, `sessionStorage['dosh-member']`) before launch.
+3. **AutoFill** picks at random in the browser. The lawyer must confirm this is fine for a game of skill (an option is to fill from the last 5 weeks' leaders instead).
+4. **Results.** Use one named price source (to confirm). Pairs are measured as quoted (EUR/USD up = euro up). Keep every week's full table (all 35 pairs and 21 stocks with their moves) so the "last 5 weeks" rows, the strongest/weakest currency line and the season leaderboard come from real data. Dosh and the agents may read these results as data to learn from; they never enter the game.
+5. **Scoring and prizes.** Pairs: top 7 = 10 pts, top 14 = 3 pts. Stocks: top 3 = 10 pts, top 6 = 3 pts. Best ticket counts; 100 is a perfect week. Prize divisions 1 to 9 (Jackpots 1 to 3 = 7 pairs + 3, 2 or 1 stocks). Prize amounts are to confirm; DoshCapital pays them and nobody pays to play.
+6. **Leaderboard** shows member codes only, never names.
+7. **Legal.** Rules, AutoFill and prize terms must be reviewed by the lawyer before launch (see the notes on the page).
+
+## 6. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
 - The member spreadsheet with the PASSWORD column (delete that column; store hashed passwords only).
