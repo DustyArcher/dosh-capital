@@ -339,7 +339,7 @@ These are the skills the build team must cover; each row is done when its check 
 
 ## Trading bot skill cards
 
-Each of Dusty's 12 MT4 bots gets a skill card (`SKILL.md`) that Dosh reads before running it. The first, **Dominator Intense**, is in `docs/skills/dominator-bot.md` and is the template for the other 11. Each card covers: what the bot does, when to use it and when not, settings the agent may change (with limits) and locked settings, how to start it, what to do while it runs (pause vs stop now), reporting, known risks, the bridge tools it needs, and code fixes before live.
+Each of Dusty's 12 MT4 bots gets a skill card (`SKILL.md`) that Dosh reads before running it. The first, **Dominator Intense**, is in `docs/skills/dominator-bot.md` and is the template for the other 11. Two more draft cards (3 Dec): `docs/skills/kronos-forecast.md` (log-only until the Kronos trial is signed off) and `docs/skills/doshlot-results.md` (read-only weekly results). Each card covers: what the bot does, when to use it and when not, settings the agent may change (with limits) and locked settings, how to start it, what to do while it runs (pause vs stop now), reporting, known risks, the bridge tools it needs, and code fixes before live.
 
 **The MT4 bridge (developer):** MT4 runs on a server with each bot already attached to its chart, asleep. The bridge gives Dosh these tools: `get_market_state`, `start_bot`, `get_bot_status`, `pause_bot`, `stop_bot_now` (needs approval), `request_approval`. Dominator restarts itself after every close, so it needs a pause switch the bridge can flip.
 
@@ -364,6 +364,19 @@ A video page in the site's style, YouTube-like:
 - Outside videos are embedded from YouTube (YouTube hosts and streams them) rather than re-uploaded.
 - Real hosting (for example Mux, Vimeo or unlisted YouTube) and the approval queue are server work for the developer.
 
+## Market model trial: Kronos (3 Dec 2026)
+
+Kronos is an open-source AI model trained only on market candlesticks (open, high, low, close, volume) from 45+ exchanges, published by Tsinghua University researchers (paper arXiv:2508.02739; code at github.com/shiyu-coder/Kronos; models on Hugging Face under the MIT licence). It forecasts prices and volatility and can generate realistic practice price histories.
+
+- **Where it could help:** a volatility check before Dominator or any grid bot starts; a second opinion for Dosh and Dash in the Lab; stress-testing robots on generated "what if" weeks; and "Dosh's picks" for DoshLot instead of random AutoFill.
+- **How we bring it in:** the developer downloads and reviews it on the separate test server (no member data, no keys). No agent installs it. It runs in shadow for at least **[confirm: 3 months]**: it forecasts, trades nothing, and every forecast is logged against what happened on our own pairs.
+- **Graduation:** only if the shadow record is good may it become one input to Dosh's decisions, through the `kronos-forecast` skill (`docs/skills/kronos-forecast.md`). It never trades on its own, and the risk engine still decides.
+
+## Game and property data the agents may read
+
+- **DoshLot** (`docs/skills/doshlot-results.md`): every week's full results (all 35 pairs and 21 stocks with their moves) and the members' picks in total. Dosh and the agents read it to spot currency strength and to compare the crowd with what happened. They never enter the game.
+- **DoshProperty:** how fast each build and Dosh Zone (DZ) funds. A demand signal for Duston Homzz; agents never reserve units.
+
 ## Open questions for Dusty
 
 - [ ] Which demo broker first: moomoo or BlackBull?
@@ -376,3 +389,6 @@ A video page in the site's style, YouTube-like:
 - [ ] Which broker supports copy trading or master/sub-accounts for Dusti.
 - [ ] Video hosting for Doshtube and who approves member uploads.
 - [ ] The real "[confirm]" values in the Dominator skill card, from back-tests.
+- [ ] Kronos: how long the shadow trial runs, and which pairs and timeframes it forecasts.
+- [ ] DoshLot: the price source for weekly results, and the prizes.
+- [ ] DoshProperty: the scheme, AFSL holder, trustee and fees, set with the lawyer.

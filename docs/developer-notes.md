@@ -137,7 +137,23 @@ A free game of skill: members pick the 7 currency pairs (of 35) and the 3 stocks
 6. **Leaderboard** shows member codes only, never names.
 7. **Legal.** Rules, AutoFill and prize terms must be reviewed by the lawyer before launch (see the notes on the page).
 
-## 6. Never commit
+## 6. DoshProperty, own a piece of Sydney builds (`doshproperty.html`, 3 Dec)
+
+A front-end mock-up with sample zones and the sample project figures from the Services page. Nothing here is live, and it must not take money until the legal structure below is in place. Later it moves to its own website under Duston Homzz.
+
+1. **Dosh Zones (DZ).** Sydney is split into 8 zones, DZ01 to DZ08, each a group of neighbouring postcodes (about 15 to 33 each). The zone layout and postcodes in the page are a sample; Dusty confirms the real ones. Keep them in the database, not in the page.
+2. **Builds (DH and DP).** Any zone can hold Duston Homzz builds (DH codes, e.g. DH01.03 Riverside Grove) and partner-developer builds (DP codes, e.g. DP07.02). The codes, names and figures (projected sales, costs, profit, return on development, capital from members, target return, example return on $1,000, build time) are the same ones on the Services page and in the checkout. The page reads them from `services.html` at build time; on the live site both pages should read one source in the database. Which zone and suburb each build sits in is a sample. Each Sydney zone shows 3 builds; the other Services projects are kept for other cities later.
+3. **Units.** Each build's capital from members is split into 10,000 numbered units (unit price = capital ÷ 10,000; DH01.03 needs $1.0m, so $100 a unit). Members reserve units; the server gives each member their unit numbers in order (e.g. #4,701–#4,800) and keeps the register. The page keeps a demo copy in `sessionStorage['doshproperty-units']`.
+4. **Funding rule.** Each build has a deadline. If all 10,000 units are taken by then, the build goes ahead; if not, every member gets all their money back. Money is held in a trust account until then, never in DoshCapital's own account.
+5. **At completion.** When the build is finished and sold, the profit (or loss) is shared by units held. The page shows a "projected payout" using the Services example return (e.g. $1,000 → $1,460); it is a projection, not a promise. Members may later sell units to other members.
+6. **What the page shows.** Zone map (colour = average % funded), zone stats, 20 postcodes, build cards with a % funded bar and target return, and the unit stack (200 squares × 50 units).
+7. **Legal first.** This is a managed investment scheme: it needs a registered scheme, a Product Disclosure Statement, an AFSL holder and a trustee/custodian, with each home in its own trust separate from DoshCapital. Fees (for example a buying fee, a yearly management fee, a share of the profit) are to be set with the lawyer and shown in the PDS. Similar platforms have closed (BrickX in 2023, DomaCom in administration in 2024), so the structure and costs need care.
+8. **No raffle.** Selling paid tickets for a chance to win a home is a lottery, which only charities can run with a permit. Keep the fun in the free DoshLot Property game, and in a once-a-year charity Prize Home run under the charity's own licence.
+9. **Data for the agents.** Funding speed per build and zone is a useful signal of demand. Dosh and the agents may read it; they never reserve units.
+
+**Font note (all pages):** Cormorant Garamond shows short old-style numbers by default. Wherever it shows numbers, add `font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;` *after* any `font:` shorthand, because the shorthand resets it.
+
+## 7. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
 - The member spreadsheet with the PASSWORD column (delete that column; store hashed passwords only).
