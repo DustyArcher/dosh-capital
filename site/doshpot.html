@@ -2290,15 +2290,16 @@ html.light .lh-sq u { background: #d4a83c; }
 .lh .dl-rev .dl-rows { max-height: 300px; overflow-y: auto; -webkit-overflow-scrolling: touch; }   /* 10 games scroll inside, the ticket keeps its size */
 /* the 56 homes: forex zones on dark blue, then a gap, then the jackpot zones on dark green */
 .lh-grid { display: block; }
-.lh-gf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.lh-gf > .lh-zone:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+.lh-gf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }   /* 5 forex zones in 2 rows (3 + 2, centred), same size as the jackpot zones */
+.lh-gf > .lh-zone { grid-column: span 2; }
+.lh-gf > .lh-zone:nth-child(4) { grid-column: 2 / span 2; }
+.lh-gf .lh-row { gap: 5px; }
 .lh-gj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
 .lh .lh-zone.f { border-color: rgba(120,160,220,.18); background: radial-gradient(70% 90% at 85% 0%, rgba(110,160,220,.14), transparent 70%), #0f1724; }
 .lh .lh-zone.j { border-color: rgba(95,211,154,.2); background: radial-gradient(70% 90% at 85% 0%, rgba(95,211,154,.13), transparent 70%), #0b2219; }
 .lh-gj .lh-row { gap: 5px; }
 html.light .lh .lh-zone.f { background: #eef3fb; border-color: #d6e2f5; } html.light .lh .lh-zone.j { background: #e8f5ee; border-color: #c8e6d6; }
-@media (max-width: 1000px) { .lh-gj { grid-template-columns: 1fr; } }
-@media (max-width: 860px) { .lh-gf { grid-template-columns: 1fr; } .lh-gf > .lh-zone:last-child:nth-child(odd) { width: auto; justify-self: stretch; } }
+@media (max-width: 1000px) { .lh-gj, .lh-gf { grid-template-columns: 1fr; } .lh-gf > .lh-zone, .lh-gf > .lh-zone:nth-child(4) { grid-column: auto; } }
 /* the winner: one card, 1.5x a finalist card, with a gold cup and stars */
 .lh-champ { position: relative; width: 340px; max-width: 100%; margin: 30px auto 0; padding: 26px 20px 22px; border-radius: 12px; border: .5px solid rgba(255,215,106,.7); background: linear-gradient(180deg, rgba(255,215,106,.22), rgba(212,168,60,.08)); text-align: center; opacity: 0; -webkit-transform: translateY(10px) scale(.96); transform: translateY(10px) scale(.96); transition: opacity .9s ease, -webkit-transform .9s cubic-bezier(.22,.8,.3,1), transform .9s cubic-bezier(.22,.8,.3,1); }
 .lh-champ.show { opacity: 1; -webkit-transform: none; transform: none; }
