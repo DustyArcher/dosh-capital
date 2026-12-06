@@ -43,7 +43,7 @@ Check option names against the current Python SDK reference at setup; the SDK ch
 | `checkout.html` | Front-end only. See **Checkout** below. |
 | `doshtube.html` | Sample videos and titles until the real ones arrive. Upload, subscribe, like, save and comment are members only (they open the log-in). |
 | `faq`, `referrals`, `signup` | Moved to the new template in the Contact page format (29 Nov). Sign-up and the referral calculator are front-end only: connect sign-up to account creation and ID verification. The sign-up form has a reCAPTCHA placeholder above "Create my account": put the real Google reCAPTCHA (or Cloudflare Turnstile) widget there and check its token on the server. |
-| Old-template pages | `how-it-works`, `memberships`, `pools` still use the old header/footer; move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
+| Old-template pages | `memberships`, `pools` still use the old header/footer (`how-it-works` was removed on 5 Dec); move them to the new template (copy everything outside `<main>` from `doshcoin.html`). |
 
 ### Dashboard data fields (`data-f` in `dashboard-app.html`)
 
@@ -142,7 +142,7 @@ A free game of skill: members pick the 7 currency pairs (of 35) and the 3 stocks
 A front-end mock-up with sample zones and the sample project figures from the Services page. Nothing here is live, and it must not take money until the legal structure below is in place. Later it moves to its own website under Duston Homzz.
 
 1. **Dosh Zones (DZ).** Sydney is split into 8 zones, DZ01 to DZ08, each a group of neighbouring postcodes (about 15 to 33 each). The zone layout and postcodes in the page are a sample; Dusty confirms the real ones. Keep them in the database, not in the page.
-2. **Builds (DH and DP).** Any zone can hold Duston Homzz builds (DH codes, e.g. DH01.03 Riverside Grove) and partner-developer builds (DP codes, e.g. DP07.02). The codes, names and figures (projected sales, costs, profit, return on development, capital from members, target return, example return on $1,000, build time) are the same ones on the Services page and in the checkout. The page reads them from `services.html` at build time; on the live site both pages should read one source in the database. Which zone and suburb each build sits in is a sample. Each Sydney zone shows 3 builds; the other Services projects are kept for other cities later.
+2. **Builds (DH and DP).** Any zone can hold Duston Homzz builds (DH codes, e.g. DH01.03 Riverside Grove) and partner-developer builds (DP codes, e.g. DP07.02). The codes, names and figures (projected sales, costs, profit, return on development, capital from members, target return, example return on $1,000, build time) are the same ones on the Services page and in the checkout. The page reads them from `services.html` at build time; on the live site both pages should read one source in the database. Which zone and suburb each build sits in is a sample. Each Sydney zone shows 6 builds; the other Services projects are kept for other cities later.
 3. **Units.** Each build's capital from members is split into 10,000 numbered units (unit price = capital ÷ 10,000; DH01.03 needs $1.0m, so $100 a unit). Members reserve units; the server gives each member their unit numbers in order (e.g. #4,701–#4,800) and keeps the register. The page keeps a demo copy in `sessionStorage['doshproperty-units']`.
 4. **Funding rule.** Each build has a deadline. If all 10,000 units are taken by then, the build goes ahead; if not, every member gets all their money back. Money is held in a trust account until then, never in DoshCapital's own account.
 5. **At completion.** When the build is finished and sold, the profit (or loss) is shared by units held. The page shows a "projected payout" using the Services example return (e.g. $1,000 → $1,460); it is a projection, not a promise. Members may later sell units to other members.
@@ -150,10 +150,31 @@ A front-end mock-up with sample zones and the sample project figures from the Se
 7. **Legal first.** This is a managed investment scheme: it needs a registered scheme, a Product Disclosure Statement, an AFSL holder and a trustee/custodian, with each home in its own trust separate from DoshCapital. Fees (for example a buying fee, a yearly management fee, a share of the profit) are to be set with the lawyer and shown in the PDS. Similar platforms have closed (BrickX in 2023, DomaCom in administration in 2024), so the structure and costs need care.
 8. **No raffle.** Selling paid tickets for a chance to win a home is a lottery, which only charities can run with a permit. Keep the fun in the free DoshLot Property game, and in a once-a-year charity Prize Home run under the charity's own licence.
 9. **Data for the agents.** Funding speed per build and zone is a useful signal of demand. Dosh and the agents may read it; they never reserve units.
+10. **Home page copy of the map.** The home page "Coming soon" panel (`index.html#coming-soon`) shows a still copy of the zone map, taken from `doshproperty.html` on 5 Dec. On the live site both should draw from the same zone data so the % funded figures match.
 
 **Font note (all pages):** Cormorant Garamond shows short old-style numbers by default. Wherever it shows numbers, add `font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;` *after* any `font:` shorthand, because the shorthand resets it.
 
-## 7. Never commit
+## 7. The $1,000 board (`compare.html`, 5 Dec)
+
+A front-end mock-up: every Dosh offering side by side, as if $1,000 went into each, over the same period and after fees. Reached from the home page "Coming soon" panel (toggle: The $1,000 board / DoshProperty) and the footer "Coming soon" link.
+
+1. **Groups.** For comparison (bank savings, ASX 200), Pools (D000–D300), Pre-made (15 portfolios: DB, D1, D0, DM, DP × $1,000 / $2,000 / $5,000), Property (the six DH04 builds), AI agents (Dosh, Dash, Dusti; BlueFairy is an analyst and does not trade). The line chart also shows the S&P 500.
+2. **Which figures are real.** Pool yearly returns come from the How DoshCoin works calculator; the 15 pre-made "since Jan 25" totals and the DH04 targets and capital come from `services.html`. Everything else (agent returns, benchmarks, month-by-month shapes, drops, the pie shares) is sample. On the live site every figure must come from recorded results in the database, after fees, using the same dates for every row.
+3. **Labels.** Each row is tagged Live, Back-tested, Projected or Benchmark (hidden on phones). Property figures are targets turned into a yearly rate. Keep the disclaimer; the figures, method and wording need the compliance adviser before launch.
+4. **Builder.** `work/compare/build.py` builds the page from the `doshcoin.html` template.
+
+## 8. DoshPot, homes won through the DoshLot numbers (`doshpot.html`, 6 Dec) — concept only
+
+A front-end mock-up. No tickets may be sold until the legal structure is in place (see point 5).
+
+1. **The homes.** 56 new solar homes, 7 in each Dosh Zone. Forex homes 1–35 match the 35 DoshLot pairs; jackpot homes 1–21 match the 21 stocks. Only the 21 jackpot homes are for sale; when one is sold, a forex home from the same zone takes its number, so the list updates every week.
+2. **A ticket.** 7 forex homes + 1 jackpot home, $1 a game, up to 10 games. Members are logged in before they buy. Check out goes to `checkout.html?lot=homes&games=N`; after paying, the member gets a confirmation email with their tickets. Nothing about tickets goes on the dashboard.
+3. **Paid for, or refunded.** Each home has a target: price + 2% for Dosh + 4 runner-up prizes ($2,500 each) + costs. Ticket money is held in trust; if the target isn't reached by the deadline, every ticket is refunded.
+4. **The draw.** Saturday's DoshLot results (top 7 pairs, top stock) rank the tickets that hold the home; the top 5 go to a final draw for the home, the other four win $2,500 each. "Your ticket vs the DoshLot numbers" is a fixed example of last week's results.
+5. **Legal.** In NSW a draw for a home must run under the right permit (an art union, for a non-profit), with the structure, charity share and rules set by a NSW gaming lawyer. All homes, prices, results and figures on the page are sample.
+6. **Builder.** `work/lothomes/build.py` builds the page from the `doshcoin.html` template, using DoshLot's pairs, stocks and results.
+
+## 9. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
 - The member spreadsheet with the PASSWORD column (delete that column; store hashed passwords only).

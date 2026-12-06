@@ -29,7 +29,7 @@ archive/    Older versions kept for reference (old legal page, earlier AI Adviso
 | `dashboard-demo.html` | Full dashboard demo with sample data (was `doshpool-app.html`). A guide for the developer, not for members. |
 | `dosh-cosmos.html` | Dosh Cosmos: Growth Packs and currency pairs. `?hero` = the public About version, `?embed` = inside the dashboard |
 | `dosh-network.html` | Dosh Stars: the member network around D000. `?hero` and `?embed` as above |
-| `checkout.html`, `signup.html`, `memberships.html`, `pools.html`, `referrals.html`, `contact.html`, `faq.html`, `how-it-works.html` | Supporting pages |
+| `checkout.html`, `signup.html`, `memberships.html`, `pools.html`, `referrals.html`, `contact.html`, `faq.html` | Supporting pages |
 
 ## Start here (developer)
 
