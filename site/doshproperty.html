@@ -1104,7 +1104,8 @@ html.light .dc-sub, html.light .dc-head p, html.light .dc-hero p { color: #4a4f5
   </section>
 
   <section class="pg-w pp-rules">
-    <p class="pg-note"><b>Before launch.</b> Units would be offered through a registered managed investment scheme with a Product Disclosure Statement, by a holder of an Australian financial services licence. Each build would sit in its own trust, separate from DoshCapital. Profits and returns shown are projections, not promises: builds can run late, cost more or sell for less, and you can lose money. Zones and postcodes are a sample layout. Nothing here is financial advice. <span class="todo" title="To be confirmed before launch">Scheme, licence and trustee to confirm with our lawyer</span></p>
+    <p class="pg-note"><b>Before launch.</b> Units would be offered through a registered managed investment scheme with a Product Disclosure Statement, by a holder of an Australian financial services licence. Each build would sit in its own trust, separate from DoshCapital. Profits and returns shown are projections, not promises: builds can run late, cost more or sell for less, and you can lose money. Zones and postcodes are a sample layout. Nothing here is financial advice.</p>
+    <p class="pp-todo"><span class="todo" title="To be confirmed before launch">Scheme, licence and trustee to confirm with our lawyer</span></p>
   </section>
 <div id="signinOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
   <div class="modal-box">
@@ -1890,7 +1891,7 @@ html.light .pg-ghost:hover { background: #f4f2ed; }
 @keyframes ppIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* homes */
-.pp-homes { margin-top: 40px; }
+.pp-homes { margin-top: 80px; margin-bottom: 88px; }   /* double the space above the 6 build cards and below them (8 Dec) */
 .pp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .pp-card { display: flex; flex-direction: column; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(180deg, rgba(62,76,96,.45) 0%, rgba(86,104,128,.38) 100%); overflow: hidden; text-align: left; color: #f2f5f9; cursor: pointer; font: inherit; padding: 0; transition: border-color .5s ease, transform .5s ease; animation: ppIn .5s ease both; }
 .pp-card:hover { border-color: rgba(212,168,60,.55); }
@@ -1952,7 +1953,10 @@ html.light .pp-ret { background: rgba(31,138,85,.1); color: #1f7a52; } html.ligh
 .pp-buy .pg-note { grid-column: 1 / -1; margin: 0; }
 
 /* more + rules */
-.pp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 44px; }
+
+.pg .pp-rules .pg-note { max-width: none; font-size: 13.8px; line-height: 1.7; }   /* slightly larger, 3 lines on desktop */
+.pp-todo { margin: 8px 0 0; }
+.pp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 88px; }   /* double the space below the units panel (8 Dec) */
 .pp-more > div { padding: 22px; }
 .pp-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(212,168,60,.16); color: #e8c46a; font: 800 10.5px 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .pp-link { display: inline-block; margin-top: 12px; color: #ffd76a; font: 700 13px 'Manrope', sans-serif; text-decoration: none; }
@@ -2079,9 +2083,9 @@ function pr_propertyImageSvg(ci, ui) {
       <div><small>Capital from members</small><b>${m$(h.capital)}</b></div><div><small>Target return</small><b>${h.target.toFixed(0)}%</b></div>
       <div><small>Build time</small><b>${h.months} months</b></div><div><small>${full ? 'Status' : 'Closes in'}</small><b>${full ? 'Building' : h.days + ' days'}</b></div>`;
     $('ppBuy').hidden = full; $('ppDetail').hidden = false; stack(); sum();
-    requestAnimationFrame(() => glide($('ppDetail'))); }
+    requestAnimationFrame(() => glide($('ppDetail'), 70)); }   /* stop lower: the build cards end just under the header, so the units panel has space above it */
   /* a slow, eased scroll (about 1.2 seconds) instead of the browser's quick one */
-  function glide(el) { const nav = document.querySelector('.nav'), y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 16), d = y1 - y0, T = 1200, t0 = performance.now();
+  function glide(el, up) { const nav = document.querySelector('.nav'), y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 16 - (up || 0)), d = y1 - y0, T = 1200, t0 = performance.now();
     const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto';
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     (function step(now) { const t = Math.min(1, (now - t0) / T); scrollTo(0, y0 + d * ease(t)); if (t < 1) requestAnimationFrame(step); else h.style.scrollBehavior = sb; })(t0); }
@@ -2107,15 +2111,18 @@ function pr_propertyImageSvg(ci, ui) {
   $('ppQ').addEventListener('change', sum); $('ppQ').addEventListener('input', () => { if ($('ppQ').value) sum(); });
   $('ppGo').addEventListener('click', () => { const n = q();
     if (!isMember()) { toast('Members only: log in to reserve units.'); setTimeout(() => { location.href = 'dashboard-app.html'; }, 1500); return; }
-    /* the server holds the money in trust and gives the member these unit numbers */
-    const h = HOMES.find(x => x.code === home), from = taken(h) + (mine[home] || 0) + 1;
-    mine[home] = (mine[home] || 0) + n; try { sessionStorage.setItem('doshproperty-units', JSON.stringify(mine)); } catch (e) {}
-    stack(); $('ppGo').classList.add('done'); $('ppGo').textContent = `Reserved: units #${from.toLocaleString()}–#${(from + n - 1).toLocaleString()} in ${home}`;
-    toast(`Reserved ${n.toLocaleString()} units in ${h.name} (sample only)`); });
+    /* on to the checkout; after paying, the server holds the money in trust and gives the member their unit numbers */
+    const h = HOMES.find(x => x.code === home);
+    location.href = 'checkout.html?build=' + encodeURIComponent(h.code) + '&units=' + n + '&amount=' + Math.round(n * unit(h) * 100) / 100 + '&name=' + encodeURIComponent(h.name); });
 
   let tt; function toast(m) { let el = $('ppToast'); if (!el) { el = document.createElement('div'); el.id = 'ppToast'; el.className = 'pp-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
     el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2800); }
   showZone(zone, false);
+  const want = new URLSearchParams(location.search).get('build');
+  if (want) { const h = HOMES.find(x => x.code === want.toUpperCase());
+    if (h) { showZone(h.zone, false); setTimeout(() => { showHome(h.code); const a = parseFloat(new URLSearchParams(location.search).get('amount'));
+      if (a > 0) { $('ppQ').value = Math.max(1, Math.floor(a / unit(h))); sum(); } }, 400); }
+    else toast(want.toUpperCase() + ' is planned for another city. Here are the Sydney builds.'); }
 })();
 </script>
 </body>
