@@ -3,6 +3,8 @@
 > Live, editable version: https://claude.ai/artifact/TzRRdmfavCUJqsdGucLnHv. Read `developer-notes.md` alongside this brief.
 >
 > **Updated 27 Nov 2026:** the crew are analysts, not traders; Dusti is the copy trader; bot skill cards and video research. See "The AI crew: who does what" below.
+>
+> **Updated 7 Dec 2026:** new concept pages (The $1,000 board, DoshPot) and what the agents may read from them; new open questions. Moving to a new chat? Start with `docs/handover.md`.
 
 2026-11-12 · @Dusty
 
@@ -376,6 +378,8 @@ Kronos is an open-source AI model trained only on market candlesticks (open, hig
 
 - **DoshLot** (`docs/skills/doshlot-results.md`): every week's full results (all 35 pairs and 21 stocks with their moves) and the members' picks in total. Dosh and the agents read it to spot currency strength and to compare the crowd with what happened. They never enter the game.
 - **DoshProperty:** how fast each build and Dosh Zone (DZ) funds. A demand signal for Duston Homzz; agents never reserve units.
+- **DoshPot** (concept, `doshpot.html`): how fast each jackpot home is paid for, and which forex and jackpot homes members pick most. A demand signal per zone; agents never buy tickets.
+- **The $1,000 board** (concept, `compare.html`): once it runs on real data, every offering's recorded returns and drops after fees, on the same dates. Dosh may quote it to members, always with the past-performance warning; Dusti and the bots' results feed it, but nobody edits it by hand.
 
 ## Open questions for Dusty
 
@@ -392,3 +396,7 @@ Kronos is an open-source AI model trained only on market candlesticks (open, hig
 - [ ] Kronos: how long the shadow trial runs, and which pairs and timeframes it forecasts.
 - [ ] DoshLot: the price source for weekly results, and the prizes.
 - [ ] DoshProperty: the scheme, AFSL holder, trustee and fees, set with the lawyer.
+- [ ] DoshPot: the NSW art union permit and charity partner; the charity's share; the ticket price ($1 a game in the mock-up); deadlines for each home.
+- [x] DoshPot rules: two winners on the same rung → the bigger total % move wins; 6 + 1 ranks above 7 forex (agreed 7 Dec).
+- [x] DoshPot rules: a 5 + 1 (10 points) ranks above 6 forex (6 points) for the top 5 (agreed 7 Dec).
+- [ ] The $1,000 board: the real data source for every offering's returns after fees, and who signs off the method (compliance adviser).

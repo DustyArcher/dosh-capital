@@ -2622,8 +2622,7 @@ html.light .lh-sample { color: #9a7220; }
   function glide(el) { var nav = document.querySelector('header'), off = (nav ? nav.getBoundingClientRect().height : 0) + 16, y0 = window.pageYOffset, y1 = el.getBoundingClientRect().top + y0 - off, t0 = null;
     var step = function (ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; window.scrollTo(0, y0 + (y1 - y0) * e); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step); }
-  var wasAll = T.every(done), _changed = changed;
-  changed = function (k) { _changed(k); compare(); var all = T.every(done); if (all && !wasAll) setTimeout(function () { glide($('lhCmp')); }, 900); wasAll = all; };
+  /* no automatic scroll when the tickets are full: the member stays on the review slide to check out */
   build(); go(firstOpen() > -1 ? firstOpen() : 0); compare();
 
   /* --- the pop-out card --- */

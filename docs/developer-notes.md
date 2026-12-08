@@ -151,6 +151,7 @@ A front-end mock-up with sample zones and the sample project figures from the Se
 8. **No raffle.** Selling paid tickets for a chance to win a home is a lottery, which only charities can run with a permit. Keep the fun in the free DoshLot Property game, and in a once-a-year charity Prize Home run under the charity's own licence.
 9. **Data for the agents.** Funding speed per build and zone is a useful signal of demand. Dosh and the agents may read it; they never reserve units.
 10. **Home page copy of the map.** The home page "Coming soon" panel (`index.html#coming-soon`) shows a still copy of the zone map, taken from `doshproperty.html` on 5 Dec. On the live site both should draw from the same zone data so the % funded figures match.
+11. **Coming from Services.** `doshproperty.html?build=CODE&amount=N` opens a build at its unit stack with the units pre-filled; Reserve goes to `checkout.html?build=CODE&units=N&amount=X&name=…`. Money must not be taken until the scheme, AFSL holder and trustee are in place.
 
 **Font note (all pages):** Cormorant Garamond shows short old-style numbers by default. Wherever it shows numbers, add `font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;` *after* any `font:` shorthand, because the shorthand resets it.
 
