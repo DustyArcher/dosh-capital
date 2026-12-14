@@ -12,6 +12,8 @@ site/       The website, ready to host. Each page is one self-contained HTML fil
 docs/       Developer Starter Brief, Test Checklist and Skills Guide, and developer notes.
 previews/   business-model.html: the About page slider on its own, for design work.
 archive/    Older versions kept for reference (old legal page, earlier AI Advisor).
+dosh-agents/ Server code (not published): Chart Check and the shared risk engine,
+            with tests. See dosh-agents/README.md.
 ```
 
 ### Pages in `site/`

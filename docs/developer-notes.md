@@ -175,6 +175,22 @@ A front-end mock-up. No tickets may be sold until the legal structure is in plac
 5. **Legal.** In NSW a draw for a home must run under the right permit (an art union, for a non-profit), with the structure, charity share and rules set by a NSW gaming lawyer. All homes, prices, results and figures on the page are sample.
 6. **Builder.** `work/lothomes/build.py` builds the page from the `doshcoin.html` template, using DoshLot's pairs, stocks and results.
 
+## 8a. Chart Check, under Copy Trades on the AI Advisor page (`ai-advisor.html#aiChart`, 14 Dec) — concept only
+
+The section on the page is a sample. What the developer builds:
+
+1. **Upload.** The member uploads a chart screenshot in the dashboard. Store it privately against the member; never make it public.
+2. **Read.** The server sends the image to an AI model that reads images, with fixed instructions, and asks for a fixed JSON answer: pair, timeframe, trend, support, resistance, entry, stop, target 1, target 2, short reason. The API key stays on the server.
+3. **Check.** Compare the levels with the live price for that pair. If they are far off (a misread scale), say so and do not show a plan.
+4. **Risk.** Work out the dollar risk and lot size from the member's balance and risk % (default 1%).
+5. **Dosh's view.** Add Dosh's current read on the same pair from his own live analysis, and an `agree` flag (same direction or not).
+6. **Scorecard.** Save every check: member, time, pair, timeframe, levels, Dusti direction, Dosh direction, `agree` flag. A nightly job fills in the result from price data: hit target 1, hit target 2, hit stop, or neither after 5 days. The member's scorecard shows how often checks hit target 1 when Dusti and Dosh agreed and when they disagreed. Across all members (codes only, no names) this tells us whether "both agree" really wins more often. Do not use it in marketing until there are a few hundred real results and a lawyer has seen the wording.
+7. **Send to my platform** stays switched off until the licensed broker partner is in place. When it comes, the member confirms every order through the broker's own secure connection; we never ask for a trading password.
+
+**Code (14 Dec):** steps 1 to 6 are built and tested in `dosh-agents/` (see its README for what is left to connect). Partner AI slot ("Third opinion") is on the page as "Coming soon"; `third_direction` is ready in the table.
+
+Wording on every plan: general information only, not advice; the member decides. Outside trading skills found online (for example community Claude skill packs) are never auto-installed: review them on the separate test server first.
+
 ## 9. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
