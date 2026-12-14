@@ -14,3 +14,10 @@ credentials*
 # System files
 .DS_Store
 Thumbs.db
+
+# Server data and Python caches (dosh-agents)
+*.sqlite3
+private-uploads/
+__pycache__/
+.pytest_cache/
+.venv/
