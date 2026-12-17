@@ -65,6 +65,7 @@ The builders use the absolute paths `/home/claude/dosh-capital/site` and `/home/
 | `doshpot.html` | `lothomes` | DoshPot concept: 56 homes, 7 + 1 ticket, points and the winning ladder (see developer notes §8) |
 | `doshproperty.html` | `doshproperty` | 8 Sydney Dosh Zones (DZ01–DZ08), 6 builds each, units from capital |
 | `compare.html` | `compare` | The $1,000 board (developer notes §7) |
+| `ask-dusti.html` | `askdusti` | Ask Dusti concept: Dusti fetches a chart, six AIs read it, the member decides with live guardrails (developer notes §8b) |
 | `doshtube.html` | `doshtube` (+ `img/`) | Video page |
 | `checkout.html` | `checkout` | `?plan=basic|silver|gold|platinum` (straight to details and pay), `?product=…&amount=…`, `?lot=homes&games=N` |
 | `contact.html` | `contact` | |

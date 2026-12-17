@@ -195,6 +195,8 @@ CSS = r'''
 .co-done { margin-top: 14px; padding: 14px; border-radius: 6px; background: rgba(143,211,168,.1); border: 1px solid rgba(143,211,168,.35); }
 .co-done b { display: block; color: #f2f5f9; font: 700 14px 'Manrope', sans-serif; margin-bottom: 3px; }
 .co-done p { margin: 0; color: #c9d1dc; font: 400 13px/1.5 'Manrope', sans-serif; }
+.co-backask { display: inline-block; margin-top: 10px; color: #f2f5f9; font: 700 13px 'Manrope', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+html.light .co-backask { color: #15191f; }
 .co-emptybox { padding: 46px 24px; text-align: center; color: #aab4c3; }
 .co-emptybox svg { display: block; margin: 0 auto; color: #d4a83c; }
 .co-empty { margin-top: 32px; }
@@ -303,7 +305,7 @@ JS = r'''
   const ICON = __ICONS__;
   let member = false; try { member = !!sessionStorage.getItem('dosh-member'); } catch (e) {}
   if (q.has('member')) member = true;
-  const lotQ = new URLSearchParams(location.search).get('lot') === 'homes' || new URLSearchParams(location.search).has('build'); if (lotQ) member = true;   /* tickets and property units: the member is already logged in */
+  const lotQ = new URLSearchParams(location.search).get('lot') === 'homes' || new URLSearchParams(location.search).has('build') || new URLSearchParams(location.search).get('addon') === 'askdusti'; if (lotQ) member = true;   /* tickets and property units: the member is already logged in */
 
   /* prices in AUD; memberships and robots include GST, investments carry no GST (to confirm with the accountant) */
   const PLANS = { basic: ['Basic', 0, 'Free for the first month'], bronze: ['Bronze', 9.95, 'Billed monthly'], silver: ['Silver', 14.95, 'Billed monthly'], gold: ['Gold', 19.95, 'Billed monthly'] };
@@ -311,12 +313,17 @@ JS = r'''
   const plan = (q.get('plan') || '').toLowerCase(), prod = q.get('product'), act = q.get('action'), amt = parseFloat(q.get('amount'));
   /* DoshPot tickets (concept): ?lot=homes&games=N, the numbers are kept by the DoshPot page */
   const lot = q.get('lot') === 'homes', games = Math.min(10, Math.max(1, parseInt(q.get('games'), 10) || 1));
+  /* Ask Dusti add-on (concept, 17 Dec): ?addon=askdusti&tier=starter|trader|pro&back=ask-dusti.html?resume=1… */
+  const ASK = { starter: ['Starter', 9.95, '20 asks a month'], trader: ['Trader', 24.95, '100 asks a month'], pro: ['Pro', 49.95, 'Up to 20 asks a day'] };
+  const askTier = q.get('addon') === 'askdusti' ? (ASK[q.get('tier')] ? q.get('tier') : 'trader') : null;
+  const back = (q.get('back') || '').match(/^[a-z0-9-]+\.html(\?[^#<>"']*)?$/i) ? q.get('back') : 'ask-dusti.html';   /* our own pages only */
 
   /* ── one order list for every purchase: { kind, code, name, sub, amount, gst, qty } ── */
   function fromUrl() {
     /* DoshProperty units: ?build=DH04.01&units=N&amount=X&name=… from the DoshProperty page */
     if (q.get('build')) { const n = Math.max(1, parseInt(q.get('units'), 10) || 1), a = isFinite(amt) ? amt : 0;
       return [{ kind: 'Property', ic: 'prop', code: clean(q.get('build')).slice(0, 8), col: COL.DH, name: clean(q.get('name') || 'Property build') + ' ' + clean(q.get('build')), sub: n.toLocaleString('en-AU') + ' unit' + (n > 1 ? 's' : '') + ' · ' + money(a / n) + ' a unit · held in trust until the build is fully funded', amount: a }]; }
+    if (askTier) { const t = ASK[askTier]; return [{ kind: 'Add-on', ic: 'chart', code: 'ASK', col: COL.M, name: 'Ask Dusti · ' + t[0], sub: t[2] + ' · billed monthly · cancel any time', amount: t[1], gst: true }]; }
     if (lot) return [{ kind: 'DoshPot', ic: 'prop', code: 'DPOT', col: COL.DH, name: 'DoshPot · ' + games + (games > 1 ? ' games' : ' game'), sub: '7 forex homes + 1 jackpot home per game · $1.00 a game', amount: games, gst: true }];
     if (PLANS[plan]) { const p = PLANS[plan]; return [{ kind: 'Membership', ic: 'crown', code: p[0].slice(0, 2).toUpperCase(), col: COL.M, name: p[0] + ' membership', sub: p[2], amount: p[1], gst: true }]; }
     if (prod) return [{ kind: 'Trading robot', ic: 'robot', code: 'BOT', col: COL.R, name: clean(prod) + ' trading robot', sub: 'Licence for one MT4 account', amount: isFinite(amt) ? amt : 0, gst: true, qty: 1 }];
@@ -334,6 +341,8 @@ JS = r'''
 
   if (member) {
     let cart = window.DOSH_CART || (q.has('example') ? EXAMPLE : null);
+    if (askTier) { cart = fromUrl();   /* the add-on is bought on its own, so we can take the member straight back */
+      const kb = document.querySelector('a.co-back'); if (kb) { kb.href = back; kb.lastChild.textContent = 'Back to Ask Dusti'; } }
     if (!cart) try { cart = JSON.parse(localStorage.getItem('dosh-cart') || 'null'); } catch (e) {}
     if (!cart || !cart.length) cart = fromUrl();
     if (!cart.length) { $('coGrid').hidden = true; $('coEmpty').hidden = false; return; }
@@ -362,6 +371,11 @@ JS = r'''
     $('coMPay').addEventListener('click', () => { const ok = $('coAgree').closest('.co-ok'); if (!ok.hidden && !$('coAgree').checked) { ok.classList.add('bad'); return; } ok.classList.remove('bad');
       if (q.get('build')) $('coMDone').querySelector('p').textContent = 'Once payments are live, your money is held in trust and a confirmation email with your unit numbers is sent straight away. If the build isn’t fully funded by its deadline, you’re refunded.';
       if (cart.some(x => x.kind === 'DoshPot')) $('coMDone').querySelector('p').textContent = 'Once payments are live, a confirmation email with your tickets is sent straight after you pay. Saturday’s results show on the DoshPot page.';
+      if (askTier) {   /* concept: remember the add-on for this visit, then go straight back to Ask Dusti, which runs the waiting request */
+        try { sessionStorage.setItem('dosh-askdusti', askTier); } catch (e) {}
+        $('coMDone').innerHTML = '<b>You’re in. Ask Dusti ' + ASK[askTier][0] + ' is on.</b><p>Taking you back to Ask Dusti to run your request…</p><a class="co-backask" href="' + back + '">Back to Ask Dusti now</a>';
+        $('coMDone').hidden = false; setTimeout(() => { location.href = back; }, 2600); return;
+      }
       $('coMDone').hidden = false; });
     $('coAgree').addEventListener('change', () => $('coAgree').closest('.co-ok').classList.remove('bad'));
     drawM(); return;
