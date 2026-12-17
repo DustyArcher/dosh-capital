@@ -191,6 +191,29 @@ The section on the page is a sample. What the developer builds:
 
 Wording on every plan: general information only, not advice; the member decides. Outside trading skills found online (for example community Claude skill packs) are never auto-installed: review them on the separate test server first.
 
+## 8b. Ask Dusti (`ask-dusti.html`, builder `tools/builders/askdusti`, 17 Dec) — concept only
+
+Paid add-on. Opened from the "Ask Dusti" toggle in Chart Check on the AI Advisor page; the other toggle is "Check my chart" (the upload, §8a). Everything on the page is sample data. Since 17 Dec the "Check my chart" card no longer shows Dosh's view, the third opinion or the scorecard. Those now live on Ask Dusti. The server code in §8a still records them, for the scorecard.
+
+How it should work when built:
+1. **Pick.** The member chooses a market and timeframe.
+2. **Fetch.** Dusti draws the chart from live broker candles (not a screenshot of someone else's site), so every AI gets the same picture *and* the same numbers. Re-use `BrokerPriceFeed`.
+3. **Read.** Send the same chart, the same candle data and the same fixed instructions to each AI, in parallel. Each answers in the fixed format used by `chart_check/reader.py` (direction, entry, stop, targets, reason).
+   - Dosh: Claude, through the Claude Agent SDK.
+   - Dusti: Claude, through the Claude Agent SDK, like Dosh.
+   - Dash: the Hermes agent, with a GPT model.
+   - Dasha: the Hermes agent, with Gemini through Google's API (her own key on the server).
+   - Partner AIs (e.g. Trade AI, Bullynx, NovaTrader): only through an agreed API or partnership. Never by automating their websites. Their slots say "pending" until then, and their names only go on the page once they've agreed.
+4. **Verdict.** Count buy, sell and wait, and average how strongly each leans. Show each AI's track record on that market from the nightly scorecard (§8a step 6), with one row per AI.
+5. **Your call.** The member chooses buy, sell or do nothing and sets the stop, target and risk with sliders. The guardrails on the page are only a preview. The real check is `risk.check()` on the server. Add the 60-minute high-impact news blackout to the risk engine (it needs an economic-calendar feed). "Do nothing" is saved to the journal too, so waiting can be scored.
+6. **Send.** Practice account only. Real money waits for the licensed broker partner and the member's confirmation of each order.
+
+7. **Pricing pop-up and the way back.** A member without the add-on who presses Ask Dusti, or drops a chart, sees three plan cards over the blurred page (Starter, Trader, Pro; sample prices). Choosing one goes to `checkout.html?addon=askdusti&tier=…&back=ask-dusti.html?resume=1&m=…&tf=…&src=fetch|upload`.
+   - After paying, the checkout returns to that `back` page, which must be one of our own `.html` pages. Ask Dusti then puts the market and timeframe back and runs the request. A dropped chart is kept in the browser's session while they pay. If it's too big to keep, they're asked to drop it again.
+   - **Concept only:** the add-on is remembered in `sessionStorage` (`dosh-askdusti`). On the real site the server decides who has the add-on and how many asks are left. The page must never be trusted for that.
+
+Wording: general information only, not advice. Keep "Model estimate, not a forecast" on the scenarios. Prices, plan names and limits are still to be decided.
+
 ## 9. Never commit
 
 - API keys, `.env` files, passwords or broker logins.
