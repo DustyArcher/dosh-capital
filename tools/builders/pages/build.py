@@ -32,7 +32,7 @@ FAQ = [
   ('How do I withdraw money?', f'From the Wallet page in your dashboard, choose the account to withdraw from and the amount. Money goes to your Dosh Wallet or your linked card. Processing times: {TODO("to confirm")}'),
   ('Are returns guaranteed?', 'No. All investing involves risk, and you could get back less than you put in. Past performance is not a reliable indicator of future performance.')]),
  ('plans', 'Memberships &amp; billing', [
-  ('Which plan should I pick?', 'Basic is free and lets you join a pool. Bronze adds networking and DoshCoin. Silver lets you create your own pool and add the D0 and D1 Combos. Gold includes everything, including Markets and Property. <a href="memberships.html">Compare plans</a>.'),
+  ('Which plan should I pick?', 'Basic is free and lets you join a pool. Bronze adds networking and DoshCoin. Silver lets you create your own pool and add the D0 and D1 Combos. Gold includes everything, including Markets and Property. <a href="index.html#plans">Compare plans</a>.'),
   ('Can I change or cancel my plan?', 'Yes — there is no lock-in. You can upgrade, downgrade or cancel from your dashboard.'),
   ('What happens after my free month?', TODO('Confirm whether Basic moves to Bronze ($9.95/month) after one month, and how members are told before they are charged'))]),
  ('refer', 'Referrals', [

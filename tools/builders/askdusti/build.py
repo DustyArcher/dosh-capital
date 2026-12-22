@@ -507,6 +507,14 @@ html.light .ad-payx { background: #e9e6df; color: #15191f; }
 @media (max-width: 860px) { .mp-track { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; } .ad-payin { padding: 40px 18px 26px; } .ad-pay { align-items: flex-start; padding: 14px; }
   .mp-card { padding: 24px 20px 28px; } .mp-tier { font-size: 22px; } .mp-amt { font-size: 52px; } .mp-feat { font-size: 11px; } }
 
+/* chart, verdict and the six AI answers: navy panels, as on Checkout and Contact (dark mode; light mode keeps white panels) */
+.ad-chart.pg-panel, .ad-verdict.pg-panel, .ad-ais.pg-panel { background: radial-gradient(60% 80% at 80% 10%, rgba(110,160,220,.14), transparent 70%), #0f1724; border-color: rgba(255,255,255,.12); }
+.ad-verdict .ad-lv { background: rgba(255,255,255,.07); } .ad-verdict .ad-lv div { background: rgba(255,255,255,.035); }
+.ad-chart .ad-svgbox { background: rgba(0,0,0,.32); }
+html.light .ad-chart.pg-panel, html.light .ad-verdict.pg-panel, html.light .ad-ais.pg-panel { background: #fff; border-color: #ece8df; }
+html.light .ad-verdict .ad-lv { background: #ece8df; } html.light .ad-verdict .ad-lv div { background: #f7f5f0; }
+html.light .ad-chart .ad-svgbox { background: #fbfaf7; }
+
 /* light */
 html.light .ad h2, html.light .ad-ch b, html.light .ad-who b, html.light .ad-lv b, html.light .ad-tx b, html.light .ad-rg b, html.light .ad-out b, html.light .ad-entry b,
 html.light .ad-tbl td:first-child, html.light .ad-ind b, html.light .ad-ind em, html.light .ad-cal b, html.light .ad-sc p { color: #15191f; }

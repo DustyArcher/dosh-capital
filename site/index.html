@@ -1271,7 +1271,7 @@ html.light .cs-note { color: #5d6470; }
           </div>
           <div class="pair" id="pair2"></div>
         </div>
-        <a class="go" href="services.html">Explore pools →</a>
+        <a class="go" href="services.html#get-started">Explore pools →</a>
       </article>
 
       <article class="step">
@@ -2168,13 +2168,11 @@ html:not(.light) .pt-note { color: #6b7079; }
     btns.forEach(x => x.removeAttribute('data-sel')); b.setAttribute('data-sel', ''); to(b);
     const k = b.dataset.act, ctx = CTX[k];
     if (k === 'invest' && window.doshPartner) { window.doshPartner(); return; }   /* Investor: flip the dashboard to the Partner with Dosh form */
-    const checkout = d => { const q = new URLSearchParams({ action: k });
-      if (ctx.pool && d) { if (d.poolMode) q.set('action', d.poolMode.toLowerCase()); if (d.poolMode !== 'Create' && d.poolName) q.set('pool', d.poolName); if (d.poolAmt) q.set('amount', d.poolAmt); }
-      location.href = 'checkout.html?' + q; };
-    const verify = () => window.doshVerify(ctx, checkout);
-    if (member() || !window.openSignup) { verify(); return; }
+    /* Join Pool / Create Pool (22 Dec): signed-in members go to the Join / Create / Invest cards on Services */
+    const go = () => { location.href = 'services.html?pick=' + k + '#get-started'; };
+    if (member() || !window.openSignup) { go(); return; }
     window.openSignup();
-    window.__afterAuth = () => { try { localStorage.setItem('dosh-member', '1'); } catch (e) {} verify(); };
+    window.__afterAuth = () => { try { localStorage.setItem('dosh-member', '1'); } catch (e) {} go(); };
   }));
 })();
 
