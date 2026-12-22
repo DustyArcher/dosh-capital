@@ -2856,6 +2856,55 @@ html.light .ab-stat-l { color: #C48870; }
 
 </div></section>
 <section class="ab-stats svc-stats" aria-label="Dosh in numbers"><div class="ab-stats-row"><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">3</span><span class="ab-stat-l"><span class="sr">3 </span>Pools</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">60</span><span class="ab-stat-l"><span class="sr">60 </span>Members</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">5</span><span class="ab-stat-l"><span class="sr">5 </span>Services</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">12</span><span class="ab-stat-l"><span class="sr">12 </span>Robots</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">7</span><span class="ab-stat-l"><span class="sr">7 </span>Agents</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">12</span><span class="ab-stat-l"><span class="sr">12 </span>Combos</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">132</span><span class="ab-stat-l"><span class="sr">132 </span>ETFs</span></div><div class="ab-stat"><span class="ab-stat-n" aria-hidden="true">6</span><span class="ab-stat-l"><span class="sr">6 </span>Builds</span></div><div class="ab-stat"><span class="ab-stat-n ab-inf" aria-hidden="true">&#8734;</span><span class="ab-stat-l"><span class="sr">&#8734; </span>DoshCoin</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">3</span><span class="ab-stat-l">Pools</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">60</span><span class="ab-stat-l">Members</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">5</span><span class="ab-stat-l">Services</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">12</span><span class="ab-stat-l">Robots</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">7</span><span class="ab-stat-l">Agents</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">12</span><span class="ab-stat-l">Combos</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">132</span><span class="ab-stat-l">ETFs</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n">6</span><span class="ab-stat-l">Builds</span></div><div class="ab-stat ab-stat-dup" aria-hidden="true"><span class="ab-stat-n ab-inf">&#8734;</span><span class="ab-stat-l">DoshCoin</span></div></div></section>
+<!-- ═════════ JOIN / CREATE / INVEST (22 Dec): from the About page's Business Model and the home page's Join Pool / Create Pool buttons ═════════ -->
+<section class="pj" id="get-started" aria-label="Join pool, Create pool or Invest">
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div><span class="pj-eyebrow">Dosh Pools</span><h2>Join pool, Create pool or Invest</h2></div>
+      <p>A pool is a group of members investing together, run by automated<br class="pj-br"> trading bots. Each pool has its own code, such as D000 or D100.</p>
+    </div>
+    <div class="pj-cards">
+      <article class="pj-card" data-pick="join">
+        <span class="pj-tile"><span class="dcirc">D</span></span>
+        <h3>Join a pool</h3>
+        <p>Pick an open pool and choose your amount. Your share and its performance appear in your dashboard straight away.</p>
+        <div class="pj-demo">
+          <span class="pj-k">Choose a pool</span>
+          <div class="pj-chips" id="pjPool"><button type="button" data-v="D000">D000</button><button type="button" class="on" data-v="D100">D100</button><button type="button" data-v="D200">D200</button><button type="button" data-v="D300">D300</button></div>
+          <div class="pj-row"><span class="pj-k">Your amount</span><div class="pj-pick"><span class="pj-lbl" id="pjJoinAmtL"></span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5L5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><small>AUD</small><select id="pjJoinAmt" aria-label="Amount"><option value="250" selected>$250.00</option><option value="500">$500.00</option><option value="1000">$1,000.00</option><option value="2000">$2,000.00</option><option value="5000">$5,000.00</option></select></div></div>
+          <small class="pj-sm" id="pjPoolInfo">20 members · run by trading bots</small>
+        </div>
+        <div class="pj-meta">Included from <b>Basic</b></div>
+        <button type="button" class="pj-go" data-go="join">Join D100 →</button>
+      </article>
+      <article class="pj-card" data-pick="create">
+        <span class="pj-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M15 12.5h3M3 10h18"/></svg></span>
+        <h3>Create own pool</h3>
+        <p>Start a pool with a pre-made forex trading bot and invite friends to join it.</p>
+        <div class="pj-demo pj-demo-cr">
+          <div class="pj-row"><span class="pj-k">Create pool</span><small class="pj-sm">Available: Yes</small></div>
+          <div class="pj-row"><span class="pj-k">Your amount</span><div class="pj-pick"><span class="pj-lbl" id="pjCreateAmtL"></span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5L5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><small>AUD</small><select id="pjCreateAmt" aria-label="Amount"><option value="250" selected>$250.00</option><option value="500">$500.00</option><option value="1000">$1,000.00</option><option value="2000">$2,000.00</option><option value="5000">$5,000.00</option></select></div></div>
+          <div class="pj-row"><span class="pj-k">Weekly payments</span><button type="button" class="pj-toggle on" id="pjWk" aria-pressed="true" aria-label="Weekly payments"></button></div>
+        </div>
+        <div class="pj-meta">Included from <b>Silver</b></div>
+        <button type="button" class="pj-go" data-go="create">Create my pool →</button>
+      </article>
+      <article class="pj-card" data-pick="invest">
+        <span class="pj-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span>
+        <h3>Invest with Dosh</h3>
+        <p>Invest directly in Dosh Capital. Choose an amount, confirm your identity, then check out.</p>
+        <div class="pj-demo">
+          <span class="pj-k">Choose an amount</span>
+          <div class="pj-chips pj-chips-amt" id="pjInv"><button type="button" class="on" data-v="1000">$1,000</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="5000">$5,000</button><button type="button" data-v="5000+">&gt;$5,000</button></div>
+          <small class="pj-sm pj-note">One-time identity check before your first investment.</small>
+        </div>
+        <div class="pj-meta">For members and new investors</div>
+        <button type="button" class="pj-go" data-go="invest">Invest $1,000 →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
 <div class="svc-pm" id="portfolios">
 
 <!-- ============================================================
@@ -7320,5 +7369,113 @@ html.light .hx-note { border-top-color: #eeebe4; color: #3b4250; }
 })();
 </script>
 <style>#bp-pr.pr-big .prop-detail-img-full { cursor: pointer; }</style>
+<style>
+/* ═════════ JOIN / CREATE / INVEST (22 Dec): navy band in dark mode, white in light; cards in the How It Works style ═════════ */
+.pj { padding: 100px 0 108px; background: #000; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); scroll-margin-top: 70px; }
+html.light .pj { background: #f4f2ed; border-color: #e7e3da; }   /* same off white as the Services hero */
+.pj-wrap { width: min(1091px, 100% - 48px);   /* cards 10% wider than the 992 of the earlier version */ margin: 0 auto; }
+.pj-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 40px; flex-wrap: wrap; }
+.pj-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #C48870; font: 700 11px 'Manrope', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.pj-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #C48870; }
+.pj h2 { margin: 16px 0 0; max-width: 720px; color: #f2f5f9; font: 500 clamp(28px, 4vw, 46px)/1.15 'Cormorant Garamond', 'Times New Roman', serif; }
+.pj-head p { max-width: 470px; margin: 0; color: #a3afbf; font: 400 13.5px/1.6 'Manrope', sans-serif; }
+html.light .pj h2 { color: #15191f; } html.light .pj-head p { color: #4e545d; }
+.pj-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pj-card { position: relative; display: flex; flex-direction: column; padding: 24px 22px 24px; border-radius: 15px; border: 1px solid rgba(255,255,255,.14);
+  background: radial-gradient(60% 80% at 80% 10%, rgba(110,160,220,.14), transparent 70%), #0f1724; border-color: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.08);   /* navy with the soft glow, like the contact form */ transition: border-color .5s ease, box-shadow .8s ease; }
+.pj-card:hover { border-color: rgba(255,255,255,.3); }
+.pj-card.pj-hi { border-color: #d4a83c; box-shadow: 0 0 0 1px rgba(212,168,60,.5), 0 18px 50px rgba(212,168,60,.14); }
+html.light .pj-card { background: #fff; border-color: #ece8df; box-shadow: none; }
+html.light .pj-card.pj-hi { border-color: #d4a83c; box-shadow: 0 0 0 1px rgba(212,168,60,.5), 0 18px 40px rgba(212,168,60,.12); }
+.pj-tile { width: 40px; height: 40px; border-radius: 10px; background: #1c2839; display: grid; place-items: center; color: #fff; margin-bottom: 18px; }
+.pj-tile svg { width: 20px; height: 20px; }
+html.light .pj-tile { background: #f7f5f0; color: #15191f; border: 1px solid #ece8df; }
+.pj .dcirc { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #5fe0ad; color: #5fe0ad; display: flex; align-items: center; justify-content: center; font: 500 13px/1 'Manrope', sans-serif; }
+html.light .pj .dcirc { border-color: #2a9d8f; color: #2a9d8f; }
+.pj-card h3 { margin: 0 0 8px; color: #f2f5f9; font: 700 19px 'Manrope', sans-serif; letter-spacing: -.005em; }
+.pj-card p { margin: 0; color: #a3afbf; font: 400 13px/1.6 'Manrope', sans-serif; min-height: 63px; }   /* 3 lines, so the boxes and buttons line up across the cards */
+html.light .pj-card h3 { color: #15191f; } html.light .pj-card p { color: #4a4f57; }
+.pj-demo { margin-top: 20px; padding: 14px; border-radius: 12px; background: #2a3749; border: 1px solid rgba(255,255,255,.1); height: 172px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding-top: 22px; }   /* content starts at the top, so the labels and pills line up across the cards */
+html.light .pj-demo { background: #2a3749; border-color: rgba(255,255,255,.1); }   /* light mode: same slate grey as the dark-mode inner boxes, so the text inside stays light */
+html.light .pj-demo .pj-k { color: #aeb9c7; }
+html.light .pj-demo .pj-sm { color: #b4bfcd; font-weight: 400; }
+html.light .pj-demo .pj-chips { background: #1b2635; border-color: rgba(255,255,255,.07); }
+html.light .pj-demo .pj-chips button { color: #c5d0dd; }
+html.light .pj-demo .pj-chips button.on { background: #4a5b71; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+html.light .pj-demo .pj-pick { color: #f2f5f9; } html.light .pj-demo .pj-pick small, html.light .pj-demo .pj-pick svg { color: #c8d1dc; }
+html.light .pj-demo .pj-toggle { background: rgba(255,255,255,.18); } html.light .pj-demo .pj-toggle.on { background: #4fd3a0; }
+.pj-k { color: #aeb9c7; font: 700 10.5px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+html.light .pj-k { color: #6b7079; }
+.pj-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 20px; background: #1b2635; border: 1px solid rgba(255,255,255,.07); }
+.pj-chips-amt { grid-template-columns: repeat(4, 1fr); }
+.pj-chips button { height: 30px; padding: 0 4px; border: 0; border-radius: 17px; background: none; color: #c5d0dd; font: 600 12.5px 'Manrope', sans-serif; cursor: pointer; white-space: nowrap; transition: background-color .5s ease, color .5s ease; }
+.pj-chips-amt button { font-size: 12px; }
+.pj-chips button.on { background: #4a5b71; color: #fff; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+html.light .pj-chips { background: #ebe8e1; border-color: #e2ded4; } html.light .pj-chips button { color: #6b7079; }
+html.light .pj-chips button.on { background: #fff; color: #15191f; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.pj-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pj-chips + .pj-row { margin-top: 8px; }   /* room between the pool IDs and the amount */
+.pj-demo-cr { gap: 20px; }   /* Create card: rows spaced out, no inlaid card */
+.pj-pick { position: relative; display: inline-flex; align-items: baseline; cursor: pointer; color: #f2f5f9; }
+.pj-lbl { font: 500 18px 'Manrope', sans-serif; } .pj-lbl .c { color: #8f9aab; font-weight: 400; }
+.pj-pick svg { align-self: center; margin: 0 2px 0 6px; color: #c8d1dc; }
+.pj-pick small { font: 800 8.5px 'Manrope', sans-serif; color: #c8d1dc; }
+.pj-pick select { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 500 13px 'Manrope', sans-serif; }
+html.light .pj-pick { color: #15191f; } html.light .pj-pick small, html.light .pj-pick svg { color: #6b7079; }
+.pj-sm { color: #8f9aab; font: 500 11.5px/1.5 'Manrope', sans-serif; } html.light .pj-sm { color: #6b7079; }
+.pj-note { font-size: 12.5px; font-weight: 400; margin-top: 10px; }
+.pj-demo .pj-sm { color: #b4bfcd; font-weight: 400; }   /* 20 members… and the identity note: a little lighter */   /* Invest card: bigger, lighter, level with Your amount / Weekly payments */
+@media (max-width: 1080px) { .pj-br { display: none; } }
+.pj-toggle { position: relative; width: 34px; height: 20px; border: 0; border-radius: 10px; background: rgba(255,255,255,.18); cursor: pointer; transition: background-color .4s ease; }
+.pj-toggle::after { content: ''; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .4s ease; }
+.pj-toggle.on { background: #4fd3a0; } .pj-toggle.on::after { transform: translateX(14px); }
+html.light .pj-toggle { background: #d9d5cb; } html.light .pj-toggle.on { background: #2a9d8f; }
+.pj-meta { margin-top: 14px; color: #8f9aab; font: 600 12px 'Manrope', sans-serif; } .pj-meta b { color: #8ec5ff; }
+html.light .pj-meta { color: #6b7079; } html.light .pj-meta b { color: #2f6fe0; }
+.pj-go { align-self: flex-start; margin-top: 14px; padding: 0; border: 0; background: none; color: #4fd3a0; font: 700 13px 'Manrope', sans-serif; cursor: pointer; transition: color .5s ease; }   /* green CTAs */
+.pj-go:hover { color: #fff; }
+html.light .pj-go { color: #1f9d6b; } html.light .pj-go:hover { color: #15191f; }
+@media (max-width: 1080px) { .pj-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .pj { padding: 72px 0 80px; } .pj-wrap { width: calc(100% - 32px); } .pj-cards { grid-template-columns: 1fr; } .pj-card p { min-height: 0; } }
+</style>
+<script>
+/* Join / Create / Invest (22 Dec): the cards' choices go to checkout after the one-time identity check, like the home page.
+   ?pick=join|create|invest (from the About page and the home page) scrolls here and lights that card. */
+(() => {
+  const sec = document.getElementById('get-started'); if (!sec) return;
+  const $ = id => document.getElementById(id), money = v => '$' + Number(v).toLocaleString('en-AU');
+  const label = id => { const s = $(id), v = Number(s.value); $(id + 'L').innerHTML = '$' + Math.floor(v).toLocaleString('en-AU') + '<span class="c">.00</span>'; };
+  ['pjJoinAmt', 'pjCreateAmt'].forEach(id => { label(id); $(id).addEventListener('change', () => { label(id); upd(); }); });
+  const chip = (bar, fn) => bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn && fn(b); upd(); }));
+  const INFO = { D000: 'The Dosh Pool · run by the chairman', D100: '20 members · run by trading bots', D200: '20 members · run by trading bots', D300: '20 members · run by trading bots' };
+  chip($('pjPool'), b => { $('pjPoolInfo').textContent = INFO[b.dataset.v]; });
+  chip($('pjInv'));
+  $('pjWk').addEventListener('click', e => { const t = e.currentTarget; t.classList.toggle('on'); t.setAttribute('aria-pressed', t.classList.contains('on')); });
+  const pool = () => sec.querySelector('#pjPool .on').dataset.v, inv = () => sec.querySelector('#pjInv .on').dataset.v;
+  function upd() {
+    sec.querySelector('[data-go=join]').textContent = 'Join ' + pool() + ' →';
+    const v = inv(); sec.querySelector('[data-go=invest]').textContent = v === '5000+' ? 'Talk to us about more →' : 'Invest ' + money(v) + ' →';
+  }
+  upd();
+  sec.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.go, q = new URLSearchParams({ action: k });
+    let ctx = {};
+    if (k === 'join') { q.set('pool', pool()); q.set('amount', $('pjJoinAmt').value); ctx = { pool: { mode: 'Join', name: pool(), amount: $('pjJoinAmt').value } }; }
+    if (k === 'create') { q.set('amount', $('pjCreateAmt').value); q.set('weekly', $('pjWk').classList.contains('on') ? '1' : '0'); ctx = { pool: { mode: 'Create', amount: $('pjCreateAmt').value } }; }
+    if (k === 'invest') { if (inv() === '5000+') { location.href = 'contact.html'; return; } q.set('amount', inv()); }
+    const go = d => {   /* if they changed the pool or amount in the identity check, that wins */
+      if (d && ctx.pool) { if (d.poolMode) q.set('action', d.poolMode.toLowerCase()); if (d.poolMode !== 'Create' && d.poolName) q.set('pool', d.poolName); else if (d.poolMode === 'Create') q.delete('pool'); if (d.poolAmt) q.set('amount', d.poolAmt); }
+      location.href = 'checkout.html?' + q; };
+    if (window.doshVerify) window.doshVerify(ctx, go); else go();
+  }));
+  /* arriving from About or the home page */
+  let pick = null; try { pick = new URLSearchParams(location.search).get('pick'); } catch (e) {}
+  if (pick || location.hash === '#get-started') {
+    const card = sec.querySelector(`.pj-card[data-pick="${pick}"]`);
+    setTimeout(() => { sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (card) { card.classList.add('pj-hi'); setTimeout(() => card.classList.remove('pj-hi'), 3200); } }, 500);
+  }
+})();
+</script>
 </body>
 </html>
