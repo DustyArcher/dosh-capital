@@ -2199,7 +2199,7 @@ function wireSeg(segId, pairId, tabs) {
 wireSeg('seg2', 'pair2', { join: [{ i: 'card', t: 'Join membership', s: 'Contribution', v: 0 }, TABS.join[1]], invest: TABS.invest });
 
 /* step 2: create pool amount picker + weekly toggle */
-const AMTS = [250, 500, 1000, 2000, 5000];
+const AMTS = [2000, 5000, 10000];   /* new pools start at $2,000 (22 Dec) */
 $('pickSel').innerHTML = AMTS.map(v => `<option value="${v}">$${v.toLocaleString()}</option>`).join('');
 const setPick = () => $('pickLbl').innerHTML = fmt(+$('pickSel').value);
 $('pickSel').addEventListener('change', setPick); setPick();
