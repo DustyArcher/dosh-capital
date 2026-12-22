@@ -2872,6 +2872,7 @@ html.light .ab-stat-l { color: #C48870; }
           <span class="pj-k">Choose a pool</span>
           <div class="pj-chips" id="pjPool"><button type="button" data-v="D000">D000</button><button type="button" class="on" data-v="D100">D100</button><button type="button" data-v="D200">D200</button><button type="button" data-v="D300">D300</button></div>
           <div class="pj-row"><span class="pj-k">Your amount</span><div class="pj-pick"><span class="pj-lbl" id="pjJoinAmtL"></span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5L5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><small>AUD</small><select id="pjJoinAmt" aria-label="Amount"><option value="250" selected>$250.00</option><option value="500">$500.00</option><option value="1000">$1,000.00</option><option value="2000">$2,000.00</option><option value="5000">$5,000.00</option></select></div></div>
+          <div class="pj-row"><label class="pj-k" for="pjRef">Referral code</label><input class="pj-ref" id="pjRef" type="text" maxlength="9" autocomplete="off" spellcheck="false" placeholder="Optional, e.g. D101" aria-describedby="pjPoolInfo"></div>
           <small class="pj-sm" id="pjPoolInfo">20 members · run by trading bots</small>
         </div>
         <div class="pj-meta">Included from <b>Basic</b></div>
@@ -7395,15 +7396,15 @@ html.light .pj .dcirc { border-color: #2a9d8f; color: #2a9d8f; }
 .pj-card h3 { margin: 0 0 8px; color: #f2f5f9; font: 700 19px 'Manrope', sans-serif; letter-spacing: -.005em; }
 .pj-card p { margin: 0; color: #a3afbf; font: 400 13px/1.6 'Manrope', sans-serif; min-height: 63px; }   /* 3 lines, so the boxes and buttons line up across the cards */
 html.light .pj-card h3 { color: #15191f; } html.light .pj-card p { color: #4a4f57; }
-.pj-demo { margin-top: 20px; padding: 14px; border-radius: 12px; background: #2a3749; border: 1px solid rgba(255,255,255,.1); height: 172px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding-top: 22px; }   /* content starts at the top, so the labels and pills line up across the cards */
-html.light .pj-demo { background: #2a3749; border-color: rgba(255,255,255,.1); }   /* light mode: same slate grey as the dark-mode inner boxes, so the text inside stays light */
-html.light .pj-demo .pj-k { color: #aeb9c7; }
-html.light .pj-demo .pj-sm { color: #b4bfcd; font-weight: 400; }
-html.light .pj-demo .pj-chips { background: #1b2635; border-color: rgba(255,255,255,.07); }
-html.light .pj-demo .pj-chips button { color: #c5d0dd; }
-html.light .pj-demo .pj-chips button.on { background: #4a5b71; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
-html.light .pj-demo .pj-pick { color: #f2f5f9; } html.light .pj-demo .pj-pick small, html.light .pj-demo .pj-pick svg { color: #c8d1dc; }
-html.light .pj-demo .pj-toggle { background: rgba(255,255,255,.18); } html.light .pj-demo .pj-toggle.on { background: #4fd3a0; }
+.pj-demo { margin-top: 20px; padding: 14px; border-radius: 12px; background: #2a3749; border: 1px solid rgba(255,255,255,.1); height: 210px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding-top: 22px; }   /* content starts at the top, so the labels and pills line up across the cards */
+html.light .pj-demo { background: linear-gradient(98deg, #d9e9fc 0%, #d1e4fa 30%, #c9ddf5 58%, #c2d8f1 82%, #bed4ee 100%); border-color: rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 1px 0 0 rgba(255,255,255,.25); }   /* light mode: same light blue as the dashboard bank cards */
+html.light .pj-demo .pj-k { color: #3b4a5e; }
+html.light .pj-demo .pj-sm { color: #4b5a6e; font-weight: 400; }
+html.light .pj-demo .pj-chips { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.75); }
+html.light .pj-demo .pj-chips button { color: #3b4250; }
+html.light .pj-demo .pj-chips button.on { background: #fff; color: #15191f; box-shadow: 0 1px 3px rgba(21,25,31,.1); }   /* white selected pill */
+html.light .pj-demo .pj-pick { color: #15191f; } html.light .pj-demo .pj-pick small, html.light .pj-demo .pj-pick svg { color: #4b5a6e; } html.light .pj-demo .pj-lbl .c { color: #4b72a0; }
+html.light .pj-demo .pj-toggle { background: rgba(255,255,255,.6); } html.light .pj-demo .pj-toggle.on { background: #2a9d8f; }
 .pj-k { color: #aeb9c7; font: 700 10.5px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 html.light .pj-k { color: #6b7079; }
 .pj-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 20px; background: #1b2635; border: 1px solid rgba(255,255,255,.07); }
@@ -7435,6 +7436,14 @@ html.light .pj-meta { color: #6b7079; } html.light .pj-meta b { color: #2f6fe0; 
 .pj-go { align-self: flex-start; margin-top: 14px; padding: 0; border: 0; background: none; color: #4fd3a0; font: 700 13px 'Manrope', sans-serif; cursor: pointer; transition: color .5s ease; }   /* green CTAs */
 .pj-go:hover { color: #fff; }
 html.light .pj-go { color: #1f9d6b; } html.light .pj-go:hover { color: #15191f; }
+.pj-ref { width: 150px; height: 30px; box-sizing: border-box; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,.1); background: #1b2635; color: #f2f5f9; font: 600 12px 'Manrope', sans-serif; letter-spacing: .04em; text-align: right; outline: none; transition: border-color .5s ease; }   /* referral code: a member's code from the same pool, e.g. D101 */
+.pj-ref::placeholder { color: #8f9aab; font-weight: 500; letter-spacing: 0; }
+.pj-ref:focus { border-color: rgba(255,255,255,.35); }
+.pj-ref.bad { border-color: #e0a84f; }
+html.light .pj-demo .pj-ref { background: rgba(255,255,255,.7); border-color: rgba(255,255,255,.9); color: #15191f; }
+html.light .pj-demo .pj-ref::placeholder { color: #5d6b7e; }
+html.light .pj-demo .pj-ref:focus { border-color: #8fb3dc; } html.light .pj-demo .pj-ref.bad { border-color: #c98a2b; }
+.pj-sm.warn { color: #e0a84f !important; } html.light .pj-sm.warn { color: #9a5f0c !important; }
 @media (max-width: 1080px) { .pj-cards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .pj { padding: 72px 0 80px; } .pj-wrap { width: calc(100% - 32px); } .pj-cards { grid-template-columns: 1fr; } .pj-card p { min-height: 0; } }
 </style>
@@ -7448,7 +7457,19 @@ html.light .pj-go { color: #1f9d6b; } html.light .pj-go:hover { color: #15191f; 
   ['pjJoinAmt', 'pjCreateAmt'].forEach(id => { label(id); $(id).addEventListener('change', () => { label(id); upd(); }); });
   const chip = (bar, fn) => bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn && fn(b); upd(); }));
   const INFO = { D000: 'The Dosh Pool · run by the chairman', D100: '20 members · run by trading bots', D200: '20 members · run by trading bots', D300: '20 members · run by trading bots' };
-  chip($('pjPool'), b => { $('pjPoolInfo').textContent = INFO[b.dataset.v]; });
+  /* Referral code (optional): a member code such as D101, from someone in the same pool (D1xx → D100).
+     This only checks the format; the server checks the code is real and records who referred them. */
+  const refIn = $('pjRef'), info = $('pjPoolInfo');
+  const refCode = () => refIn.value.trim().toUpperCase();
+  function refCheck() {
+    const c = refCode(), p = pool(); let msg = '';
+    if (c && !/^D\d{3}(\.\d{1,3})?$/.test(c)) msg = 'Referral codes look like D101';
+    else if (c && c.slice(0, 2) !== p.slice(0, 2)) msg = c + ' is a code for the ' + c.slice(0, 2) + '00 pool';
+    refIn.classList.toggle('bad', !!msg); info.classList.toggle('warn', !!msg);
+    info.textContent = msg || INFO[p]; return !msg;
+  }
+  refIn.addEventListener('input', () => { const st = refIn.selectionStart; refIn.value = refIn.value.toUpperCase(); refIn.setSelectionRange(st, st); refCheck(); });
+  chip($('pjPool'), () => refCheck());
   chip($('pjInv'));
   $('pjWk').addEventListener('click', e => { const t = e.currentTarget; t.classList.toggle('on'); t.setAttribute('aria-pressed', t.classList.contains('on')); });
   const pool = () => sec.querySelector('#pjPool .on').dataset.v, inv = () => sec.querySelector('#pjInv .on').dataset.v;
@@ -7460,7 +7481,8 @@ html.light .pj-go { color: #1f9d6b; } html.light .pj-go:hover { color: #15191f; 
   sec.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.go, q = new URLSearchParams({ action: k });
     let ctx = {};
-    if (k === 'join') { q.set('pool', pool()); q.set('amount', $('pjJoinAmt').value); ctx = { pool: { mode: 'Join', name: pool(), amount: $('pjJoinAmt').value } }; }
+    if (k === 'join' && !refCheck()) { refIn.focus(); return; }
+    if (k === 'join') { q.set('pool', pool()); q.set('amount', $('pjJoinAmt').value); if (refCode()) q.set('ref', refCode()); ctx = { pool: { mode: 'Join', name: pool(), amount: $('pjJoinAmt').value } }; }
     if (k === 'create') { q.set('amount', $('pjCreateAmt').value); q.set('weekly', $('pjWk').classList.contains('on') ? '1' : '0'); ctx = { pool: { mode: 'Create', amount: $('pjCreateAmt').value } }; }
     if (k === 'invest') { if (inv() === '5000+') { location.href = 'contact.html'; return; } q.set('amount', inv()); }
     const go = d => {   /* if they changed the pool or amount in the identity check, that wins */

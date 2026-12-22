@@ -2027,7 +2027,7 @@ html.light .co-panel { background: #fff; }
     if (lot) return [{ kind: 'DoshPot', ic: 'prop', code: 'DPOT', col: COL.DH, name: 'DoshPot · ' + games + (games > 1 ? ' games' : ' game'), sub: '7 forex homes + 1 jackpot home per game · $1.00 a game', amount: games, gst: true }];
     if (PLANS[plan]) { const p = PLANS[plan]; return [{ kind: 'Membership', ic: 'crown', code: p[0].slice(0, 2).toUpperCase(), col: COL.M, name: p[0] + ' membership', sub: p[2], amount: p[1], gst: true }]; }
     if (prod) return [{ kind: 'Trading robot', ic: 'robot', code: 'BOT', col: COL.R, name: clean(prod) + ' trading robot', sub: 'Licence for one MT4 account', amount: isFinite(amt) ? amt : 0, gst: true, qty: 1 }];
-    if (act) return [{ kind: 'Investment', ic: 'bots', code: clean(q.get('pool') || 'POOL').slice(0, 7), col: COL.DB, name: clean(q.get('pool') || 'Dosh pool'), sub: 'Invest', amount: isFinite(amt) ? amt : 0 }];
+    if (act) return [{ kind: 'Investment', ic: 'bots', code: clean(q.get('pool') || 'POOL').slice(0, 7), col: COL.DB, name: clean(q.get('pool') || 'Dosh pool'), sub: 'Invest' + (q.get('ref') ? ' · Referral ' + clean(q.get('ref')).slice(0, 9) : ''), amount: isFinite(amt) ? amt : 0 }];
     return [];
   }
   /* EXAMPLE: a Gold member who logged back in and bought a Markets portfolio, a D0 Combo and $1,000 in a property build */
