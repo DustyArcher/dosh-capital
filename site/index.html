@@ -3041,5 +3041,33 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
   else grow(true);
 })();
 </script>
+<style>
+/* ═════════ Membership cards: white in light mode (dark mode unchanged) ═════════ */
+html.light .mp-card { --mp-card: #fff; color: #15191f; border-color: #e3e6ea; box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 16px 36px -18px rgba(20,24,34,.22); }
+html.light .mp-card::after { opacity: .07; }
+html.light .mp-amt { color: #15191f; }
+html.light .mp-dollar { color: #5c6168; }
+html.light .mp-per, html.light .mp-billed, html.light .mp-basic .mp-billed { color: #6b7079; }
+html.light .mp-div { background: #ebe8e0; }
+html.light .mp-feat { color: #2b3038; }
+html.light .mp-feat.off, html.light .mp-feat.off .mp-ic { color: #aeb2b9 !important; }
+html.light .mp-basic .mp-tier, html.light .mp-basic .mp-ic { color: #6b7385; }
+html.light .mp-bronze .mp-tier, html.light .mp-bronze .mp-ic { color: #a5733a; }
+html.light .mp-silver .mp-tier, html.light .mp-silver .mp-ic { color: #7d8594; }
+html.light .mp-gold .mp-tier, html.light .mp-gold .mp-ic { color: #b38a24; }
+html.light .mp-cta { background: #eef0f4; }
+html.light .mp-basic .mp-cta { background: transparent; color: #6b7385; box-shadow: inset 0 0 0 1px #9aa1b2; }
+html.light .mp-basic .mp-cta:hover { background: #8a92a8; color: #fff; }
+
+/* ═════════ Sample dashboard on phones: just the blue cards (as on Mintdosh) ═════════ */
+@media (max-width: 640px) {
+  #heroWin.window:not(.flipped) { background: none; border: 0; box-shadow: none; padding: 0; }
+  #heroWin .bar, #heroWin .mini-cards, #heroWin .swap { display: none; }
+  #heroWin .win-grid { grid-template-columns: 1fr; }
+  #heroWin .stack { width: min(320px, 100%); margin: 0 auto; }
+  #heroWin .illus { display: block; text-align: center; }
+  #heroWin.flipped { min-height: 800px; }   /* the Investor / VC Partner form still has room */
+}
+</style>
 </body>
 </html>
