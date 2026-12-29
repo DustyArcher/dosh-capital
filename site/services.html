@@ -2931,6 +2931,8 @@ html.light .ab-stat-l { color: #C48870; }
       <button class="pm-tab" data-cat="markets" type="button">Markets</button>
       <button class="pm-tab" data-cat="property" type="button">Property</button>
   </div></div>
+  <!-- phones: one card at a time, picked by amount (29 Dec) -->
+  <div class="pmx-amts" role="tablist" aria-label="Starting amount"><button type="button" class="on" data-i="0" role="tab" aria-selected="true">$1000</button><button type="button" data-i="1" role="tab" aria-selected="false">$2000</button><button type="button" data-i="2" role="tab" aria-selected="false">$5000</button></div>
 
   <!-- 3. Category panels (Dusty's exact card HTML) -->
   <div class="pm-panels">
@@ -5052,6 +5054,8 @@ DATA.forEach(d => {
     <p class="pm-subtitle">Combos &nbsp;|&nbsp; Markets &nbsp;|&nbsp; Property</p>
   </div>
   <div class="bp-tabbar-wrap"><div class="bp-tabbar" role="tablist"><button class="bp-tab is-active" type="button" data-bp="d1">D1 Combos</button><button class="bp-tab" type="button" data-bp="d0">D0 Combos</button><button class="bp-tab" type="button" data-bp="mk">Markets</button><button class="bp-tab" type="button" data-bp="pr">Property</button></div></div>
+  <!-- phones: D1 and D0 combos one card at a time, picked by number (29 Dec) -->
+  <div class="bpx-nums" role="tablist" aria-label="Choose a combo" hidden></div>
   <div class="bp-panel" id="bp-d1" data-bp="d1">
 
 
@@ -7500,6 +7504,77 @@ html.light .pj-demo .pj-ref:focus { border-color: #8fb3dc; } html.light .pj-demo
     const card = sec.querySelector(`.pj-card[data-pick="${pick}"]`);
     setTimeout(() => { sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (card) { card.classList.add('pj-hi'); setTimeout(() => card.classList.remove('pj-hi'), 3200); } }, 500);
+  }
+})();
+</script>
+
+<style>
+/* ═════════ 29 Dec (Dusty) ═════════ */
+/* services squares: the light-mode two-tone blue in dark mode too */
+.svh .node-icon, .svh .mobile-node { background: linear-gradient(90deg, #3b5574 0%, #2b405c 35%, #1f2f47 70%, #18253a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 1px 0 0 rgba(255,255,255,.1), 0 8px 18px -8px rgba(0,0,0,.6); }
+.svh .mobile-node.active { background: linear-gradient(90deg, #45617f 0%, #31496a 45%, #22344f 100%); }
+/* phones: $1000 / $2000 / $5000 and 1–6 buttons, so one card shows at a time and nobody has to scroll back up */
+.pmx-amts, .bpx-nums { display: none; margin: 18px auto 0; width: calc(100% - 24px); max-width: 460px; gap: 10px; }
+.pmx-amts button, .bpx-nums button { flex: 1 1 0; min-width: 0; height: 44px; border-radius: 6px; border: 1px solid rgba(255,255,255,.16); background: #0f1724; color: #c9d2e0; cursor: pointer;
+  font: 700 14px 'Manrope', sans-serif; font-variant-numeric: lining-nums; letter-spacing: .02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease; -webkit-tap-highlight-color: transparent; }
+.bpx-nums { gap: 8px; } .bpx-nums button { height: 40px; }
+.pmx-amts button.on, .bpx-nums button.on { background: #fff; color: #0b0f16; border-color: #fff; }
+.pm-section.pmx-one .pmx-amts { display: flex; }
+.pm-section.pmx-one .pm-panel.is-active > .card:not(.pmx-on) { display: none !important; }
+.svc-bp.bpx-one .bpx-nums:not([hidden]) { display: flex; }
+.svc-bp.bpx-one .cards-grid > .bpx-off { display: none !important; }
+.pm-section.pmx-one .pm-panel.is-active > .card.pmx-on, .svc-bp.bpx-one .cards-grid > .bpx-in { animation: pmxIn .8s cubic-bezier(.22,.7,.3,1); }
+@keyframes pmxIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-section.pmx-one .pm-panel.is-active > .card.pmx-on, .svc-bp.bpx-one .cards-grid > .bpx-in { animation: none; } }
+/* property amounts: same width as the markets pill, clear of the screen edges */
+@media (max-width: 600px) {
+  #bp-pr .tier-toggle { width: calc(100vw - 24px); max-width: 366px; flex-shrink: 0; box-sizing: border-box; }   /* same as the markets pill: 12px in from each edge */
+  #bp-pr .tier-seg { flex: 1 1 auto; padding-left: 8px !important; padding-right: 8px !important; min-width: 0 !important; text-align: center; }
+}
+</style>
+<script>
+/* ═════════ 29 Dec (Dusty): one card at a time on phones ═════════ */
+(function () {
+  /* Pre-made portfolios: $1000 / $2000 / $5000 */
+  const sec = document.querySelector('.pm-section'), amts = sec && sec.querySelector('.pmx-amts');
+  if (sec && amts) {
+    let pick = 0;
+    const apply = () => { const pan = sec.querySelector('.pm-panel.is-active'); if (!pan) return;
+      const cards = [...pan.children].filter(c => c.classList.contains('card'));
+      sec.classList.remove('pmx-one'); const tops = cards.map(c => c.offsetTop);
+      const one = cards.length > 1 && new Set(tops).size === cards.length;   /* the cards sit one under another */
+      cards.forEach((c, i) => c.classList.toggle('pmx-on', i === pick));
+      sec.classList.toggle('pmx-one', one);
+      const tb = sec.querySelector('.pm-tabbar'); if (one && tb) amts.style.width = tb.offsetWidth + 'px';   /* same width as the pill above */
+      amts.querySelectorAll('button').forEach(b => { const on = +b.dataset.i === pick; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); };
+    amts.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === pick) return; pick = +b.dataset.i; apply(); });
+    sec.addEventListener('click', e => { if (e.target.closest('.pm-tab')) setTimeout(apply, 0); });
+    apply(); addEventListener('resize', apply); addEventListener('load', apply);
+  }
+  /* Build your portfolio: D1 and D0 combos, 1–6 */
+  const bp = document.getElementById('build'), nums = bp && bp.querySelector('.bpx-nums');
+  if (bp && nums) {
+    const picks = { d1: 0, d0: 0 }; let busy = false;
+    const cur = () => { const t = bp.querySelector('.bp-tab.is-active'); return t ? t.dataset.bp : 'd1'; };
+    const apply = (anim) => { if (busy) return; busy = true;
+      const k = cur(), grid = document.getElementById(k + '-cardsGrid');
+      const use = (k === 'd1' || k === 'd0') && grid;
+      const cards = use ? [...grid.children] : [];
+      const one = use && cards.length > 1 && getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
+      if (use && picks[k] >= cards.length) picks[k] = 0;
+      if (use && nums.children.length !== cards.length) nums.innerHTML = cards.map((c, i) => '<button type="button" role="tab" data-i="' + i + '">' + (i + 1) + '</button>').join('');
+      nums.hidden = !use || cards.length < 2;
+      if (use) { nums.querySelectorAll('button').forEach(b => { const on = +b.dataset.i === picks[k]; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+        cards.forEach((c, i) => { c.classList.toggle('bpx-off', i !== picks[k]); c.classList.toggle('bpx-in', !!anim && i === picks[k]); }); }
+      bp.classList.toggle('bpx-one', !!one);
+      const tb = bp.querySelector('.bp-tabbar'); if (one && tb) nums.style.width = tb.offsetWidth + 'px';   /* same width as the pill above */
+      busy = false; };
+    nums.addEventListener('click', e => { const b = e.target.closest('button'); const k = cur(); if (!b || +b.dataset.i === picks[k]) return; picks[k] = +b.dataset.i; apply(true); });
+    bp.addEventListener('click', e => { if (e.target.closest('.bp-tab')) setTimeout(apply, 0); });
+    /* cards are redrawn when 20% / 50% or another pac is picked */
+    ['d1', 'd0'].forEach(k => { const g = document.getElementById(k + '-cardsGrid'); if (g) new MutationObserver(() => apply()).observe(g, { childList: true }); });
+    apply(); addEventListener('resize', () => apply()); addEventListener('load', () => apply());
   }
 })();
 </script>

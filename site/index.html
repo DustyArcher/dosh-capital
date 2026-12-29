@@ -12,6 +12,15 @@
   var q = location.search; if (/[?&]light\b/.test(q)) l = true; if (/[?&]dark\b/.test(q)) l = false;
   if (l) document.documentElement.classList.add('light'); })();
 </script>
+<script>
+/* signed-in members on phones land on the member home (photo + 5 buttons) every time, until they tap "Continue to website" (29 Dec) */
+(function () { try { var ss = sessionStorage, ls = localStorage;
+  var m = ss.getItem('dosh-member') === '1' || ls.getItem('dosh-member') === '1';
+  if (m && ss.getItem('dosh-mh-skip') !== '1' && !location.hash && matchMedia('(max-width: 760px)').matches) {
+    var h = document.documentElement; h.classList.add('mh-boot'); setTimeout(function () { h.classList.remove('mh-boot'); }, 2500); }
+} catch (e) {} })();
+</script>
+<style>html.mh-boot body { opacity: 0; }</style>
 <style>
 /* ═════════ DESIGN LANGUAGE — same tokens as the member dashboard ═════════ */
 :root {
@@ -2990,13 +2999,13 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
     const qt = (location.search.match(/[?&]tier=(\w+)/) || [])[1];
     const tier = (qt || (m.plan.match(/gold|silver|bronze|basic/i) || ['gold'])[0]).toLowerCase();
     hub.dataset.tier = tier; if (qt) document.getElementById('mhSt').textContent = tier.charAt(0).toUpperCase() + tier.slice(1) + ' member · ' + m.pool;
-    try { sessionStorage.setItem('dosh-member', '1'); } catch (e) {}
+    try { sessionStorage.setItem('dosh-member', '1'); sessionStorage.removeItem('dosh-mh-skip'); } catch (e) {}
     const nv = document.querySelector('.nav'); window.scrollTo(0, 0); hub.style.setProperty('--mh-top', (nv ? Math.round(nv.getBoundingClientRect().bottom) : 71) + 'px');
     document.documentElement.classList.add('mh-on'); hub.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => hub.classList.add('open'));
     document.getElementById('mhScroll').scrollTop = 0; hub.querySelector('.mh-build').classList.remove('in');
   };
   const close = () => { document.documentElement.classList.remove('mh-on'); hub.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => hub.hidden = true, 700); };
-  hub.addEventListener('click', e => { if (e.target.closest('[data-mhclose]')) close(); else if (e.target.closest('a[href]:not([href="#"])')) { document.body.style.overflow = ''; } });
+  hub.addEventListener('click', e => { if (e.target.closest('[data-mhclose]')) { try { sessionStorage.setItem('dosh-mh-skip', '1'); } catch (x) {} close(); } else if (e.target.closest('a[href]:not([href="#"])')) { document.body.style.overflow = ''; } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !hub.hidden) close(); });
   /* pre-made cards: drag with a mouse too (touch swipes natively) */
   (function () { const sl = hub.querySelector('.mh-slide'); let x0 = 0, s0 = 0, down = false, moved = false;
@@ -3011,6 +3020,8 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
   /* signed-in members: the person icon opens the hub on phones */
   window.isDoshMember = () => { try { return sessionStorage.getItem('dosh-member') === '1'; } catch (e) { return false; } };
   if (/[?&]hub\b/.test(location.search)) setTimeout(window.openMemberHub, 300);   /* preview: add ?hub to any page */
+  /* home page: open straight onto the member home, no flash of the website */
+  if (document.documentElement.classList.contains('mh-boot')) { hub.style.transition = 'none'; window.openMemberHub(); hub.classList.add('open'); void hub.offsetWidth; hub.style.transition = ''; document.documentElement.classList.remove('mh-boot'); }
 })();
 </script>
 <script>
