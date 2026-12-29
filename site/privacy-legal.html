@@ -1166,6 +1166,7 @@ html.light .lg-meta, html.light .lg-results, html.light .lg-note { color: #6f747
 
 /* Dosh blog: covers on the legal page's blog cards and Latest News (30 Dec) */
 .lg-news a:not([href]) { cursor: default; }
+.lg-news[data-news] strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* Latest News: headlines on two lines at most (Dusty, 30 Dec) */
 .lg-thumb { position: relative; overflow: hidden; } .lg-thumb img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s ease; }
 .lg-thumb span { display: none; }   /* the category already shows under the picture */
 .lg-post a:hover .lg-thumb img { transform: scale(1.04); }
