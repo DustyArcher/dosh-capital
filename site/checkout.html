@@ -2016,7 +2016,7 @@ html.light .co-panel { background: #fff; }
   /* Ask Dusti add-on (concept, 17 Dec): ?addon=askdusti&tier=starter|trader|pro&back=ask-dusti.html?resume=1… */
   const ASK = { starter: ['Starter', 9.95, '20 asks a month'], trader: ['Trader', 24.95, '100 asks a month'], pro: ['Pro', 49.95, 'Up to 20 asks a day'] };
   const askTier = q.get('addon') === 'askdusti' ? (ASK[q.get('tier')] ? q.get('tier') : 'trader') : null;
-  const back = (q.get('back') || '').match(/^[a-z0-9-]+\.html(\?[^#<>"']*)?$/i) ? q.get('back') : 'ask-dusti.html';   /* our own pages only */
+  const back = (q.get('back') || '').match(/^(\.\.\/mintdosh\/)?[a-z0-9-]+\.html(\?[^#<>"']*)?$/i) ? q.get('back') : 'ask-dusti.html';   /* our own pages only, or Mintdosh's (same company, same site) */
 
   /* ── one order list for every purchase: { kind, code, name, sub, amount, gst, qty } ── */
   function fromUrl() {
